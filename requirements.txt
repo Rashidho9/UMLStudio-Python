@@ -1,0 +1,5 @@
+# UMLStudio – Laufzeitabhängigkeiten (exakt getestete Versionen)
+# Python 3.12 / 3.13:  PySide6-Essentials 6.12.0 (inkl. shiboken6 6.12.0)
+# Python 3.11:         PySide6-Essentials 6.11.3 (6.12.0 stürzt unter 3.11 ab, siehe README_DE.md)
+PySide6-Essentials==6.12.0; python_version >= "3.12"
+PySide6-Essentials==6.11.3; python_version < "3.12"

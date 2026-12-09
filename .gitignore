@@ -1,0 +1,28 @@
+# Python
+__pycache__/
+*.py[cod]
+*.egg-info/
+.pytest_cache/
+venv/
+.venv/
+.env
+
+# PyCharm
+.idea/
+
+# Eingebettetes Python und gebaute EXE (sehr groß, gehören nicht in Git)
+python/
+python-runtime.zip
+get-pip.py
+dist/
+build/
+build-*/
+*.spec.bak
+
+# Alte Liefer-Sicherungen und Quellcode-Archive
+.delivery-backups/
+UMLStudio-source-*.zip
+
+# Betriebssystem
+Thumbs.db
+desktop.ini

@@ -1,0 +1,17 @@
+UMLStudio 1.1 - Start auf diesem Rechner
+
+Doppelklick: Start_UMLStudio.bat
+Windows-Programm: dist\UMLStudio\UMLStudio.exe
+Den gesamten dist\UMLStudio-Ordner zusammenlassen, nicht nur die EXE verschieben.
+
+PyCharm: Diesen Projektordner oeffnen.
+Projektinterpreter: python\python.exe in diesem Projekt.
+Startdatei fuer Quellcode: run.py
+Tests im Terminal: .\python\python.exe -m pytest
+
+Beispiele liegen unter examples.
+Anleitung: README_DE.md
+Funktionsumfang und Grenzen: docs\FUNKTIONSUMFANG.md
+Windows-Pruefung: docs\WINDOWS_ABSCHLUSSPRUEFUNG.md
+
+Die Python-Laufzeit liegt nur im Projektordner; globale Windows-Python-Einstellungen wurden nicht geaendert.

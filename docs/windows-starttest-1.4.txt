@@ -1,0 +1,6 @@
+Python 11_communication.umls EXIT=0
+EXE 11_communication.umls EXIT=0
+Python 12_timing.umls EXIT=0
+EXE 12_timing.umls EXIT=0
+Python 13_interaction_overview.umls EXIT=0
+EXE 13_interaction_overview.umls EXIT=0

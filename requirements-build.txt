@@ -1,0 +1,6 @@
+# Nur zum Bauen einer Windows-EXE (Build_EXE.bat).
+# Diese Versionen haben auf Linux (Python 3.12, PySide6-Essentials 6.12.0) einen
+# Probe-Build erzeugt, der startet und sich beendet. Unter Windows NICHT getestet.
+-r requirements.txt
+pyinstaller==6.22.3
+pyinstaller-hooks-contrib==2026.10

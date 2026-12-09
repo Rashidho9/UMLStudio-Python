@@ -1,0 +1,31 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "umlstudio"
+version = "1.4.0"
+description = "Desktopprogramm zum Erstellen und Bearbeiten von UML-Diagrammen (offline, PySide6)"
+readme = "README_DE.md"
+requires-python = ">=3.11"
+license = { text = "Projektcode: Nutzung durch den Auftraggeber; Drittanbieter siehe THIRD_PARTY_NOTICES.md" }
+dependencies = [
+    'PySide6-Essentials==6.12.0; python_version >= "3.12"',
+    'PySide6-Essentials==6.11.3; python_version < "3.12"',
+]
+
+[project.optional-dependencies]
+pdf = [
+    'PySide6-Addons==6.12.0; python_version >= "3.12"',
+    'PySide6-Addons==6.11.3; python_version < "3.12"',
+]
+dev = ["pytest==9.2.0"]
+
+[project.gui-scripts]
+umlstudio = "umlstudio.app:main"
+
+[tool.setuptools.packages.find]
+include = ["umlstudio*"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]

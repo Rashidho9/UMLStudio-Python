@@ -1,0 +1,7 @@
+UMLStudio 1.4.0
+
+Start: Start_UMLStudio.bat
+EXE: dist\1.4.0\UMLStudio\UMLStudio.exe
+PyCharm: run.py mit python\python.exe starten.
+Beispiel: examples\13_interaction_overview.umls
+Pruefung: docs\WINDOWS_ABSCHLUSSPRUEFUNG_1.4.md

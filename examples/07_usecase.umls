@@ -1,0 +1,148 @@
+{
+  "format": "UMLStudio-Projekt",
+  "version": 1,
+  "app_version": "1.3.0",
+  "saved_at": "2026-11-10T08:43:41",
+  "project": {
+    "name": "Anwendungsfalldiagramm – Beispiel",
+    "props": {},
+    "diagrams": [
+      {
+        "id": "d_8ff9bdac7754",
+        "type": "usecase",
+        "name": "Anwendungsfalldiagramm 1",
+        "nodes": [
+          {
+            "id": "n_d0a99cceaaee",
+            "kind": "system_boundary",
+            "x": 220.0,
+            "y": 30.0,
+            "w": 440.0,
+            "h": 420.0,
+            "name": "Onlineshop",
+            "props": {},
+            "parent": null,
+            "z": 1.0
+          },
+          {
+            "id": "n_39442afaf419",
+            "kind": "actor",
+            "x": 60.0,
+            "y": 140.0,
+            "w": 50.0,
+            "h": 90.0,
+            "name": "Kunde",
+            "props": {},
+            "parent": null,
+            "z": 2.0
+          },
+          {
+            "id": "n_fa56d40cf62d",
+            "kind": "actor",
+            "x": 760.0,
+            "y": 160.0,
+            "w": 50.0,
+            "h": 90.0,
+            "name": "Administrator",
+            "props": {},
+            "parent": null,
+            "z": 3.0
+          },
+          {
+            "id": "n_a3d0d45f2201",
+            "kind": "usecase",
+            "x": 260.0,
+            "y": 80.0,
+            "w": 190.0,
+            "h": 70.0,
+            "name": "Artikel bestellen",
+            "props": {},
+            "parent": "n_d0a99cceaaee",
+            "z": 4.0
+          },
+          {
+            "id": "n_00d0b5b7eef4",
+            "kind": "usecase",
+            "x": 260.0,
+            "y": 250.0,
+            "w": 190.0,
+            "h": 70.0,
+            "name": "Anmelden",
+            "props": {},
+            "parent": "n_d0a99cceaaee",
+            "z": 5.0
+          },
+          {
+            "id": "n_e7035a341a63",
+            "kind": "usecase",
+            "x": 470.0,
+            "y": 170.0,
+            "w": 170.0,
+            "h": 70.0,
+            "name": "Gutschein einlösen",
+            "props": {},
+            "parent": "n_d0a99cceaaee",
+            "z": 6.0
+          },
+          {
+            "id": "n_0756c08183e9",
+            "kind": "usecase",
+            "x": 470.0,
+            "y": 340.0,
+            "w": 170.0,
+            "h": 70.0,
+            "name": "Artikel verwalten",
+            "props": {},
+            "parent": "n_d0a99cceaaee",
+            "z": 7.0
+          }
+        ],
+        "edges": [
+          {
+            "id": "c_aff1111d4163",
+            "kind": "uc_association",
+            "source": "n_39442afaf419",
+            "target": "n_a3d0d45f2201",
+            "name": "",
+            "props": {}
+          },
+          {
+            "id": "c_685b5583206f",
+            "kind": "uc_association",
+            "source": "n_39442afaf419",
+            "target": "n_00d0b5b7eef4",
+            "name": "",
+            "props": {}
+          },
+          {
+            "id": "c_f3c82d58a2c0",
+            "kind": "uc_association",
+            "source": "n_fa56d40cf62d",
+            "target": "n_0756c08183e9",
+            "name": "",
+            "props": {}
+          },
+          {
+            "id": "c_b53235e5efa1",
+            "kind": "include",
+            "source": "n_a3d0d45f2201",
+            "target": "n_00d0b5b7eef4",
+            "name": "",
+            "props": {}
+          },
+          {
+            "id": "c_8b1b009b3865",
+            "kind": "extend",
+            "source": "n_e7035a341a63",
+            "target": "n_a3d0d45f2201",
+            "name": "",
+            "props": {
+              "condition": "Gutschein vorhanden"
+            }
+          }
+        ],
+        "props": {}
+      }
+    ]
+  }
+}

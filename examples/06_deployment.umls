@@ -1,0 +1,132 @@
+{
+  "format": "UMLStudio-Projekt",
+  "version": 1,
+  "app_version": "1.3.0",
+  "saved_at": "2026-11-10T08:43:41",
+  "project": {
+    "name": "Verteilungsdiagramm – Beispiel",
+    "props": {},
+    "diagrams": [
+      {
+        "id": "d_5240f8af3a4f",
+        "type": "deployment",
+        "name": "Verteilungsdiagramm 1",
+        "nodes": [
+          {
+            "id": "n_b4f516b17f03",
+            "kind": "device",
+            "x": 40.0,
+            "y": 60.0,
+            "w": 260.0,
+            "h": 170.0,
+            "name": "Client-PC",
+            "props": {},
+            "parent": null,
+            "z": 1.0
+          },
+          {
+            "id": "n_e5e5d2c8c692",
+            "kind": "exec_env",
+            "x": 70.0,
+            "y": 120.0,
+            "w": 200.0,
+            "h": 80.0,
+            "name": "Browser",
+            "props": {},
+            "parent": "n_b4f516b17f03",
+            "z": 2.0
+          },
+          {
+            "id": "n_a3aa7a1d9193",
+            "kind": "deploy_node",
+            "x": 480.0,
+            "y": 60.0,
+            "w": 320.0,
+            "h": 220.0,
+            "name": "Webserver",
+            "props": {
+              "stereotype": "server"
+            },
+            "parent": null,
+            "z": 3.0
+          },
+          {
+            "id": "n_5e98d0da7264",
+            "kind": "exec_env",
+            "x": 510.0,
+            "y": 120.0,
+            "w": 250.0,
+            "h": 120.0,
+            "name": "Tomcat",
+            "props": {},
+            "parent": "n_a3aa7a1d9193",
+            "z": 4.0
+          },
+          {
+            "id": "n_6912b8c9487f",
+            "kind": "artifact",
+            "x": 540.0,
+            "y": 170.0,
+            "w": 170.0,
+            "h": 55.0,
+            "name": "shop.war",
+            "props": {},
+            "parent": "n_5e98d0da7264",
+            "z": 5.0
+          },
+          {
+            "id": "n_32b4ba466f2b",
+            "kind": "deploy_node",
+            "x": 480.0,
+            "y": 360.0,
+            "w": 320.0,
+            "h": 150.0,
+            "name": "DB-Server",
+            "props": {},
+            "parent": null,
+            "z": 6.0
+          },
+          {
+            "id": "n_9cd4a56750ac",
+            "kind": "artifact",
+            "x": 100.0,
+            "y": 360.0,
+            "w": 160.0,
+            "h": 70.0,
+            "name": "shop.jar",
+            "props": {},
+            "parent": null,
+            "z": 7.0
+          }
+        ],
+        "edges": [
+          {
+            "id": "c_ce9f65cff524",
+            "kind": "communication_path",
+            "source": "n_b4f516b17f03",
+            "target": "n_a3aa7a1d9193",
+            "name": "HTTPS",
+            "props": {}
+          },
+          {
+            "id": "c_2aa8642de9e8",
+            "kind": "communication_path",
+            "source": "n_a3aa7a1d9193",
+            "target": "n_32b4ba466f2b",
+            "name": "JDBC/TCP",
+            "props": {}
+          },
+          {
+            "id": "c_ad7207e89018",
+            "kind": "deploy",
+            "source": "n_9cd4a56750ac",
+            "target": "n_a3aa7a1d9193",
+            "name": "",
+            "props": {}
+          }
+        ],
+        "props": {}
+      }
+    ]
+  }
+}

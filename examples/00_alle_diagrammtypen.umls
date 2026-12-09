@@ -1,0 +1,2960 @@
+{
+  "format": "UMLStudio-Projekt",
+  "version": 1,
+  "app_version": "1.4.0",
+  "saved_at": "2026-11-10T09:03:05",
+  "project": {
+    "name": "Alle Diagrammtypen",
+    "props": {},
+    "diagrams": [
+      {
+        "id": "d_1bbea7870758",
+        "type": "class",
+        "name": "Klassendiagramm Onlineshop",
+        "nodes": [
+          {
+            "id": "n_abfdac2477b6",
+            "kind": "class",
+            "x": 40.0,
+            "y": 40.0,
+            "w": 210.11,
+            "h": 129.97,
+            "name": "Kunde",
+            "props": {
+              "attributes": "- kundenNr : int\n- name : String\n{static} - anzahl : int",
+              "operations": "+ bestellen(a : Artikel) : Bestellung\n+ getName() : String"
+            },
+            "parent": null,
+            "z": 1.0
+          },
+          {
+            "id": "n_fed0e73e7313",
+            "kind": "class",
+            "x": 440.0,
+            "y": 40.0,
+            "w": 160.0,
+            "h": 95.31,
+            "name": "Bestellung",
+            "props": {
+              "attributes": "- datum : Date\n- status : Status",
+              "operations": "+ summe() : double"
+            },
+            "parent": null,
+            "z": 2.0
+          },
+          {
+            "id": "n_69e1fadd1e11",
+            "kind": "class",
+            "x": 420.0,
+            "y": 300.0,
+            "w": 160.0,
+            "h": 80.0,
+            "name": "Position",
+            "props": {
+              "attributes": "- menge : int"
+            },
+            "parent": null,
+            "z": 3.0
+          },
+          {
+            "id": "n_2708dadebffd",
+            "kind": "class",
+            "x": 760.0,
+            "y": 300.0,
+            "w": 160.0,
+            "h": 80.0,
+            "name": "Artikel",
+            "props": {
+              "abstract": true,
+              "attributes": "# preis : double",
+              "operations": "{abstract} + beschreibung() : String"
+            },
+            "parent": null,
+            "z": 4.0
+          },
+          {
+            "id": "n_eba5d2c5639f",
+            "kind": "class",
+            "x": 640.0,
+            "y": 520.0,
+            "w": 160.0,
+            "h": 80.0,
+            "name": "Buch",
+            "props": {
+              "attributes": "- isbn : String"
+            },
+            "parent": null,
+            "z": 5.0
+          },
+          {
+            "id": "n_85f737c67d98",
+            "kind": "class",
+            "x": 880.0,
+            "y": 520.0,
+            "w": 160.0,
+            "h": 80.0,
+            "name": "DVD",
+            "props": {
+              "attributes": "- laufzeit : int"
+            },
+            "parent": null,
+            "z": 6.0
+          },
+          {
+            "id": "n_5cac26e39211",
+            "kind": "interface",
+            "x": 140.0,
+            "y": 410.0,
+            "w": 190.0,
+            "h": 95.31,
+            "name": "Bezahlbar",
+            "props": {
+              "operations": "+ bezahlen() : bool"
+            },
+            "parent": null,
+            "z": 7.0
+          },
+          {
+            "id": "n_746f2ae696b2",
+            "kind": "enum",
+            "x": 760.0,
+            "y": 40.0,
+            "w": 170.0,
+            "h": 129.97,
+            "name": "Status",
+            "props": {
+              "attributes": "OFFEN\nBEZAHLT\nVERSENDET"
+            },
+            "parent": null,
+            "z": 8.0
+          },
+          {
+            "id": "n_f9fff2038a5f",
+            "kind": "class",
+            "x": 250.0,
+            "y": 190.0,
+            "w": 140.0,
+            "h": 60.0,
+            "name": "Kundenkonto",
+            "props": {
+              "attributes": "- seit : Date"
+            },
+            "parent": null,
+            "z": 9.0
+          },
+          {
+            "id": "n_159b2fa163b9",
+            "kind": "note",
+            "x": 40.0,
+            "y": 520.0,
+            "w": 195.48,
+            "h": 80.0,
+            "name": "Komposition: Positionen\nexistieren nur mit Bestellung.",
+            "props": {},
+            "parent": null,
+            "z": 10.0
+          }
+        ],
+        "edges": [
+          {
+            "id": "c_8018cf1c654a",
+            "kind": "association",
+            "source": "n_abfdac2477b6",
+            "target": "n_fed0e73e7313",
+            "name": "gibt auf",
+            "props": {
+              "source_mult": "1",
+              "target_mult": "0..*",
+              "target_role": "bestellungen",
+              "routing": "orthogonal"
+            }
+          },
+          {
+            "id": "c_ca3419916f0d",
+            "kind": "composition",
+            "source": "n_69e1fadd1e11",
+            "target": "n_fed0e73e7313",
+            "name": "",
+            "props": {
+              "source_mult": "1..*",
+              "target_mult": "1"
+            }
+          },
+          {
+            "id": "c_881b27069727",
+            "kind": "directed_association",
+            "source": "n_69e1fadd1e11",
+            "target": "n_2708dadebffd",
+            "name": "",
+            "props": {
+              "source_mult": "*",
+              "target_mult": "1"
+            }
+          },
+          {
+            "id": "c_e8ac2224a4e2",
+            "kind": "generalization",
+            "source": "n_eba5d2c5639f",
+            "target": "n_2708dadebffd",
+            "name": "",
+            "props": {}
+          },
+          {
+            "id": "c_a8fc2ddd8a8e",
+            "kind": "generalization",
+            "source": "n_85f737c67d98",
+            "target": "n_2708dadebffd",
+            "name": "",
+            "props": {}
+          },
+          {
+            "id": "c_a0d6e71e14eb",
+            "kind": "realization",
+            "source": "n_fed0e73e7313",
+            "target": "n_5cac26e39211",
+            "name": "",
+            "props": {}
+          },
+          {
+            "id": "c_532c8e6609e1",
+            "kind": "dependency",
+            "source": "n_fed0e73e7313",
+            "target": "n_746f2ae696b2",
+            "name": "",
+            "props": {}
+          },
+          {
+            "id": "c_9e914c3b38b7",
+            "kind": "assoc_class_link",
+            "source": "n_f9fff2038a5f",
+            "target": "c_8018cf1c654a",
+            "name": "",
+            "props": {}
+          },
+          {
+            "id": "c_8885e154674b",
+            "kind": "note_link",
+            "source": "n_159b2fa163b9",
+            "target": "n_69e1fadd1e11",
+            "name": "",
+            "props": {}
+          }
+        ],
+        "props": {}
+      },
+      {
+        "id": "d_b689655d4fc3",
+        "type": "object",
+        "name": "Objektdiagramm 1",
+        "nodes": [
+          {
+            "id": "n_353aca41bf88",
+            "kind": "object",
+            "x": 40.0,
+            "y": 40.0,
+            "w": 180.0,
+            "h": 80.0,
+            "name": "k1",
+            "props": {
+              "classifier": "Kunde",
+              "attributes": "kundenNr = 4711\nname = \"Ali\""
+            },
+            "parent": null,
+            "z": 1.0
+          },
+          {
+            "id": "n_70e42be3db97",
+            "kind": "object",
+            "x": 400.0,
+            "y": 40.0,
+            "w": 180.0,
+            "h": 80.0,
+            "name": "b1",
+            "props": {
+              "classifier": "Bestellung",
+              "attributes": "datum = 10.11.2026\nstatus = OFFEN"
+            },
+            "parent": null,
+            "z": 2.0
+          },
+          {
+            "id": "n_90d9257c93ca",
+            "kind": "object",
+            "x": 400.0,
+            "y": 240.0,
+            "w": 180.0,
+            "h": 80.0,
+            "name": "",
+            "props": {
+              "classifier": "Position",
+              "attributes": "menge = 2"
+            },
+            "parent": null,
+            "z": 3.0
+          },
+          {
+            "id": "n_9f590fc1c70b",
+            "kind": "object",
+            "x": 40.0,
+            "y": 240.0,
+            "w": 180.0,
+            "h": 80.0,
+            "name": "w",
+            "props": {
+              "classifier": "Warenkorb"
+            },
+            "parent": null,
+            "z": 4.0
+          }
+        ],
+        "edges": [
+          {
+            "id": "c_4ffd670cda66",
+            "kind": "link",
+            "source": "n_353aca41bf88",
+            "target": "n_70e42be3db97",
+            "name": "",
+            "props": {
+              "target_role": "bestellungen"
+            }
+          },
+          {
+            "id": "c_6b72a66502c2",
+            "kind": "composition",
+            "source": "n_90d9257c93ca",
+            "target": "n_70e42be3db97",
+            "name": "",
+            "props": {}
+          },
+          {
+            "id": "c_0561cd5f3a0f",
+            "kind": "aggregation",
+            "source": "n_90d9257c93ca",
+            "target": "n_9f590fc1c70b",
+            "name": "",
+            "props": {}
+          }
+        ],
+        "props": {}
+      },
+      {
+        "id": "d_40c0638586f9",
+        "type": "package",
+        "name": "Paketdiagramm 1",
+        "nodes": [
+          {
+            "id": "n_5440eb1135b4",
+            "kind": "package",
+            "x": 40.0,
+            "y": 40.0,
+            "w": 300.0,
+            "h": 200.0,
+            "name": "ui",
+            "props": {},
+            "parent": null,
+            "z": 1.0
+          },
+          {
+            "id": "n_0fbfde629795",
+            "kind": "class",
+            "x": 70.0,
+            "y": 100.0,
+            "w": 160.0,
+            "h": 80.0,
+            "name": "MainWindow",
+            "props": {},
+            "parent": "n_5440eb1135b4",
+            "z": 2.0
+          },
+          {
+            "id": "n_f817ef999904",
+            "kind": "package",
+            "x": 460.0,
+            "y": 40.0,
+            "w": 320.0,
+            "h": 200.0,
+            "name": "model",
+            "props": {},
+            "parent": null,
+            "z": 3.0
+          },
+          {
+            "id": "n_ac3cb9568290",
+            "kind": "class",
+            "x": 490.0,
+            "y": 100.0,
+            "w": 160.0,
+            "h": 80.0,
+            "name": "Kunde",
+            "props": {},
+            "parent": "n_f817ef999904",
+            "z": 4.0
+          },
+          {
+            "id": "n_e19361a89a6e",
+            "kind": "class",
+            "x": 640.0,
+            "y": 160.0,
+            "w": 110.0,
+            "h": 60.0,
+            "name": "Artikel",
+            "props": {},
+            "parent": "n_f817ef999904",
+            "z": 5.0
+          },
+          {
+            "id": "n_68830df9b536",
+            "kind": "package",
+            "x": 460.0,
+            "y": 320.0,
+            "w": 320.0,
+            "h": 150.0,
+            "name": "datenbank",
+            "props": {},
+            "parent": null,
+            "z": 6.0
+          }
+        ],
+        "edges": [
+          {
+            "id": "c_4047abdb05aa",
+            "kind": "pkg_import",
+            "source": "n_5440eb1135b4",
+            "target": "n_f817ef999904",
+            "name": "",
+            "props": {}
+          },
+          {
+            "id": "c_899d81717e5b",
+            "kind": "dependency",
+            "source": "n_f817ef999904",
+            "target": "n_68830df9b536",
+            "name": "nutzt",
+            "props": {}
+          },
+          {
+            "id": "c_08986c2df3bb",
+            "kind": "pkg_access",
+            "source": "n_5440eb1135b4",
+            "target": "n_68830df9b536",
+            "name": "",
+            "props": {}
+          }
+        ],
+        "props": {}
+      },
+      {
+        "id": "d_657ca6544651",
+        "type": "composite",
+        "name": "Kompositionsstrukturdiagramm 1",
+        "nodes": [
+          {
+            "id": "n_791de03aee29",
+            "kind": "structured_class",
+            "x": 140.0,
+            "y": 40.0,
+            "w": 560.0,
+            "h": 260.0,
+            "name": "Auto",
+            "props": {},
+            "parent": null,
+            "z": 1.0
+          },
+          {
+            "id": "n_1b30f77bf51f",
+            "kind": "port",
+            "x": 131.0,
+            "y": 150.0,
+            "w": 18.0,
+            "h": 18.0,
+            "name": "p",
+            "props": {},
+            "parent": "n_791de03aee29",
+            "z": 2.0
+          },
+          {
+            "id": "n_1a7360c9d67f",
+            "kind": "part",
+            "x": 200.0,
+            "y": 130.0,
+            "w": 150.0,
+            "h": 60.0,
+            "name": "m",
+            "props": {
+              "type": "Motor",
+              "multiplicity": "1"
+            },
+            "parent": "n_791de03aee29",
+            "z": 3.0
+          },
+          {
+            "id": "n_ceb6aec6bb5b",
+            "kind": "part",
+            "x": 500.0,
+            "y": 130.0,
+            "w": 150.0,
+            "h": 60.0,
+            "name": "r",
+            "props": {
+              "type": "Rad",
+              "multiplicity": "4"
+            },
+            "parent": "n_791de03aee29",
+            "z": 4.0
+          },
+          {
+            "id": "n_d8fcefee43f6",
+            "kind": "provided_interface",
+            "x": 30.0,
+            "y": 148.0,
+            "w": 22.0,
+            "h": 22.0,
+            "name": "IFahren",
+            "props": {},
+            "parent": null,
+            "z": 5.0
+          },
+          {
+            "id": "n_cbf2bcb8971b",
+            "kind": "collaboration",
+            "x": 140.0,
+            "y": 340.0,
+            "w": 440.0,
+            "h": 200.0,
+            "name": "Fahrzeugsteuerung",
+            "props": {},
+            "parent": null,
+            "z": 6.0
+          },
+          {
+            "id": "n_63afe57bf1dd",
+            "kind": "part",
+            "x": 190.0,
+            "y": 420.0,
+            "w": 130.0,
+            "h": 50.0,
+            "name": "f",
+            "props": {
+              "type": "Fahrer"
+            },
+            "parent": "n_cbf2bcb8971b",
+            "z": 7.0
+          },
+          {
+            "id": "n_445186ef3c71",
+            "kind": "part",
+            "x": 400.0,
+            "y": 420.0,
+            "w": 130.0,
+            "h": 50.0,
+            "name": "a",
+            "props": {
+              "type": "Auto"
+            },
+            "parent": "n_cbf2bcb8971b",
+            "z": 8.0
+          }
+        ],
+        "edges": [
+          {
+            "id": "c_5fbe4c624e63",
+            "kind": "connector",
+            "source": "n_1a7360c9d67f",
+            "target": "n_ceb6aec6bb5b",
+            "name": "antrieb",
+            "props": {
+              "source_mult": "1",
+              "target_mult": "4"
+            }
+          },
+          {
+            "id": "c_f52530c92be3",
+            "kind": "delegation",
+            "source": "n_1b30f77bf51f",
+            "target": "n_1a7360c9d67f",
+            "name": "",
+            "props": {}
+          },
+          {
+            "id": "c_e85f3a7833b4",
+            "kind": "interface_link",
+            "source": "n_1b30f77bf51f",
+            "target": "n_d8fcefee43f6",
+            "name": "",
+            "props": {}
+          },
+          {
+            "id": "c_fe2a69ebcda8",
+            "kind": "connector",
+            "source": "n_63afe57bf1dd",
+            "target": "n_445186ef3c71",
+            "name": "steuert",
+            "props": {}
+          }
+        ],
+        "props": {}
+      },
+      {
+        "id": "d_202755f5b7dc",
+        "type": "component",
+        "name": "Komponentendiagramm 1",
+        "nodes": [
+          {
+            "id": "n_936465b8863a",
+            "kind": "component",
+            "x": 40.0,
+            "y": 60.0,
+            "w": 260.0,
+            "h": 150.0,
+            "name": "Webshop",
+            "props": {},
+            "parent": null,
+            "z": 1.0
+          },
+          {
+            "id": "n_7441b3e72549",
+            "kind": "port",
+            "x": 291.0,
+            "y": 120.0,
+            "w": 18.0,
+            "h": 18.0,
+            "name": "p1",
+            "props": {},
+            "parent": "n_936465b8863a",
+            "z": 2.0
+          },
+          {
+            "id": "n_25f19b05bf51",
+            "kind": "component",
+            "x": 560.0,
+            "y": 60.0,
+            "w": 240.0,
+            "h": 150.0,
+            "name": "Zahlungsdienst",
+            "props": {},
+            "parent": null,
+            "z": 3.0
+          },
+          {
+            "id": "n_b64111ecc7bc",
+            "kind": "provided_interface",
+            "x": 520.0,
+            "y": 125.0,
+            "w": 22.0,
+            "h": 22.0,
+            "name": "IZahlung",
+            "props": {},
+            "parent": null,
+            "z": 4.0
+          },
+          {
+            "id": "n_06ccea8cf9cc",
+            "kind": "required_interface",
+            "x": 380.0,
+            "y": 125.0,
+            "w": 22.0,
+            "h": 22.0,
+            "name": "IZahlung",
+            "props": {},
+            "parent": null,
+            "z": 5.0
+          },
+          {
+            "id": "n_7b52ee9ecc20",
+            "kind": "artifact",
+            "x": 560.0,
+            "y": 300.0,
+            "w": 160.0,
+            "h": 70.0,
+            "name": "zahlung.jar",
+            "props": {},
+            "parent": null,
+            "z": 6.0
+          }
+        ],
+        "edges": [
+          {
+            "id": "c_724cd20b800f",
+            "kind": "interface_link",
+            "source": "n_7441b3e72549",
+            "target": "n_06ccea8cf9cc",
+            "name": "",
+            "props": {}
+          },
+          {
+            "id": "c_a472e56bd066",
+            "kind": "interface_link",
+            "source": "n_25f19b05bf51",
+            "target": "n_b64111ecc7bc",
+            "name": "",
+            "props": {}
+          },
+          {
+            "id": "c_fcb57d0c5ad3",
+            "kind": "assembly",
+            "source": "n_06ccea8cf9cc",
+            "target": "n_b64111ecc7bc",
+            "name": "",
+            "props": {}
+          },
+          {
+            "id": "c_e16dd282adc8",
+            "kind": "dependency",
+            "source": "n_936465b8863a",
+            "target": "n_7b52ee9ecc20",
+            "name": "",
+            "props": {}
+          },
+          {
+            "id": "c_8ac5a672a967",
+            "kind": "manifest",
+            "source": "n_7b52ee9ecc20",
+            "target": "n_25f19b05bf51",
+            "name": "",
+            "props": {}
+          }
+        ],
+        "props": {}
+      },
+      {
+        "id": "d_d07b271775de",
+        "type": "deployment",
+        "name": "Verteilungsdiagramm 1",
+        "nodes": [
+          {
+            "id": "n_bfef6a28b8d5",
+            "kind": "device",
+            "x": 40.0,
+            "y": 60.0,
+            "w": 260.0,
+            "h": 170.0,
+            "name": "Client-PC",
+            "props": {},
+            "parent": null,
+            "z": 1.0
+          },
+          {
+            "id": "n_35043775db50",
+            "kind": "exec_env",
+            "x": 70.0,
+            "y": 120.0,
+            "w": 200.0,
+            "h": 80.0,
+            "name": "Browser",
+            "props": {},
+            "parent": "n_bfef6a28b8d5",
+            "z": 2.0
+          },
+          {
+            "id": "n_7a3537354f2e",
+            "kind": "deploy_node",
+            "x": 480.0,
+            "y": 60.0,
+            "w": 320.0,
+            "h": 220.0,
+            "name": "Webserver",
+            "props": {
+              "stereotype": "server"
+            },
+            "parent": null,
+            "z": 3.0
+          },
+          {
+            "id": "n_470c42e40841",
+            "kind": "exec_env",
+            "x": 510.0,
+            "y": 120.0,
+            "w": 250.0,
+            "h": 120.0,
+            "name": "Tomcat",
+            "props": {},
+            "parent": "n_7a3537354f2e",
+            "z": 4.0
+          },
+          {
+            "id": "n_6515018ebdb8",
+            "kind": "artifact",
+            "x": 540.0,
+            "y": 170.0,
+            "w": 170.0,
+            "h": 55.0,
+            "name": "shop.war",
+            "props": {},
+            "parent": "n_470c42e40841",
+            "z": 5.0
+          },
+          {
+            "id": "n_077f53f6daa8",
+            "kind": "deploy_node",
+            "x": 480.0,
+            "y": 360.0,
+            "w": 320.0,
+            "h": 150.0,
+            "name": "DB-Server",
+            "props": {},
+            "parent": null,
+            "z": 6.0
+          },
+          {
+            "id": "n_d2734a327bc9",
+            "kind": "artifact",
+            "x": 100.0,
+            "y": 360.0,
+            "w": 160.0,
+            "h": 70.0,
+            "name": "shop.jar",
+            "props": {},
+            "parent": null,
+            "z": 7.0
+          }
+        ],
+        "edges": [
+          {
+            "id": "c_22d93d4ecc0c",
+            "kind": "communication_path",
+            "source": "n_bfef6a28b8d5",
+            "target": "n_7a3537354f2e",
+            "name": "HTTPS",
+            "props": {}
+          },
+          {
+            "id": "c_5abc5d23750b",
+            "kind": "communication_path",
+            "source": "n_7a3537354f2e",
+            "target": "n_077f53f6daa8",
+            "name": "JDBC/TCP",
+            "props": {}
+          },
+          {
+            "id": "c_944f854fa627",
+            "kind": "deploy",
+            "source": "n_d2734a327bc9",
+            "target": "n_7a3537354f2e",
+            "name": "",
+            "props": {}
+          }
+        ],
+        "props": {}
+      },
+      {
+        "id": "d_e4fc2418c198",
+        "type": "usecase",
+        "name": "Anwendungsfalldiagramm 1",
+        "nodes": [
+          {
+            "id": "n_afbadbe88465",
+            "kind": "system_boundary",
+            "x": 220.0,
+            "y": 30.0,
+            "w": 440.0,
+            "h": 420.0,
+            "name": "Onlineshop",
+            "props": {},
+            "parent": null,
+            "z": 1.0
+          },
+          {
+            "id": "n_a8b87eb16fa1",
+            "kind": "actor",
+            "x": 60.0,
+            "y": 140.0,
+            "w": 50.0,
+            "h": 90.0,
+            "name": "Kunde",
+            "props": {},
+            "parent": null,
+            "z": 2.0
+          },
+          {
+            "id": "n_5a45d105d979",
+            "kind": "actor",
+            "x": 760.0,
+            "y": 160.0,
+            "w": 50.0,
+            "h": 90.0,
+            "name": "Administrator",
+            "props": {},
+            "parent": null,
+            "z": 3.0
+          },
+          {
+            "id": "n_ba525f31df8d",
+            "kind": "usecase",
+            "x": 260.0,
+            "y": 80.0,
+            "w": 190.0,
+            "h": 70.0,
+            "name": "Artikel bestellen",
+            "props": {},
+            "parent": "n_afbadbe88465",
+            "z": 4.0
+          },
+          {
+            "id": "n_dc35e6610b36",
+            "kind": "usecase",
+            "x": 260.0,
+            "y": 250.0,
+            "w": 190.0,
+            "h": 70.0,
+            "name": "Anmelden",
+            "props": {},
+            "parent": "n_afbadbe88465",
+            "z": 5.0
+          },
+          {
+            "id": "n_5f359fbe76e3",
+            "kind": "usecase",
+            "x": 470.0,
+            "y": 170.0,
+            "w": 170.0,
+            "h": 70.0,
+            "name": "Gutschein einlösen",
+            "props": {},
+            "parent": "n_afbadbe88465",
+            "z": 6.0
+          },
+          {
+            "id": "n_8a18b7cd4945",
+            "kind": "usecase",
+            "x": 470.0,
+            "y": 340.0,
+            "w": 170.0,
+            "h": 70.0,
+            "name": "Artikel verwalten",
+            "props": {},
+            "parent": "n_afbadbe88465",
+            "z": 7.0
+          }
+        ],
+        "edges": [
+          {
+            "id": "c_d9d5d8d82620",
+            "kind": "uc_association",
+            "source": "n_a8b87eb16fa1",
+            "target": "n_ba525f31df8d",
+            "name": "",
+            "props": {}
+          },
+          {
+            "id": "c_435ce0c318b7",
+            "kind": "uc_association",
+            "source": "n_a8b87eb16fa1",
+            "target": "n_dc35e6610b36",
+            "name": "",
+            "props": {}
+          },
+          {
+            "id": "c_b1bba8d2feb4",
+            "kind": "uc_association",
+            "source": "n_5a45d105d979",
+            "target": "n_8a18b7cd4945",
+            "name": "",
+            "props": {}
+          },
+          {
+            "id": "c_130647ea4975",
+            "kind": "include",
+            "source": "n_ba525f31df8d",
+            "target": "n_dc35e6610b36",
+            "name": "",
+            "props": {}
+          },
+          {
+            "id": "c_1f167a23493f",
+            "kind": "extend",
+            "source": "n_5f359fbe76e3",
+            "target": "n_ba525f31df8d",
+            "name": "",
+            "props": {
+              "condition": "Gutschein vorhanden"
+            }
+          }
+        ],
+        "props": {}
+      },
+      {
+        "id": "d_3219a9215a67",
+        "type": "sequence",
+        "name": "Sequenzdiagramm 1",
+        "nodes": [
+          {
+            "id": "n_9bd0182cdbba",
+            "kind": "actor_lifeline",
+            "x": 40.0,
+            "y": 30.0,
+            "w": 90.0,
+            "h": 440.0,
+            "name": "Kunde",
+            "props": {},
+            "parent": null,
+            "z": 1.0
+          },
+          {
+            "id": "n_e1db4039cd51",
+            "kind": "lifeline",
+            "x": 220.0,
+            "y": 30.0,
+            "w": 130.0,
+            "h": 440.0,
+            "name": "shop",
+            "props": {
+              "type": "Webshop"
+            },
+            "parent": null,
+            "z": 2.0
+          },
+          {
+            "id": "n_fa3feeaad6c6",
+            "kind": "lifeline",
+            "x": 460.0,
+            "y": 130.0,
+            "w": 130.0,
+            "h": 340.0,
+            "name": "b",
+            "props": {
+              "type": "Bestellung"
+            },
+            "parent": null,
+            "z": 3.0
+          },
+          {
+            "id": "n_0d2de533be03",
+            "kind": "activation",
+            "x": 278.0,
+            "y": 120.0,
+            "w": 14.0,
+            "h": 230.0,
+            "name": "",
+            "props": {},
+            "parent": "n_e1db4039cd51",
+            "z": 4.0
+          },
+          {
+            "id": "n_ff8d14a6de34",
+            "kind": "activation",
+            "x": 518.0,
+            "y": 180.0,
+            "w": 14.0,
+            "h": 60.0,
+            "name": "",
+            "props": {},
+            "parent": "n_fa3feeaad6c6",
+            "z": 5.0
+          },
+          {
+            "id": "n_1536bd02d1bf",
+            "kind": "fragment",
+            "x": 20.0,
+            "y": 270.0,
+            "w": 560.0,
+            "h": 130.0,
+            "name": "",
+            "props": {
+              "operator": "alt",
+              "operands": "[bezahlt]\n[else]"
+            },
+            "parent": null,
+            "z": 6.0
+          }
+        ],
+        "edges": [
+          {
+            "id": "c_f4f3d7650288",
+            "kind": "sync_msg",
+            "source": "n_9bd0182cdbba",
+            "target": "n_0d2de533be03",
+            "name": "1: bestellen(artikel)",
+            "props": {
+              "y": 125
+            }
+          },
+          {
+            "id": "c_e494220b2987",
+            "kind": "create_msg",
+            "source": "n_0d2de533be03",
+            "target": "n_fa3feeaad6c6",
+            "name": "2: new()",
+            "props": {
+              "y": 150
+            }
+          },
+          {
+            "id": "c_20cb3f85bc97",
+            "kind": "sync_msg",
+            "source": "n_0d2de533be03",
+            "target": "n_ff8d14a6de34",
+            "name": "3: hinzufuegen(artikel)",
+            "props": {
+              "y": 185
+            }
+          },
+          {
+            "id": "c_32eae6313dae",
+            "kind": "reply_msg",
+            "source": "n_ff8d14a6de34",
+            "target": "n_0d2de533be03",
+            "name": "summe",
+            "props": {
+              "y": 235
+            }
+          },
+          {
+            "id": "c_53e2875124d8",
+            "kind": "reply_msg",
+            "source": "n_0d2de533be03",
+            "target": "n_9bd0182cdbba",
+            "name": "Bestätigung",
+            "props": {
+              "y": 300
+            }
+          },
+          {
+            "id": "c_6a4220d93978",
+            "kind": "async_msg",
+            "source": "n_0d2de533be03",
+            "target": "n_9bd0182cdbba",
+            "name": "Fehlermeldung",
+            "props": {
+              "y": 365
+            }
+          }
+        ],
+        "props": {}
+      },
+      {
+        "id": "d_ca8b02c8b4d1",
+        "type": "activity",
+        "name": "Aktivität – waagerechte Bereiche",
+        "nodes": [
+          {
+            "id": "n_996be2fae44c",
+            "kind": "partition_h",
+            "x": 20.0,
+            "y": 20.0,
+            "w": 760.0,
+            "h": 150.0,
+            "name": "Kunde",
+            "props": {},
+            "parent": null,
+            "z": 1.0
+          },
+          {
+            "id": "n_6f609a4ac49c",
+            "kind": "partition_h",
+            "x": 20.0,
+            "y": 170.0,
+            "w": 760.0,
+            "h": 150.0,
+            "name": "Lager",
+            "props": {},
+            "parent": null,
+            "z": 2.0
+          },
+          {
+            "id": "n_aa6abd059a1f",
+            "kind": "initial",
+            "x": 80.0,
+            "y": 80.0,
+            "w": 26.0,
+            "h": 26.0,
+            "name": "",
+            "props": {},
+            "parent": "n_996be2fae44c",
+            "z": 3.0
+          },
+          {
+            "id": "n_1e002d9812f0",
+            "kind": "action",
+            "x": 140.0,
+            "y": 65.0,
+            "w": 140.0,
+            "h": 50.0,
+            "name": "Bestellen",
+            "props": {},
+            "parent": "n_996be2fae44c",
+            "z": 4.0
+          },
+          {
+            "id": "n_659c4610286d",
+            "kind": "action",
+            "x": 360.0,
+            "y": 215.0,
+            "w": 160.0,
+            "h": 50.0,
+            "name": "Kommissionieren",
+            "props": {},
+            "parent": "n_6f609a4ac49c",
+            "z": 5.0
+          },
+          {
+            "id": "n_9de1521958b8",
+            "kind": "action",
+            "x": 540.0,
+            "y": 65.0,
+            "w": 150.0,
+            "h": 50.0,
+            "name": "Ware annehmen",
+            "props": {},
+            "parent": "n_996be2fae44c",
+            "z": 6.0
+          },
+          {
+            "id": "n_884f1ecd3693",
+            "kind": "pin",
+            "x": 354.0,
+            "y": 234.0,
+            "w": 12.0,
+            "h": 12.0,
+            "name": "auftrag",
+            "props": {},
+            "parent": "n_659c4610286d",
+            "z": 7.0
+          },
+          {
+            "id": "n_fc7e068ca1cd",
+            "kind": "final",
+            "x": 730.0,
+            "y": 75.0,
+            "w": 30.0,
+            "h": 30.0,
+            "name": "",
+            "props": {},
+            "parent": "n_996be2fae44c",
+            "z": 8.0
+          }
+        ],
+        "edges": [
+          {
+            "id": "c_0d3a0f06bb5d",
+            "kind": "control_flow",
+            "source": "n_aa6abd059a1f",
+            "target": "n_1e002d9812f0",
+            "name": "",
+            "props": {}
+          },
+          {
+            "id": "c_0582fc53e75b",
+            "kind": "object_flow",
+            "source": "n_1e002d9812f0",
+            "target": "n_884f1ecd3693",
+            "name": "",
+            "props": {}
+          },
+          {
+            "id": "c_60547c87edae",
+            "kind": "control_flow",
+            "source": "n_659c4610286d",
+            "target": "n_9de1521958b8",
+            "name": "",
+            "props": {}
+          },
+          {
+            "id": "c_77d65f96b91f",
+            "kind": "control_flow",
+            "source": "n_9de1521958b8",
+            "target": "n_fc7e068ca1cd",
+            "name": "",
+            "props": {}
+          }
+        ],
+        "props": {}
+      },
+      {
+        "id": "d_0c1ef6ac2d1f",
+        "type": "activity",
+        "name": "Aktivitätsdiagramm 1",
+        "nodes": [
+          {
+            "id": "n_2908214ff16d",
+            "kind": "partition",
+            "x": 40.0,
+            "y": 20.0,
+            "w": 260.0,
+            "h": 560.0,
+            "name": "Kunde",
+            "props": {},
+            "parent": null,
+            "z": 1.0
+          },
+          {
+            "id": "n_94fd255cc759",
+            "kind": "partition",
+            "x": 300.0,
+            "y": 20.0,
+            "w": 300.0,
+            "h": 560.0,
+            "name": "Shop",
+            "props": {},
+            "parent": null,
+            "z": 2.0
+          },
+          {
+            "id": "n_77ce4a19350b",
+            "kind": "initial",
+            "x": 157.0,
+            "y": 70.0,
+            "w": 26.0,
+            "h": 26.0,
+            "name": "",
+            "props": {},
+            "parent": "n_2908214ff16d",
+            "z": 3.0
+          },
+          {
+            "id": "n_12aef8643093",
+            "kind": "action",
+            "x": 95.0,
+            "y": 120.0,
+            "w": 150.0,
+            "h": 50.0,
+            "name": "Artikel wählen",
+            "props": {},
+            "parent": "n_2908214ff16d",
+            "z": 4.0
+          },
+          {
+            "id": "n_c8eab7368718",
+            "kind": "decision",
+            "x": 150.0,
+            "y": 210.0,
+            "w": 40.0,
+            "h": 40.0,
+            "name": "",
+            "props": {},
+            "parent": "n_2908214ff16d",
+            "z": 5.0
+          },
+          {
+            "id": "n_894a1c2c916e",
+            "kind": "action",
+            "x": 375.0,
+            "y": 205.0,
+            "w": 150.0,
+            "h": 50.0,
+            "name": "Bestellung prüfen",
+            "props": {},
+            "parent": "n_94fd255cc759",
+            "z": 6.0
+          },
+          {
+            "id": "n_78f992cbdb38",
+            "kind": "fork",
+            "x": 385.0,
+            "y": 300.0,
+            "w": 130.0,
+            "h": 8.0,
+            "name": "",
+            "props": {},
+            "parent": "n_94fd255cc759",
+            "z": 7.0
+          },
+          {
+            "id": "n_60b458e20d96",
+            "kind": "action",
+            "x": 315.0,
+            "y": 350.0,
+            "w": 130.0,
+            "h": 50.0,
+            "name": "Rechnung senden",
+            "props": {},
+            "parent": "n_94fd255cc759",
+            "z": 8.0
+          },
+          {
+            "id": "n_ad9281b22bc7",
+            "kind": "send_signal",
+            "x": 455.0,
+            "y": 350.0,
+            "w": 135.0,
+            "h": 50.0,
+            "name": "Ware versenden",
+            "props": {},
+            "parent": "n_94fd255cc759",
+            "z": 9.0
+          },
+          {
+            "id": "n_2a679d30ecb7",
+            "kind": "fork",
+            "x": 385.0,
+            "y": 440.0,
+            "w": 130.0,
+            "h": 8.0,
+            "name": "",
+            "props": {},
+            "parent": "n_94fd255cc759",
+            "z": 10.0
+          },
+          {
+            "id": "n_862a1f3438db",
+            "kind": "final",
+            "x": 435.0,
+            "y": 500.0,
+            "w": 30.0,
+            "h": 30.0,
+            "name": "",
+            "props": {},
+            "parent": "n_94fd255cc759",
+            "z": 11.0
+          },
+          {
+            "id": "n_a2ee0c5b17da",
+            "kind": "flow_final",
+            "x": 156.0,
+            "y": 320.0,
+            "w": 28.0,
+            "h": 28.0,
+            "name": "",
+            "props": {},
+            "parent": "n_2908214ff16d",
+            "z": 12.0
+          },
+          {
+            "id": "n_85deefdc36db",
+            "kind": "pin",
+            "x": 239.0,
+            "y": 139.0,
+            "w": 12.0,
+            "h": 12.0,
+            "name": "artikel",
+            "props": {},
+            "parent": "n_12aef8643093",
+            "z": 13.0
+          },
+          {
+            "id": "n_1284c20f3768",
+            "kind": "pin",
+            "x": 444.0,
+            "y": 199.0,
+            "w": 12.0,
+            "h": 12.0,
+            "name": "artikel",
+            "props": {},
+            "parent": "n_894a1c2c916e",
+            "z": 14.0
+          }
+        ],
+        "edges": [
+          {
+            "id": "c_5944870c70d0",
+            "kind": "control_flow",
+            "source": "n_77ce4a19350b",
+            "target": "n_12aef8643093",
+            "name": "",
+            "props": {}
+          },
+          {
+            "id": "c_b150d604e37a",
+            "kind": "control_flow",
+            "source": "n_12aef8643093",
+            "target": "n_c8eab7368718",
+            "name": "",
+            "props": {}
+          },
+          {
+            "id": "c_beb687ab9f66",
+            "kind": "control_flow",
+            "source": "n_c8eab7368718",
+            "target": "n_894a1c2c916e",
+            "name": "",
+            "props": {
+              "guard": "Artikel verfügbar"
+            }
+          },
+          {
+            "id": "c_befcf12767d2",
+            "kind": "control_flow",
+            "source": "n_c8eab7368718",
+            "target": "n_a2ee0c5b17da",
+            "name": "",
+            "props": {
+              "guard": "sonst"
+            }
+          },
+          {
+            "id": "c_9af7246033cb",
+            "kind": "control_flow",
+            "source": "n_894a1c2c916e",
+            "target": "n_78f992cbdb38",
+            "name": "",
+            "props": {}
+          },
+          {
+            "id": "c_b421eee2c662",
+            "kind": "control_flow",
+            "source": "n_78f992cbdb38",
+            "target": "n_60b458e20d96",
+            "name": "",
+            "props": {}
+          },
+          {
+            "id": "c_4368151d15d0",
+            "kind": "control_flow",
+            "source": "n_78f992cbdb38",
+            "target": "n_ad9281b22bc7",
+            "name": "",
+            "props": {}
+          },
+          {
+            "id": "c_c6a098e42438",
+            "kind": "control_flow",
+            "source": "n_60b458e20d96",
+            "target": "n_2a679d30ecb7",
+            "name": "",
+            "props": {}
+          },
+          {
+            "id": "c_447f8e177a05",
+            "kind": "control_flow",
+            "source": "n_ad9281b22bc7",
+            "target": "n_2a679d30ecb7",
+            "name": "",
+            "props": {}
+          },
+          {
+            "id": "c_69b1fc0bc13f",
+            "kind": "control_flow",
+            "source": "n_2a679d30ecb7",
+            "target": "n_862a1f3438db",
+            "name": "",
+            "props": {}
+          },
+          {
+            "id": "c_edcec4cfa871",
+            "kind": "object_flow",
+            "source": "n_85deefdc36db",
+            "target": "n_1284c20f3768",
+            "name": "",
+            "props": {}
+          }
+        ],
+        "props": {}
+      },
+      {
+        "id": "d_d9164302d036",
+        "type": "state",
+        "name": "Zustandsdiagramm 1",
+        "nodes": [
+          {
+            "id": "n_c899e2d91a3c",
+            "kind": "initial",
+            "x": 60.0,
+            "y": 80.0,
+            "w": 26.0,
+            "h": 26.0,
+            "name": "",
+            "props": {},
+            "parent": null,
+            "z": 1.0
+          },
+          {
+            "id": "n_30e8229bd61f",
+            "kind": "state",
+            "x": 140.0,
+            "y": 60.0,
+            "w": 160.0,
+            "h": 70.0,
+            "name": "Offen",
+            "props": {
+              "activities": "entry / anlegen()"
+            },
+            "parent": null,
+            "z": 2.0
+          },
+          {
+            "id": "n_c953f25a95d8",
+            "kind": "composite_state",
+            "x": 520.0,
+            "y": 30.0,
+            "w": 360.0,
+            "h": 209.33,
+            "name": "In Bearbeitung",
+            "props": {},
+            "parent": null,
+            "z": 3.0
+          },
+          {
+            "id": "n_596791f43fec",
+            "kind": "initial",
+            "x": 550.0,
+            "y": 99.33,
+            "w": 26.0,
+            "h": 26.0,
+            "name": "",
+            "props": {},
+            "parent": "n_09c3c81044bf",
+            "z": 4.0
+          },
+          {
+            "id": "n_697c750f25df",
+            "kind": "state",
+            "x": 610.0,
+            "y": 79.33,
+            "w": 110.0,
+            "h": 50.0,
+            "name": "Bezahlt",
+            "props": {},
+            "parent": "n_09c3c81044bf",
+            "z": 5.0
+          },
+          {
+            "id": "n_c31bea8a40e2",
+            "kind": "history",
+            "x": 810.0,
+            "y": 89.33,
+            "w": 30.0,
+            "h": 30.0,
+            "name": "",
+            "props": {},
+            "parent": "n_09c3c81044bf",
+            "z": 6.0
+          },
+          {
+            "id": "n_09c3c81044bf",
+            "kind": "region",
+            "x": 520.0,
+            "y": 59.33,
+            "w": 360.0,
+            "h": 90.0,
+            "name": "Zahlung",
+            "props": {},
+            "parent": "n_c953f25a95d8",
+            "z": 7.0
+          },
+          {
+            "id": "n_ec136dd3ac59",
+            "kind": "region",
+            "x": 520.0,
+            "y": 149.33,
+            "w": 360.0,
+            "h": 90.0,
+            "name": "Versand",
+            "props": {},
+            "parent": "n_c953f25a95d8",
+            "z": 8.0
+          },
+          {
+            "id": "n_8ff24ffda8b6",
+            "kind": "initial",
+            "x": 545.0,
+            "y": 194.33,
+            "w": 26.0,
+            "h": 26.0,
+            "name": "",
+            "props": {},
+            "parent": "n_ec136dd3ac59",
+            "z": 9.0
+          },
+          {
+            "id": "n_5faa3d672de0",
+            "kind": "state",
+            "x": 660.0,
+            "y": 179.33,
+            "w": 110.0,
+            "h": 50.0,
+            "name": "Verpackt",
+            "props": {},
+            "parent": "n_ec136dd3ac59",
+            "z": 10.0
+          },
+          {
+            "id": "n_c39c75efddd2",
+            "kind": "choice",
+            "x": 230.0,
+            "y": 330.0,
+            "w": 36.0,
+            "h": 36.0,
+            "name": "",
+            "props": {},
+            "parent": null,
+            "z": 11.0
+          },
+          {
+            "id": "n_6a5235f2e9b4",
+            "kind": "state",
+            "x": 520.0,
+            "y": 360.0,
+            "w": 160.64,
+            "h": 70.0,
+            "name": "Versendet",
+            "props": {
+              "activities": "do / sendungVerfolgen()"
+            },
+            "parent": null,
+            "z": 12.0
+          },
+          {
+            "id": "n_8925a1bab982",
+            "kind": "final",
+            "x": 140.0,
+            "y": 430.0,
+            "w": 30.0,
+            "h": 30.0,
+            "name": "",
+            "props": {},
+            "parent": null,
+            "z": 13.0
+          }
+        ],
+        "edges": [
+          {
+            "id": "c_0d654468a1ca",
+            "kind": "transition",
+            "source": "n_c899e2d91a3c",
+            "target": "n_30e8229bd61f",
+            "name": "",
+            "props": {}
+          },
+          {
+            "id": "c_2ada36b22119",
+            "kind": "transition",
+            "source": "n_30e8229bd61f",
+            "target": "n_c953f25a95d8",
+            "name": "",
+            "props": {
+              "trigger": "bezahlen",
+              "guard": "Betrag ok",
+              "effect": "quittieren()"
+            }
+          },
+          {
+            "id": "c_adf22694902c",
+            "kind": "transition",
+            "source": "n_596791f43fec",
+            "target": "n_697c750f25df",
+            "name": "",
+            "props": {}
+          },
+          {
+            "id": "c_c46d74629e6b",
+            "kind": "transition",
+            "source": "n_8ff24ffda8b6",
+            "target": "n_5faa3d672de0",
+            "name": "",
+            "props": {
+              "trigger": "verpacken"
+            }
+          },
+          {
+            "id": "c_7a45c1eaa343",
+            "kind": "transition",
+            "source": "n_c953f25a95d8",
+            "target": "n_c39c75efddd2",
+            "name": "",
+            "props": {
+              "trigger": "abschließen"
+            }
+          },
+          {
+            "id": "c_e8d22450aa85",
+            "kind": "transition",
+            "source": "n_c39c75efddd2",
+            "target": "n_6a5235f2e9b4",
+            "name": "",
+            "props": {
+              "guard": "Adresse ok"
+            }
+          },
+          {
+            "id": "c_180ea12010a9",
+            "kind": "transition",
+            "source": "n_c39c75efddd2",
+            "target": "n_8925a1bab982",
+            "name": "",
+            "props": {
+              "guard": "sonst"
+            }
+          },
+          {
+            "id": "c_77667f464064",
+            "kind": "transition",
+            "source": "n_30e8229bd61f",
+            "target": "n_30e8229bd61f",
+            "name": "",
+            "props": {
+              "trigger": "ändern"
+            }
+          },
+          {
+            "id": "c_e5b833a1d10a",
+            "kind": "transition",
+            "source": "n_30e8229bd61f",
+            "target": "n_8925a1bab982",
+            "name": "",
+            "props": {
+              "trigger": "stornieren"
+            }
+          }
+        ],
+        "props": {}
+      },
+      {
+        "id": "d_2a408537fd14",
+        "type": "communication",
+        "name": "Kommunikation: Anmeldung und Bestellung",
+        "nodes": [
+          {
+            "id": "n_bd1c016bfad7",
+            "kind": "comm_object",
+            "x": 40.0,
+            "y": 60.0,
+            "w": 170.0,
+            "h": 50.0,
+            "name": "",
+            "props": {
+              "classifier": "Benutzeroberflaeche"
+            },
+            "parent": null,
+            "z": 1.0
+          },
+          {
+            "id": "n_0aee00cd15b6",
+            "kind": "comm_object",
+            "x": 400.0,
+            "y": 300.0,
+            "w": 170.0,
+            "h": 50.0,
+            "name": "strg",
+            "props": {
+              "classifier": "Steuerung"
+            },
+            "parent": null,
+            "z": 2.0
+          },
+          {
+            "id": "n_f8be503e29f6",
+            "kind": "comm_object",
+            "x": 900.0,
+            "y": 300.0,
+            "w": 170.0,
+            "h": 50.0,
+            "name": "",
+            "props": {
+              "classifier": "Datenbank"
+            },
+            "parent": null,
+            "z": 3.0
+          },
+          {
+            "id": "n_2012daa54a5c",
+            "kind": "comm_object",
+            "x": 400.0,
+            "y": 640.0,
+            "w": 170.0,
+            "h": 50.0,
+            "name": "",
+            "props": {
+              "classifier": "Protokolleintrag",
+              "multi": true
+            },
+            "parent": null,
+            "z": 4.0
+          },
+          {
+            "id": "n_deb53e380926",
+            "kind": "note",
+            "x": 880.0,
+            "y": 600.0,
+            "w": 175.58,
+            "h": 80.0,
+            "name": "1a und 1b laufen parallel.\n* = Iteration, [ ] = Wächter",
+            "props": {},
+            "parent": null,
+            "z": 5.0
+          }
+        ],
+        "edges": [
+          {
+            "id": "c_fe5d404cbb99",
+            "kind": "comm_link",
+            "source": "n_bd1c016bfad7",
+            "target": "n_0aee00cd15b6",
+            "name": "",
+            "props": {
+              "messages": [
+                {
+                  "id": "m_3e271819f840",
+                  "direction": "forward",
+                  "kind": "sync",
+                  "number": "1",
+                  "operation": "anmelden",
+                  "arguments": "name, passwort"
+                },
+                {
+                  "id": "m_99cd73323b22",
+                  "direction": "backward",
+                  "kind": "async",
+                  "number": "3",
+                  "operation": "zeigeErgebnis",
+                  "arguments": "ok"
+                }
+              ]
+            }
+          },
+          {
+            "id": "c_44bdd243a36c",
+            "kind": "comm_link",
+            "source": "n_0aee00cd15b6",
+            "target": "n_f8be503e29f6",
+            "name": "",
+            "props": {
+              "messages": [
+                {
+                  "id": "m_25be5c4afdfc",
+                  "direction": "forward",
+                  "kind": "sync",
+                  "number": "1.1",
+                  "result": "status",
+                  "operation": "pruefeValiditaet",
+                  "arguments": "daten"
+                },
+                {
+                  "id": "m_e545e2c4f434",
+                  "direction": "forward",
+                  "kind": "sync",
+                  "number": "1.2",
+                  "condition": "i := 1..N",
+                  "operation": "aktualisiereDaten",
+                  "iteration": true
+                },
+                {
+                  "id": "m_e5fc75af46e4",
+                  "direction": "forward",
+                  "kind": "sync",
+                  "number": "2",
+                  "condition": "kontostand >= preis",
+                  "operation": "bucheBetrag",
+                  "arguments": "preis"
+                },
+                {
+                  "id": "m_a36c03c4cb93",
+                  "direction": "backward",
+                  "kind": "async",
+                  "number": "1.1.1",
+                  "operation": "meldeSperre"
+                }
+              ]
+            }
+          },
+          {
+            "id": "c_519126016a55",
+            "kind": "comm_link",
+            "source": "n_0aee00cd15b6",
+            "target": "n_2012daa54a5c",
+            "name": "",
+            "props": {
+              "messages": [
+                {
+                  "id": "m_6b5264ca6300",
+                  "direction": "forward",
+                  "kind": "async",
+                  "number": "1a",
+                  "operation": "protokolliere",
+                  "arguments": "eintrag"
+                },
+                {
+                  "id": "m_98d0ca7ccda0",
+                  "direction": "forward",
+                  "kind": "async",
+                  "number": "1b",
+                  "operation": "zaehleZugriff"
+                }
+              ]
+            }
+          },
+          {
+            "id": "c_59ee5f267d45",
+            "kind": "note_link",
+            "source": "n_deb53e380926",
+            "target": "n_2012daa54a5c",
+            "name": "",
+            "props": {}
+          }
+        ],
+        "props": {}
+      },
+      {
+        "id": "d_e06df1b0fb31",
+        "type": "timing",
+        "name": "Timing: Mikrowellen-Sicherheit",
+        "nodes": [
+          {
+            "id": "n_0b92597af55a",
+            "kind": "timing_frame",
+            "x": 20.0,
+            "y": 20.0,
+            "w": 900.0,
+            "h": 238.0,
+            "name": "Tuer oeffnen",
+            "props": {
+              "t_start": 0,
+              "t_end": 300,
+              "tick": 25,
+              "unit": "ms",
+              "markers": "t1 = 100"
+            },
+            "parent": null,
+            "z": 1.0
+          },
+          {
+            "id": "n_21402d0842f1",
+            "kind": "timing_state_lane",
+            "x": 20.0,
+            "y": 46.0,
+            "w": 900.0,
+            "h": 86.0,
+            "name": "tuer",
+            "props": {
+              "classifier": "Mikrowellentuer",
+              "states": "OFFEN\nGESCHLOSSEN",
+              "changes": [
+                {
+                  "id": "w_72205b8f36ad",
+                  "t": 0.0,
+                  "value": "GESCHLOSSEN"
+                },
+                {
+                  "id": "w_8463f0290f13",
+                  "t": 100.0,
+                  "value": "OFFEN",
+                  "event": "tuerOeffnen"
+                }
+              ]
+            },
+            "parent": "n_0b92597af55a",
+            "z": 2.0
+          },
+          {
+            "id": "n_5ee019376ce8",
+            "kind": "timing_state_lane",
+            "x": 20.0,
+            "y": 132.0,
+            "w": 900.0,
+            "h": 86.0,
+            "name": "magnetron",
+            "props": {
+              "classifier": "Strahlungsquelle",
+              "states": "AN\nAUS",
+              "changes": [
+                {
+                  "id": "w_d09a14e793e5",
+                  "t": 0.0,
+                  "value": "AN"
+                },
+                {
+                  "id": "w_12cc74dc8393",
+                  "t": 135.0,
+                  "value": "AUS",
+                  "event": "abgeschaltet"
+                }
+              ]
+            },
+            "parent": "n_0b92597af55a",
+            "z": 3.0
+          }
+        ],
+        "edges": [
+          {
+            "id": "c_0451c81b61e7",
+            "kind": "timing_msg",
+            "source": "n_21402d0842f1",
+            "target": "n_5ee019376ce8",
+            "name": "unterbrechen()",
+            "props": {
+              "send": 100,
+              "receive": 115
+            }
+          },
+          {
+            "id": "c_58f2ee7e62f9",
+            "kind": "timing_duration",
+            "source": "n_5ee019376ce8",
+            "target": "n_5ee019376ce8",
+            "name": "",
+            "props": {
+              "t1": 100,
+              "t2": 135,
+              "max": 50,
+              "text": "{d < 50 ms}"
+            }
+          },
+          {
+            "id": "c_326ccf7e0f2a",
+            "kind": "timing_time",
+            "source": "n_21402d0842f1",
+            "target": "n_21402d0842f1",
+            "name": "",
+            "props": {
+              "t": 100,
+              "text": "{t = t1}"
+            }
+          }
+        ],
+        "props": {}
+      },
+      {
+        "id": "d_00ec21a92599",
+        "type": "timing",
+        "name": "Timing: Datenbus",
+        "nodes": [
+          {
+            "id": "n_885ee2b76120",
+            "kind": "timing_frame",
+            "x": 20.0,
+            "y": 20.0,
+            "w": 900.0,
+            "h": 238.0,
+            "name": "Bus-Transfer",
+            "props": {
+              "t_start": 0,
+              "t_end": 200,
+              "tick": 20,
+              "unit": "ns"
+            },
+            "parent": null,
+            "z": 1.0
+          },
+          {
+            "id": "n_02ba3385374e",
+            "kind": "timing_state_lane",
+            "x": 20.0,
+            "y": 46.0,
+            "w": 900.0,
+            "h": 86.0,
+            "name": "strobe",
+            "props": {
+              "classifier": "Signal",
+              "states": "HIGH\nLOW",
+              "changes": [
+                {
+                  "id": "w_a31a0682db57",
+                  "t": 0.0,
+                  "value": "LOW"
+                },
+                {
+                  "id": "w_8f116cb7ca40",
+                  "t": 40.0,
+                  "value": "HIGH"
+                },
+                {
+                  "id": "w_5ee75d4b7d49",
+                  "t": 60.0,
+                  "value": "LOW"
+                },
+                {
+                  "id": "w_ae5a960d5ad3",
+                  "t": 120.0,
+                  "value": "HIGH"
+                },
+                {
+                  "id": "w_17e0be9e9eab",
+                  "t": 140.0,
+                  "value": "LOW"
+                }
+              ]
+            },
+            "parent": "n_885ee2b76120",
+            "z": 2.0
+          },
+          {
+            "id": "n_10223d616412",
+            "kind": "timing_value_lane",
+            "x": 20.0,
+            "y": 132.0,
+            "w": 900.0,
+            "h": 86.0,
+            "name": "daten",
+            "props": {
+              "classifier": "Datenbus",
+              "slope": 4,
+              "changes": [
+                {
+                  "id": "w_9a59b621c560",
+                  "t": 0.0,
+                  "value": "0x00"
+                },
+                {
+                  "id": "w_f34620a0d789",
+                  "t": 30.0,
+                  "value": "0x3F",
+                  "event": "schreiben"
+                },
+                {
+                  "id": "w_cca2e873e3b7",
+                  "t": 110.0,
+                  "value": "0xA2"
+                },
+                {
+                  "id": "w_772d9848deb5",
+                  "t": 170.0,
+                  "value": "0xFF"
+                }
+              ]
+            },
+            "parent": "n_885ee2b76120",
+            "z": 3.0
+          }
+        ],
+        "edges": [
+          {
+            "id": "c_140d5504f87b",
+            "kind": "timing_duration",
+            "source": "n_10223d616412",
+            "target": "n_10223d616412",
+            "name": "",
+            "props": {
+              "t1": 30,
+              "t2": 40,
+              "min": 5,
+              "text": "{Setup ≥ 5 ns}"
+            }
+          }
+        ],
+        "props": {}
+      },
+      {
+        "id": "d_b9bb0b0b260a",
+        "type": "timing",
+        "name": "Timing: Ampelphase",
+        "nodes": [
+          {
+            "id": "n_de27d1031b9a",
+            "kind": "timing_frame",
+            "x": 20.0,
+            "y": 20.0,
+            "w": 900.0,
+            "h": 176.0,
+            "name": "Ampelphase",
+            "props": {
+              "t_start": 0,
+              "t_end": 16,
+              "tick": 1,
+              "unit": "s"
+            },
+            "parent": null,
+            "z": 1.0
+          },
+          {
+            "id": "n_8c6f15de683f",
+            "kind": "timing_state_lane",
+            "x": 20.0,
+            "y": 46.0,
+            "w": 900.0,
+            "h": 110.0,
+            "name": "ampelSteuerung",
+            "props": {
+              "classifier": "Ampel",
+              "states": "GRUEN\nGELB\nROT",
+              "slope": 0.15,
+              "changes": [
+                {
+                  "id": "w_47d09daa5c94",
+                  "t": 0.0,
+                  "value": "GRUEN"
+                },
+                {
+                  "id": "w_588cf3e485f4",
+                  "t": 6.0,
+                  "value": "GELB",
+                  "event": "timerAbgelaufen"
+                },
+                {
+                  "id": "w_140ddd07bbe8",
+                  "t": 8.0,
+                  "value": "ROT"
+                },
+                {
+                  "id": "w_e5053cba2160",
+                  "t": 13.0,
+                  "value": "GRUEN",
+                  "event": "freigabe"
+                }
+              ]
+            },
+            "parent": "n_de27d1031b9a",
+            "z": 2.0
+          }
+        ],
+        "edges": [
+          {
+            "id": "c_a42f7ef3a1fc",
+            "kind": "timing_duration",
+            "source": "n_8c6f15de683f",
+            "target": "n_8c6f15de683f",
+            "name": "",
+            "props": {
+              "t1": 6,
+              "t2": 8,
+              "max": 2
+            }
+          },
+          {
+            "id": "c_af4007c11832",
+            "kind": "timing_duration",
+            "source": "n_8c6f15de683f",
+            "target": "n_8c6f15de683f",
+            "name": "",
+            "props": {
+              "t1": 8,
+              "t2": 13,
+              "min": 5,
+              "max": 5
+            }
+          }
+        ],
+        "props": {}
+      },
+      {
+        "id": "d_e3a1dcb41eba",
+        "type": "interaction_overview",
+        "name": "Übersicht: Bestellabwicklung",
+        "nodes": [
+          {
+            "id": "n_385ae8405ee0",
+            "kind": "io_frame",
+            "x": 20.0,
+            "y": 20.0,
+            "w": 640.0,
+            "h": 1000.0,
+            "name": "Bestellabwicklung",
+            "props": {},
+            "parent": null,
+            "z": 1.0
+          },
+          {
+            "id": "n_2a634991c256",
+            "kind": "initial",
+            "x": 317.0,
+            "y": 70.0,
+            "w": 26.0,
+            "h": 26.0,
+            "name": "",
+            "props": {},
+            "parent": "n_385ae8405ee0",
+            "z": 2.0
+          },
+          {
+            "id": "n_bf7aac3377ee",
+            "kind": "io_ref",
+            "x": 225.0,
+            "y": 120.0,
+            "w": 210.0,
+            "h": 64.0,
+            "name": "",
+            "props": {
+              "target": "d_71cdf4f10263",
+              "target_name": "Login"
+            },
+            "parent": "n_385ae8405ee0",
+            "z": 3.0
+          },
+          {
+            "id": "n_3aeea683e4cc",
+            "kind": "decision",
+            "x": 310.0,
+            "y": 220.0,
+            "w": 40.0,
+            "h": 40.0,
+            "name": "",
+            "props": {},
+            "parent": "n_385ae8405ee0",
+            "z": 4.0
+          },
+          {
+            "id": "n_25d57c144388",
+            "kind": "io_ref",
+            "x": 225.0,
+            "y": 300.0,
+            "w": 210.0,
+            "h": 64.0,
+            "name": "",
+            "props": {
+              "target": "d_5c6a42ac1437",
+              "target_name": "Zahlung"
+            },
+            "parent": "n_385ae8405ee0",
+            "z": 5.0
+          },
+          {
+            "id": "n_4e0c45ecb817",
+            "kind": "decision",
+            "x": 310.0,
+            "y": 400.0,
+            "w": 40.0,
+            "h": 40.0,
+            "name": "",
+            "props": {},
+            "parent": "n_385ae8405ee0",
+            "z": 6.0
+          },
+          {
+            "id": "n_61e004d02167",
+            "kind": "final",
+            "x": 140.0,
+            "y": 405.0,
+            "w": 30.0,
+            "h": 30.0,
+            "name": "",
+            "props": {},
+            "parent": "n_385ae8405ee0",
+            "z": 7.0
+          },
+          {
+            "id": "n_b96f42005531",
+            "kind": "fork",
+            "x": 180.0,
+            "y": 490.0,
+            "w": 300.0,
+            "h": 8.0,
+            "name": "",
+            "props": {},
+            "parent": "n_385ae8405ee0",
+            "z": 8.0
+          },
+          {
+            "id": "n_0909ec5a4b4e",
+            "kind": "io_ref",
+            "x": 90.0,
+            "y": 540.0,
+            "w": 210.0,
+            "h": 64.0,
+            "name": "",
+            "props": {
+              "target": "d_fe125e31c0a1",
+              "target_name": "Bestellung erfassen"
+            },
+            "parent": "n_385ae8405ee0",
+            "z": 9.0
+          },
+          {
+            "id": "n_2fa00f9c09d3",
+            "kind": "io_ref",
+            "x": 360.0,
+            "y": 540.0,
+            "w": 210.0,
+            "h": 64.0,
+            "name": "",
+            "props": {
+              "target": "d_010a4260116d",
+              "target_name": "Lager reservieren"
+            },
+            "parent": "n_385ae8405ee0",
+            "z": 10.0
+          },
+          {
+            "id": "n_fd863c2abea4",
+            "kind": "fork",
+            "x": 180.0,
+            "y": 650.0,
+            "w": 300.0,
+            "h": 8.0,
+            "name": "",
+            "props": {},
+            "parent": "n_385ae8405ee0",
+            "z": 11.0
+          },
+          {
+            "id": "n_013c37f05be4",
+            "kind": "io_inline",
+            "x": 170.0,
+            "y": 700.0,
+            "w": 320.0,
+            "h": 210.0,
+            "name": "",
+            "props": {
+              "target": "d_253f10871948",
+              "target_name": "Beleg senden"
+            },
+            "parent": "n_385ae8405ee0",
+            "z": 12.0
+          },
+          {
+            "id": "n_daaf57132b95",
+            "kind": "final",
+            "x": 315.0,
+            "y": 950.0,
+            "w": 30.0,
+            "h": 30.0,
+            "name": "",
+            "props": {},
+            "parent": "n_385ae8405ee0",
+            "z": 13.0
+          },
+          {
+            "id": "n_ff71383b113c",
+            "kind": "note",
+            "x": 700.0,
+            "y": 120.0,
+            "w": 254.05,
+            "h": 85.31,
+            "name": "ref = Verweis auf ein eigenes Diagramm\n(Doppelklick öffnet es).\nUnten: Inline-Interaktion mit dem\nechten Inhalt von „Beleg senden“.",
+            "props": {},
+            "parent": null,
+            "z": 14.0
+          }
+        ],
+        "edges": [
+          {
+            "id": "c_d5c55c38eb84",
+            "kind": "control_flow",
+            "source": "n_2a634991c256",
+            "target": "n_bf7aac3377ee",
+            "name": "",
+            "props": {}
+          },
+          {
+            "id": "c_ef115656c0a0",
+            "kind": "control_flow",
+            "source": "n_bf7aac3377ee",
+            "target": "n_3aeea683e4cc",
+            "name": "",
+            "props": {}
+          },
+          {
+            "id": "c_c5fdcb05e534",
+            "kind": "control_flow",
+            "source": "n_3aeea683e4cc",
+            "target": "n_bf7aac3377ee",
+            "name": "",
+            "props": {
+              "guard": "Anmeldung fehlgeschlagen",
+              "routing": "orthogonal"
+            }
+          },
+          {
+            "id": "c_50083dc681df",
+            "kind": "control_flow",
+            "source": "n_3aeea683e4cc",
+            "target": "n_25d57c144388",
+            "name": "",
+            "props": {
+              "guard": "angemeldet"
+            }
+          },
+          {
+            "id": "c_e3d3733b6cf4",
+            "kind": "control_flow",
+            "source": "n_25d57c144388",
+            "target": "n_4e0c45ecb817",
+            "name": "",
+            "props": {}
+          },
+          {
+            "id": "c_d816b880e069",
+            "kind": "control_flow",
+            "source": "n_4e0c45ecb817",
+            "target": "n_25d57c144388",
+            "name": "",
+            "props": {
+              "guard": "abgelehnt und Versuch < 3",
+              "routing": "orthogonal"
+            }
+          },
+          {
+            "id": "c_5f48a32eb975",
+            "kind": "control_flow",
+            "source": "n_4e0c45ecb817",
+            "target": "n_61e004d02167",
+            "name": "",
+            "props": {
+              "guard": "abgelehnt, 3. Versuch"
+            }
+          },
+          {
+            "id": "c_79731c413f17",
+            "kind": "control_flow",
+            "source": "n_4e0c45ecb817",
+            "target": "n_b96f42005531",
+            "name": "",
+            "props": {
+              "guard": "bezahlt"
+            }
+          },
+          {
+            "id": "c_bf17ddc248f1",
+            "kind": "control_flow",
+            "source": "n_b96f42005531",
+            "target": "n_0909ec5a4b4e",
+            "name": "",
+            "props": {}
+          },
+          {
+            "id": "c_6f68bdee4ca0",
+            "kind": "control_flow",
+            "source": "n_b96f42005531",
+            "target": "n_2fa00f9c09d3",
+            "name": "",
+            "props": {}
+          },
+          {
+            "id": "c_d33f1f8937d2",
+            "kind": "control_flow",
+            "source": "n_0909ec5a4b4e",
+            "target": "n_fd863c2abea4",
+            "name": "",
+            "props": {}
+          },
+          {
+            "id": "c_db01b38aa576",
+            "kind": "control_flow",
+            "source": "n_2fa00f9c09d3",
+            "target": "n_fd863c2abea4",
+            "name": "",
+            "props": {}
+          },
+          {
+            "id": "c_95b5060f57fb",
+            "kind": "control_flow",
+            "source": "n_fd863c2abea4",
+            "target": "n_013c37f05be4",
+            "name": "",
+            "props": {}
+          },
+          {
+            "id": "c_ec999716ead8",
+            "kind": "control_flow",
+            "source": "n_013c37f05be4",
+            "target": "n_daaf57132b95",
+            "name": "",
+            "props": {}
+          },
+          {
+            "id": "c_ba0412d9338b",
+            "kind": "note_link",
+            "source": "n_ff71383b113c",
+            "target": "n_bf7aac3377ee",
+            "name": "",
+            "props": {}
+          }
+        ],
+        "props": {}
+      },
+      {
+        "id": "d_71cdf4f10263",
+        "type": "sequence",
+        "name": "Login",
+        "nodes": [
+          {
+            "id": "n_70d57485c89d",
+            "kind": "actor_lifeline",
+            "x": 40.0,
+            "y": 30.0,
+            "w": 90.0,
+            "h": 270.0,
+            "name": "Kunde",
+            "props": {},
+            "parent": null,
+            "z": 1.0
+          },
+          {
+            "id": "n_09ce0f45a903",
+            "kind": "lifeline",
+            "x": 240.0,
+            "y": 30.0,
+            "w": 130.0,
+            "h": 310.0,
+            "name": "web",
+            "props": {
+              "type": "Webshop"
+            },
+            "parent": null,
+            "z": 2.0
+          },
+          {
+            "id": "n_962bad44b51e",
+            "kind": "lifeline",
+            "x": 440.0,
+            "y": 30.0,
+            "w": 140.27,
+            "h": 310.0,
+            "name": "auth",
+            "props": {
+              "type": "Anmeldedienst"
+            },
+            "parent": null,
+            "z": 3.0
+          }
+        ],
+        "edges": [
+          {
+            "id": "c_1a363bcf2a88",
+            "kind": "sync_msg",
+            "source": "n_70d57485c89d",
+            "target": "n_09ce0f45a903",
+            "name": "anmelden(name, passwort)",
+            "props": {
+              "y": 130
+            }
+          },
+          {
+            "id": "c_1c41c68b5540",
+            "kind": "sync_msg",
+            "source": "n_09ce0f45a903",
+            "target": "n_962bad44b51e",
+            "name": "pruefe(daten)",
+            "props": {
+              "y": 170
+            }
+          },
+          {
+            "id": "c_52cd730e666b",
+            "kind": "reply_msg",
+            "source": "n_962bad44b51e",
+            "target": "n_09ce0f45a903",
+            "name": "ok / fehler",
+            "props": {
+              "y": 210
+            }
+          },
+          {
+            "id": "c_7c0e0e411fa5",
+            "kind": "reply_msg",
+            "source": "n_09ce0f45a903",
+            "target": "n_70d57485c89d",
+            "name": "Ergebnis",
+            "props": {
+              "y": 250
+            }
+          }
+        ],
+        "props": {}
+      },
+      {
+        "id": "d_5c6a42ac1437",
+        "type": "sequence",
+        "name": "Zahlung",
+        "nodes": [
+          {
+            "id": "n_e4c43e3f40aa",
+            "kind": "lifeline",
+            "x": 40.0,
+            "y": 30.0,
+            "w": 130.0,
+            "h": 230.0,
+            "name": "shop",
+            "props": {
+              "type": "Webshop"
+            },
+            "parent": null,
+            "z": 1.0
+          },
+          {
+            "id": "n_f1dec80c8e5f",
+            "kind": "lifeline",
+            "x": 240.0,
+            "y": 30.0,
+            "w": 130.0,
+            "h": 230.0,
+            "name": "zd",
+            "props": {
+              "type": "Zahlungsdienst"
+            },
+            "parent": null,
+            "z": 2.0
+          }
+        ],
+        "edges": [
+          {
+            "id": "c_a2b4ecfd0376",
+            "kind": "sync_msg",
+            "source": "n_e4c43e3f40aa",
+            "target": "n_f1dec80c8e5f",
+            "name": "bezahlen(betrag)",
+            "props": {
+              "y": 130
+            }
+          },
+          {
+            "id": "c_304b4a1614f9",
+            "kind": "reply_msg",
+            "source": "n_f1dec80c8e5f",
+            "target": "n_e4c43e3f40aa",
+            "name": "bezahlt / abgelehnt",
+            "props": {
+              "y": 170
+            }
+          }
+        ],
+        "props": {}
+      },
+      {
+        "id": "d_fe125e31c0a1",
+        "type": "communication",
+        "name": "Bestellung erfassen",
+        "nodes": [
+          {
+            "id": "n_191c4b4e60d9",
+            "kind": "comm_object",
+            "x": 40.0,
+            "y": 60.0,
+            "w": 170.0,
+            "h": 50.0,
+            "name": "strg",
+            "props": {
+              "classifier": "Steuerung"
+            },
+            "parent": null,
+            "z": 1.0
+          },
+          {
+            "id": "n_ca9d7e48e8ca",
+            "kind": "comm_object",
+            "x": 380.0,
+            "y": 60.0,
+            "w": 170.0,
+            "h": 50.0,
+            "name": "",
+            "props": {
+              "classifier": "Bestellung"
+            },
+            "parent": null,
+            "z": 2.0
+          }
+        ],
+        "edges": [
+          {
+            "id": "c_7cf7cf508c9c",
+            "kind": "comm_link",
+            "source": "n_191c4b4e60d9",
+            "target": "n_ca9d7e48e8ca",
+            "name": "",
+            "props": {
+              "messages": [
+                {
+                  "id": "m_5432ba0acd4c",
+                  "direction": "forward",
+                  "kind": "sync",
+                  "number": "1",
+                  "operation": "anlegen",
+                  "arguments": "kunde"
+                },
+                {
+                  "id": "m_0b1969ca8b3a",
+                  "direction": "forward",
+                  "kind": "sync",
+                  "number": "1.1",
+                  "operation": "hinzufuegen",
+                  "arguments": "positionen"
+                }
+              ]
+            }
+          }
+        ],
+        "props": {}
+      },
+      {
+        "id": "d_010a4260116d",
+        "type": "sequence",
+        "name": "Lager reservieren",
+        "nodes": [
+          {
+            "id": "n_02db90c6d0ab",
+            "kind": "lifeline",
+            "x": 40.0,
+            "y": 30.0,
+            "w": 130.0,
+            "h": 230.0,
+            "name": "shop",
+            "props": {
+              "type": "Webshop"
+            },
+            "parent": null,
+            "z": 1.0
+          },
+          {
+            "id": "n_a6401847fc2e",
+            "kind": "lifeline",
+            "x": 240.0,
+            "y": 30.0,
+            "w": 130.0,
+            "h": 230.0,
+            "name": "lager",
+            "props": {
+              "type": "Lager"
+            },
+            "parent": null,
+            "z": 2.0
+          }
+        ],
+        "edges": [
+          {
+            "id": "c_b18819021c3b",
+            "kind": "sync_msg",
+            "source": "n_02db90c6d0ab",
+            "target": "n_a6401847fc2e",
+            "name": "reservieren(artikel)",
+            "props": {
+              "y": 130
+            }
+          },
+          {
+            "id": "c_06204e08f740",
+            "kind": "reply_msg",
+            "source": "n_a6401847fc2e",
+            "target": "n_02db90c6d0ab",
+            "name": "reserviert",
+            "props": {
+              "y": 170
+            }
+          }
+        ],
+        "props": {}
+      },
+      {
+        "id": "d_253f10871948",
+        "type": "sequence",
+        "name": "Beleg senden",
+        "nodes": [
+          {
+            "id": "n_d07681c5d2ca",
+            "kind": "lifeline",
+            "x": 40.0,
+            "y": 30.0,
+            "w": 130.0,
+            "h": 230.0,
+            "name": "shop",
+            "props": {
+              "type": "Webshop"
+            },
+            "parent": null,
+            "z": 1.0
+          },
+          {
+            "id": "n_21cc5e9161d0",
+            "kind": "actor_lifeline",
+            "x": 240.0,
+            "y": 30.0,
+            "w": 90.0,
+            "h": 190.0,
+            "name": "Kunde",
+            "props": {},
+            "parent": null,
+            "z": 2.0
+          }
+        ],
+        "edges": [
+          {
+            "id": "c_ec9453e5abe9",
+            "kind": "async_msg",
+            "source": "n_d07681c5d2ca",
+            "target": "n_21cc5e9161d0",
+            "name": "sendeBeleg(nr)",
+            "props": {
+              "y": 130
+            }
+          },
+          {
+            "id": "c_73ff7f51d3dd",
+            "kind": "async_msg",
+            "source": "n_21cc5e9161d0",
+            "target": "n_d07681c5d2ca",
+            "name": "bestaetigeEmpfang()",
+            "props": {
+              "y": 170
+            }
+          }
+        ],
+        "props": {}
+      }
+    ]
+  }
+}

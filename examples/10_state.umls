@@ -1,0 +1,270 @@
+{
+  "format": "UMLStudio-Projekt",
+  "version": 1,
+  "app_version": "1.3.0",
+  "saved_at": "2026-11-10T08:43:41",
+  "project": {
+    "name": "Zustandsdiagramm – Beispiel",
+    "props": {},
+    "diagrams": [
+      {
+        "id": "d_e4efda282ebe",
+        "type": "state",
+        "name": "Zustandsdiagramm 1",
+        "nodes": [
+          {
+            "id": "n_1183d985a46f",
+            "kind": "initial",
+            "x": 60.0,
+            "y": 80.0,
+            "w": 26.0,
+            "h": 26.0,
+            "name": "",
+            "props": {},
+            "parent": null,
+            "z": 1.0
+          },
+          {
+            "id": "n_65c232b0d91b",
+            "kind": "state",
+            "x": 140.0,
+            "y": 60.0,
+            "w": 160.0,
+            "h": 70.0,
+            "name": "Offen",
+            "props": {
+              "activities": "entry / anlegen()"
+            },
+            "parent": null,
+            "z": 2.0
+          },
+          {
+            "id": "n_62dc877e52ed",
+            "kind": "composite_state",
+            "x": 520.0,
+            "y": 30.0,
+            "w": 360.0,
+            "h": 209.33,
+            "name": "In Bearbeitung",
+            "props": {},
+            "parent": null,
+            "z": 3.0
+          },
+          {
+            "id": "n_5e8762fd8513",
+            "kind": "initial",
+            "x": 550.0,
+            "y": 99.33,
+            "w": 26.0,
+            "h": 26.0,
+            "name": "",
+            "props": {},
+            "parent": "n_6e0def4e0a0f",
+            "z": 4.0
+          },
+          {
+            "id": "n_a1b5843a8793",
+            "kind": "state",
+            "x": 610.0,
+            "y": 79.33,
+            "w": 110.0,
+            "h": 50.0,
+            "name": "Bezahlt",
+            "props": {},
+            "parent": "n_6e0def4e0a0f",
+            "z": 5.0
+          },
+          {
+            "id": "n_60e4721cb0cc",
+            "kind": "history",
+            "x": 810.0,
+            "y": 89.33,
+            "w": 30.0,
+            "h": 30.0,
+            "name": "",
+            "props": {},
+            "parent": "n_6e0def4e0a0f",
+            "z": 6.0
+          },
+          {
+            "id": "n_6e0def4e0a0f",
+            "kind": "region",
+            "x": 520.0,
+            "y": 59.33,
+            "w": 360.0,
+            "h": 90.0,
+            "name": "Zahlung",
+            "props": {},
+            "parent": "n_62dc877e52ed",
+            "z": 7.0
+          },
+          {
+            "id": "n_fe3bb0959300",
+            "kind": "region",
+            "x": 520.0,
+            "y": 149.33,
+            "w": 360.0,
+            "h": 90.0,
+            "name": "Versand",
+            "props": {},
+            "parent": "n_62dc877e52ed",
+            "z": 8.0
+          },
+          {
+            "id": "n_8ba3fbee22a0",
+            "kind": "initial",
+            "x": 545.0,
+            "y": 194.33,
+            "w": 26.0,
+            "h": 26.0,
+            "name": "",
+            "props": {},
+            "parent": "n_fe3bb0959300",
+            "z": 9.0
+          },
+          {
+            "id": "n_4b12bf123473",
+            "kind": "state",
+            "x": 660.0,
+            "y": 179.33,
+            "w": 110.0,
+            "h": 50.0,
+            "name": "Verpackt",
+            "props": {},
+            "parent": "n_fe3bb0959300",
+            "z": 10.0
+          },
+          {
+            "id": "n_c8109ad96423",
+            "kind": "choice",
+            "x": 230.0,
+            "y": 330.0,
+            "w": 36.0,
+            "h": 36.0,
+            "name": "",
+            "props": {},
+            "parent": null,
+            "z": 11.0
+          },
+          {
+            "id": "n_1a6783074645",
+            "kind": "state",
+            "x": 520.0,
+            "y": 360.0,
+            "w": 160.64,
+            "h": 70.0,
+            "name": "Versendet",
+            "props": {
+              "activities": "do / sendungVerfolgen()"
+            },
+            "parent": null,
+            "z": 12.0
+          },
+          {
+            "id": "n_aa1144327563",
+            "kind": "final",
+            "x": 140.0,
+            "y": 430.0,
+            "w": 30.0,
+            "h": 30.0,
+            "name": "",
+            "props": {},
+            "parent": null,
+            "z": 13.0
+          }
+        ],
+        "edges": [
+          {
+            "id": "c_c6dc4d34ef07",
+            "kind": "transition",
+            "source": "n_1183d985a46f",
+            "target": "n_65c232b0d91b",
+            "name": "",
+            "props": {}
+          },
+          {
+            "id": "c_9802abfce40b",
+            "kind": "transition",
+            "source": "n_65c232b0d91b",
+            "target": "n_62dc877e52ed",
+            "name": "",
+            "props": {
+              "trigger": "bezahlen",
+              "guard": "Betrag ok",
+              "effect": "quittieren()"
+            }
+          },
+          {
+            "id": "c_31902bd1cc1b",
+            "kind": "transition",
+            "source": "n_5e8762fd8513",
+            "target": "n_a1b5843a8793",
+            "name": "",
+            "props": {}
+          },
+          {
+            "id": "c_9e5e39eb2115",
+            "kind": "transition",
+            "source": "n_8ba3fbee22a0",
+            "target": "n_4b12bf123473",
+            "name": "",
+            "props": {
+              "trigger": "verpacken"
+            }
+          },
+          {
+            "id": "c_f25f53eeed2d",
+            "kind": "transition",
+            "source": "n_62dc877e52ed",
+            "target": "n_c8109ad96423",
+            "name": "",
+            "props": {
+              "trigger": "abschließen"
+            }
+          },
+          {
+            "id": "c_d473028ff5f5",
+            "kind": "transition",
+            "source": "n_c8109ad96423",
+            "target": "n_1a6783074645",
+            "name": "",
+            "props": {
+              "guard": "Adresse ok"
+            }
+          },
+          {
+            "id": "c_703a9647741b",
+            "kind": "transition",
+            "source": "n_c8109ad96423",
+            "target": "n_aa1144327563",
+            "name": "",
+            "props": {
+              "guard": "sonst"
+            }
+          },
+          {
+            "id": "c_90da282a9af6",
+            "kind": "transition",
+            "source": "n_65c232b0d91b",
+            "target": "n_65c232b0d91b",
+            "name": "",
+            "props": {
+              "trigger": "ändern"
+            }
+          },
+          {
+            "id": "c_3df4bba338c7",
+            "kind": "transition",
+            "source": "n_65c232b0d91b",
+            "target": "n_aa1144327563",
+            "name": "",
+            "props": {
+              "trigger": "stornieren"
+            }
+          }
+        ],
+        "props": {}
+      }
+    ]
+  }
+}

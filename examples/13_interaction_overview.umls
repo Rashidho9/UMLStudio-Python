@@ -1,0 +1,664 @@
+{
+  "format": "UMLStudio-Projekt",
+  "version": 1,
+  "app_version": "1.4.0",
+  "saved_at": "2026-11-10T09:03:05",
+  "project": {
+    "name": "Interaktionsübersichtsdiagramm – Beispiel",
+    "props": {},
+    "diagrams": [
+      {
+        "id": "d_b332c18d69fb",
+        "type": "interaction_overview",
+        "name": "Übersicht: Bestellabwicklung",
+        "nodes": [
+          {
+            "id": "n_df3b238b4d79",
+            "kind": "io_frame",
+            "x": 20.0,
+            "y": 20.0,
+            "w": 640.0,
+            "h": 1000.0,
+            "name": "Bestellabwicklung",
+            "props": {},
+            "parent": null,
+            "z": 1.0
+          },
+          {
+            "id": "n_c405fb3d5eae",
+            "kind": "initial",
+            "x": 317.0,
+            "y": 70.0,
+            "w": 26.0,
+            "h": 26.0,
+            "name": "",
+            "props": {},
+            "parent": "n_df3b238b4d79",
+            "z": 2.0
+          },
+          {
+            "id": "n_f3a4ba20f04f",
+            "kind": "io_ref",
+            "x": 225.0,
+            "y": 120.0,
+            "w": 210.0,
+            "h": 64.0,
+            "name": "",
+            "props": {
+              "target": "d_911dd316f70d",
+              "target_name": "Login"
+            },
+            "parent": "n_df3b238b4d79",
+            "z": 3.0
+          },
+          {
+            "id": "n_2c632b82d35b",
+            "kind": "decision",
+            "x": 310.0,
+            "y": 220.0,
+            "w": 40.0,
+            "h": 40.0,
+            "name": "",
+            "props": {},
+            "parent": "n_df3b238b4d79",
+            "z": 4.0
+          },
+          {
+            "id": "n_6e29685cbc3e",
+            "kind": "io_ref",
+            "x": 225.0,
+            "y": 300.0,
+            "w": 210.0,
+            "h": 64.0,
+            "name": "",
+            "props": {
+              "target": "d_4f9795069e76",
+              "target_name": "Zahlung"
+            },
+            "parent": "n_df3b238b4d79",
+            "z": 5.0
+          },
+          {
+            "id": "n_9c73fe9942a5",
+            "kind": "decision",
+            "x": 310.0,
+            "y": 400.0,
+            "w": 40.0,
+            "h": 40.0,
+            "name": "",
+            "props": {},
+            "parent": "n_df3b238b4d79",
+            "z": 6.0
+          },
+          {
+            "id": "n_9e23728c58f0",
+            "kind": "final",
+            "x": 140.0,
+            "y": 405.0,
+            "w": 30.0,
+            "h": 30.0,
+            "name": "",
+            "props": {},
+            "parent": "n_df3b238b4d79",
+            "z": 7.0
+          },
+          {
+            "id": "n_f215a3b3390f",
+            "kind": "fork",
+            "x": 180.0,
+            "y": 490.0,
+            "w": 300.0,
+            "h": 8.0,
+            "name": "",
+            "props": {},
+            "parent": "n_df3b238b4d79",
+            "z": 8.0
+          },
+          {
+            "id": "n_71551f5d9132",
+            "kind": "io_ref",
+            "x": 90.0,
+            "y": 540.0,
+            "w": 210.0,
+            "h": 64.0,
+            "name": "",
+            "props": {
+              "target": "d_0cda5a39c223",
+              "target_name": "Bestellung erfassen"
+            },
+            "parent": "n_df3b238b4d79",
+            "z": 9.0
+          },
+          {
+            "id": "n_17faabd3801f",
+            "kind": "io_ref",
+            "x": 360.0,
+            "y": 540.0,
+            "w": 210.0,
+            "h": 64.0,
+            "name": "",
+            "props": {
+              "target": "d_b2fd61b23ac9",
+              "target_name": "Lager reservieren"
+            },
+            "parent": "n_df3b238b4d79",
+            "z": 10.0
+          },
+          {
+            "id": "n_f3665a7345ea",
+            "kind": "fork",
+            "x": 180.0,
+            "y": 650.0,
+            "w": 300.0,
+            "h": 8.0,
+            "name": "",
+            "props": {},
+            "parent": "n_df3b238b4d79",
+            "z": 11.0
+          },
+          {
+            "id": "n_a076fce73b09",
+            "kind": "io_inline",
+            "x": 170.0,
+            "y": 700.0,
+            "w": 320.0,
+            "h": 210.0,
+            "name": "",
+            "props": {
+              "target": "d_07499c13d13f",
+              "target_name": "Beleg senden"
+            },
+            "parent": "n_df3b238b4d79",
+            "z": 12.0
+          },
+          {
+            "id": "n_b3e2230ddfdf",
+            "kind": "final",
+            "x": 315.0,
+            "y": 950.0,
+            "w": 30.0,
+            "h": 30.0,
+            "name": "",
+            "props": {},
+            "parent": "n_df3b238b4d79",
+            "z": 13.0
+          },
+          {
+            "id": "n_8823ddf3ee87",
+            "kind": "note",
+            "x": 700.0,
+            "y": 120.0,
+            "w": 254.05,
+            "h": 85.31,
+            "name": "ref = Verweis auf ein eigenes Diagramm\n(Doppelklick öffnet es).\nUnten: Inline-Interaktion mit dem\nechten Inhalt von „Beleg senden“.",
+            "props": {},
+            "parent": null,
+            "z": 14.0
+          }
+        ],
+        "edges": [
+          {
+            "id": "c_410dd869e1b7",
+            "kind": "control_flow",
+            "source": "n_c405fb3d5eae",
+            "target": "n_f3a4ba20f04f",
+            "name": "",
+            "props": {}
+          },
+          {
+            "id": "c_dc9d3e8b80e9",
+            "kind": "control_flow",
+            "source": "n_f3a4ba20f04f",
+            "target": "n_2c632b82d35b",
+            "name": "",
+            "props": {}
+          },
+          {
+            "id": "c_2f434d08c0d4",
+            "kind": "control_flow",
+            "source": "n_2c632b82d35b",
+            "target": "n_f3a4ba20f04f",
+            "name": "",
+            "props": {
+              "guard": "Anmeldung fehlgeschlagen",
+              "routing": "orthogonal"
+            }
+          },
+          {
+            "id": "c_a654bee18eaf",
+            "kind": "control_flow",
+            "source": "n_2c632b82d35b",
+            "target": "n_6e29685cbc3e",
+            "name": "",
+            "props": {
+              "guard": "angemeldet"
+            }
+          },
+          {
+            "id": "c_94928b8dc548",
+            "kind": "control_flow",
+            "source": "n_6e29685cbc3e",
+            "target": "n_9c73fe9942a5",
+            "name": "",
+            "props": {}
+          },
+          {
+            "id": "c_f2d7d95b4147",
+            "kind": "control_flow",
+            "source": "n_9c73fe9942a5",
+            "target": "n_6e29685cbc3e",
+            "name": "",
+            "props": {
+              "guard": "abgelehnt und Versuch < 3",
+              "routing": "orthogonal"
+            }
+          },
+          {
+            "id": "c_43428ffbcf7e",
+            "kind": "control_flow",
+            "source": "n_9c73fe9942a5",
+            "target": "n_9e23728c58f0",
+            "name": "",
+            "props": {
+              "guard": "abgelehnt, 3. Versuch"
+            }
+          },
+          {
+            "id": "c_2976c2a2c31f",
+            "kind": "control_flow",
+            "source": "n_9c73fe9942a5",
+            "target": "n_f215a3b3390f",
+            "name": "",
+            "props": {
+              "guard": "bezahlt"
+            }
+          },
+          {
+            "id": "c_7e674f021411",
+            "kind": "control_flow",
+            "source": "n_f215a3b3390f",
+            "target": "n_71551f5d9132",
+            "name": "",
+            "props": {}
+          },
+          {
+            "id": "c_3035e77d7ac7",
+            "kind": "control_flow",
+            "source": "n_f215a3b3390f",
+            "target": "n_17faabd3801f",
+            "name": "",
+            "props": {}
+          },
+          {
+            "id": "c_4887167409fc",
+            "kind": "control_flow",
+            "source": "n_71551f5d9132",
+            "target": "n_f3665a7345ea",
+            "name": "",
+            "props": {}
+          },
+          {
+            "id": "c_d3e55d3d28c7",
+            "kind": "control_flow",
+            "source": "n_17faabd3801f",
+            "target": "n_f3665a7345ea",
+            "name": "",
+            "props": {}
+          },
+          {
+            "id": "c_cdd73003e2c4",
+            "kind": "control_flow",
+            "source": "n_f3665a7345ea",
+            "target": "n_a076fce73b09",
+            "name": "",
+            "props": {}
+          },
+          {
+            "id": "c_e8cf912ad910",
+            "kind": "control_flow",
+            "source": "n_a076fce73b09",
+            "target": "n_b3e2230ddfdf",
+            "name": "",
+            "props": {}
+          },
+          {
+            "id": "c_f8216e350fa6",
+            "kind": "note_link",
+            "source": "n_8823ddf3ee87",
+            "target": "n_f3a4ba20f04f",
+            "name": "",
+            "props": {}
+          }
+        ],
+        "props": {}
+      },
+      {
+        "id": "d_911dd316f70d",
+        "type": "sequence",
+        "name": "Login",
+        "nodes": [
+          {
+            "id": "n_4ac87762e370",
+            "kind": "actor_lifeline",
+            "x": 40.0,
+            "y": 30.0,
+            "w": 90.0,
+            "h": 270.0,
+            "name": "Kunde",
+            "props": {},
+            "parent": null,
+            "z": 1.0
+          },
+          {
+            "id": "n_b8b922d1cbbb",
+            "kind": "lifeline",
+            "x": 240.0,
+            "y": 30.0,
+            "w": 130.0,
+            "h": 310.0,
+            "name": "web",
+            "props": {
+              "type": "Webshop"
+            },
+            "parent": null,
+            "z": 2.0
+          },
+          {
+            "id": "n_90bf0b8e017f",
+            "kind": "lifeline",
+            "x": 440.0,
+            "y": 30.0,
+            "w": 140.27,
+            "h": 310.0,
+            "name": "auth",
+            "props": {
+              "type": "Anmeldedienst"
+            },
+            "parent": null,
+            "z": 3.0
+          }
+        ],
+        "edges": [
+          {
+            "id": "c_6ed4688b43ab",
+            "kind": "sync_msg",
+            "source": "n_4ac87762e370",
+            "target": "n_b8b922d1cbbb",
+            "name": "anmelden(name, passwort)",
+            "props": {
+              "y": 130
+            }
+          },
+          {
+            "id": "c_1ce8e4219748",
+            "kind": "sync_msg",
+            "source": "n_b8b922d1cbbb",
+            "target": "n_90bf0b8e017f",
+            "name": "pruefe(daten)",
+            "props": {
+              "y": 170
+            }
+          },
+          {
+            "id": "c_8930f888d3b2",
+            "kind": "reply_msg",
+            "source": "n_90bf0b8e017f",
+            "target": "n_b8b922d1cbbb",
+            "name": "ok / fehler",
+            "props": {
+              "y": 210
+            }
+          },
+          {
+            "id": "c_c763379a5d7e",
+            "kind": "reply_msg",
+            "source": "n_b8b922d1cbbb",
+            "target": "n_4ac87762e370",
+            "name": "Ergebnis",
+            "props": {
+              "y": 250
+            }
+          }
+        ],
+        "props": {}
+      },
+      {
+        "id": "d_4f9795069e76",
+        "type": "sequence",
+        "name": "Zahlung",
+        "nodes": [
+          {
+            "id": "n_ce25a47d3c3e",
+            "kind": "lifeline",
+            "x": 40.0,
+            "y": 30.0,
+            "w": 130.0,
+            "h": 230.0,
+            "name": "shop",
+            "props": {
+              "type": "Webshop"
+            },
+            "parent": null,
+            "z": 1.0
+          },
+          {
+            "id": "n_f983a3c38ce1",
+            "kind": "lifeline",
+            "x": 240.0,
+            "y": 30.0,
+            "w": 130.0,
+            "h": 230.0,
+            "name": "zd",
+            "props": {
+              "type": "Zahlungsdienst"
+            },
+            "parent": null,
+            "z": 2.0
+          }
+        ],
+        "edges": [
+          {
+            "id": "c_078b1ab9b755",
+            "kind": "sync_msg",
+            "source": "n_ce25a47d3c3e",
+            "target": "n_f983a3c38ce1",
+            "name": "bezahlen(betrag)",
+            "props": {
+              "y": 130
+            }
+          },
+          {
+            "id": "c_74c8d2502edb",
+            "kind": "reply_msg",
+            "source": "n_f983a3c38ce1",
+            "target": "n_ce25a47d3c3e",
+            "name": "bezahlt / abgelehnt",
+            "props": {
+              "y": 170
+            }
+          }
+        ],
+        "props": {}
+      },
+      {
+        "id": "d_0cda5a39c223",
+        "type": "communication",
+        "name": "Bestellung erfassen",
+        "nodes": [
+          {
+            "id": "n_7812772f060c",
+            "kind": "comm_object",
+            "x": 40.0,
+            "y": 60.0,
+            "w": 170.0,
+            "h": 50.0,
+            "name": "strg",
+            "props": {
+              "classifier": "Steuerung"
+            },
+            "parent": null,
+            "z": 1.0
+          },
+          {
+            "id": "n_9de4a40821a1",
+            "kind": "comm_object",
+            "x": 380.0,
+            "y": 60.0,
+            "w": 170.0,
+            "h": 50.0,
+            "name": "",
+            "props": {
+              "classifier": "Bestellung"
+            },
+            "parent": null,
+            "z": 2.0
+          }
+        ],
+        "edges": [
+          {
+            "id": "c_7305629cd553",
+            "kind": "comm_link",
+            "source": "n_7812772f060c",
+            "target": "n_9de4a40821a1",
+            "name": "",
+            "props": {
+              "messages": [
+                {
+                  "id": "m_6af09f0bd90c",
+                  "direction": "forward",
+                  "kind": "sync",
+                  "number": "1",
+                  "operation": "anlegen",
+                  "arguments": "kunde"
+                },
+                {
+                  "id": "m_1efb905db419",
+                  "direction": "forward",
+                  "kind": "sync",
+                  "number": "1.1",
+                  "operation": "hinzufuegen",
+                  "arguments": "positionen"
+                }
+              ]
+            }
+          }
+        ],
+        "props": {}
+      },
+      {
+        "id": "d_b2fd61b23ac9",
+        "type": "sequence",
+        "name": "Lager reservieren",
+        "nodes": [
+          {
+            "id": "n_f02add27cc14",
+            "kind": "lifeline",
+            "x": 40.0,
+            "y": 30.0,
+            "w": 130.0,
+            "h": 230.0,
+            "name": "shop",
+            "props": {
+              "type": "Webshop"
+            },
+            "parent": null,
+            "z": 1.0
+          },
+          {
+            "id": "n_8235e98985f0",
+            "kind": "lifeline",
+            "x": 240.0,
+            "y": 30.0,
+            "w": 130.0,
+            "h": 230.0,
+            "name": "lager",
+            "props": {
+              "type": "Lager"
+            },
+            "parent": null,
+            "z": 2.0
+          }
+        ],
+        "edges": [
+          {
+            "id": "c_c1bef983d060",
+            "kind": "sync_msg",
+            "source": "n_f02add27cc14",
+            "target": "n_8235e98985f0",
+            "name": "reservieren(artikel)",
+            "props": {
+              "y": 130
+            }
+          },
+          {
+            "id": "c_c403db43c3b9",
+            "kind": "reply_msg",
+            "source": "n_8235e98985f0",
+            "target": "n_f02add27cc14",
+            "name": "reserviert",
+            "props": {
+              "y": 170
+            }
+          }
+        ],
+        "props": {}
+      },
+      {
+        "id": "d_07499c13d13f",
+        "type": "sequence",
+        "name": "Beleg senden",
+        "nodes": [
+          {
+            "id": "n_a40383bb4103",
+            "kind": "lifeline",
+            "x": 40.0,
+            "y": 30.0,
+            "w": 130.0,
+            "h": 230.0,
+            "name": "shop",
+            "props": {
+              "type": "Webshop"
+            },
+            "parent": null,
+            "z": 1.0
+          },
+          {
+            "id": "n_3126cfe076fe",
+            "kind": "actor_lifeline",
+            "x": 240.0,
+            "y": 30.0,
+            "w": 90.0,
+            "h": 190.0,
+            "name": "Kunde",
+            "props": {},
+            "parent": null,
+            "z": 2.0
+          }
+        ],
+        "edges": [
+          {
+            "id": "c_55aff007a291",
+            "kind": "async_msg",
+            "source": "n_a40383bb4103",
+            "target": "n_3126cfe076fe",
+            "name": "sendeBeleg(nr)",
+            "props": {
+              "y": 130
+            }
+          },
+          {
+            "id": "c_7d6901c854e4",
+            "kind": "async_msg",
+            "source": "n_3126cfe076fe",
+            "target": "n_a40383bb4103",
+            "name": "bestaetigeEmpfang()",
+            "props": {
+              "y": 170
+            }
+          }
+        ],
+        "props": {}
+      }
+    ]
+  }
+}

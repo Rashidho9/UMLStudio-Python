@@ -1,0 +1,118 @@
+{
+  "format": "UMLStudio-Projekt",
+  "version": 1,
+  "app_version": "1.3.0",
+  "saved_at": "2026-11-10T08:43:41",
+  "project": {
+    "name": "Paketdiagramm – Beispiel",
+    "props": {},
+    "diagrams": [
+      {
+        "id": "d_06863b5c0788",
+        "type": "package",
+        "name": "Paketdiagramm 1",
+        "nodes": [
+          {
+            "id": "n_62b8c09a4523",
+            "kind": "package",
+            "x": 40.0,
+            "y": 40.0,
+            "w": 300.0,
+            "h": 200.0,
+            "name": "ui",
+            "props": {},
+            "parent": null,
+            "z": 1.0
+          },
+          {
+            "id": "n_faa7f2dd8e57",
+            "kind": "class",
+            "x": 70.0,
+            "y": 100.0,
+            "w": 160.0,
+            "h": 80.0,
+            "name": "MainWindow",
+            "props": {},
+            "parent": "n_62b8c09a4523",
+            "z": 2.0
+          },
+          {
+            "id": "n_31df95bdfc7d",
+            "kind": "package",
+            "x": 460.0,
+            "y": 40.0,
+            "w": 320.0,
+            "h": 200.0,
+            "name": "model",
+            "props": {},
+            "parent": null,
+            "z": 3.0
+          },
+          {
+            "id": "n_f4b4ed341da7",
+            "kind": "class",
+            "x": 490.0,
+            "y": 100.0,
+            "w": 160.0,
+            "h": 80.0,
+            "name": "Kunde",
+            "props": {},
+            "parent": "n_31df95bdfc7d",
+            "z": 4.0
+          },
+          {
+            "id": "n_edc1b2007a3b",
+            "kind": "class",
+            "x": 640.0,
+            "y": 160.0,
+            "w": 110.0,
+            "h": 60.0,
+            "name": "Artikel",
+            "props": {},
+            "parent": "n_31df95bdfc7d",
+            "z": 5.0
+          },
+          {
+            "id": "n_23cf18435236",
+            "kind": "package",
+            "x": 460.0,
+            "y": 320.0,
+            "w": 320.0,
+            "h": 150.0,
+            "name": "datenbank",
+            "props": {},
+            "parent": null,
+            "z": 6.0
+          }
+        ],
+        "edges": [
+          {
+            "id": "c_e617c5d04e27",
+            "kind": "pkg_import",
+            "source": "n_62b8c09a4523",
+            "target": "n_31df95bdfc7d",
+            "name": "",
+            "props": {}
+          },
+          {
+            "id": "c_3667ed696452",
+            "kind": "dependency",
+            "source": "n_31df95bdfc7d",
+            "target": "n_23cf18435236",
+            "name": "nutzt",
+            "props": {}
+          },
+          {
+            "id": "c_a153a4d19cea",
+            "kind": "pkg_access",
+            "source": "n_62b8c09a4523",
+            "target": "n_23cf18435236",
+            "name": "",
+            "props": {}
+          }
+        ],
+        "props": {}
+      }
+    ]
+  }
+}

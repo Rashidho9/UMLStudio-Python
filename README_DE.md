@@ -1,0 +1,274 @@
+# UMLStudio
+
+UMLStudio ist ein Desktopprogramm zum **Erstellen, Bearbeiten, Speichern und Exportieren
+von UML-Diagrammen**. Es arbeitet vollständig **offline**. Sprache: Python 3, Oberfläche:
+PySide6 (Qt). Die Oberfläche ist deutsch.
+
+![Hauptfenster](docs/screenshot_hauptfenster.png)
+
+Kommunikations- und Timingdiagramm (Fenster offscreen unter Linux aufgenommen):
+[docs/screenshot_kommunikation.png](docs/screenshot_kommunikation.png),
+[docs/screenshot_timing.png](docs/screenshot_timing.png),
+[docs/screenshot_interaktionsuebersicht.png](docs/screenshot_interaktionsuebersicht.png)
+
+## 1. Was kann das Programm?
+
+* **13 Diagrammtypen:** Klassen-, Objekt-, Paket-, Kompositionsstruktur-, Komponenten-,
+  Verteilungs-, Anwendungsfall-, Sequenz-, Aktivitäts-, Zustands-, **Kommunikations-**,
+  **Timing-** (neu in 1.3.0) und **Interaktionsübersichtsdiagramm** (neu in 1.4.0).
+* **Interaktionsübersichtsdiagramm:** Kontrollfluss wie im Aktivitätsdiagramm (Start-/Endknoten,
+  Ablaufende, Verzweigung/Zusammenführung, Gabelung/Vereinigung waagerecht oder senkrecht,
+  `[Guard]` am Kontrollfluss, Schleifen über Rücksprung) im äußeren Rahmen `sd Name`; statt
+  Aktionen **Interaktionsreferenzen** (`ref` + Name eines Diagramms) und **Inline-Interaktionen**,
+  die den **echten Inhalt** eines Sequenz-, Kommunikations- oder Timingdiagramms des Projekts
+  verkleinert zeigen. Verknüpft wird über die stabile Diagramm-ID (Umbenennen ändert die
+  Beschriftung mit); gelöschte Ziele werden als „fehlt“ gemeldet.
+* **Kommunikationsdiagramm:** Objekte/Rollen (`objekt : Klasse` unterstrichen, anonym
+  `: Klasse`, Multiobjekt gestapelt), Links ohne Pfeilspitzen, beliebig viele nummerierte
+  Nachrichten je Link (z. B. `1`, `1.2.1`, `1a`/`1b`, `1.2* [i := 1..N]`, `[Wächter]`), jede mit
+  eigener Richtung und synchron (gefüllte Spitze) / asynchron (offene Spitze), als kleine Pfeile
+  parallel zum Link. Bearbeitung im Eigenschaftsbereich unter **„Nachrichten an diesem Link“**.
+* **Timingdiagramm:** gemeinsame lineare Zeitachse im **Timing-Rahmen** (Einheit, Achsenmarken,
+  relative Zeitmarken wie `t1 = 100`), **Zustands-Lebenslinien** (Zustände links, Verlauf als
+  Stufenlinie, senkrechte oder schräge Wechsel) und **Wertverlauf-Lebenslinien** (zwei Linien,
+  die sich bei Wertwechseln kreuzen, Wert im Abschnitt). Wechsel in der Tabelle
+  **„Verlauf (Wechsel)“** (Zeit | Zustand/Wert | Ereignis). **Zeitnachricht** von Sendezeit zu
+  Empfangszeit (schräg = Latenz), **Dauerschranke** `{d ≤ 2 s}` mit Mindest-/Höchstdauer (rot,
+  wenn verletzt) und **Zeitpunktschranke** `{t = …}`.
+* **Ein Projekt = mehrere Diagramme** in einer Datei (`.umls`, JSON-Format).
+* Elemente mit **UML-typischer Darstellung**: Klassen mit Abteilungen, Sichtbarkeit,
+  `{static}` (unterstrichen) und `{abstract}` (kursiv); Pakete mit Reiter; Komponenten mit
+  Symbol; Ports, Ball/Socket-Schnittstellen; 3D-Knoten; Akteure; Lebenslinien mit
+  gestrichelter Linie, Aktivierungsbalken, kombinierte Fragmente (alt/opt/loop …);
+  senkrechte und waagerechte Swimlanes, **Pins** an Aktionen; Start-/End-/Ablaufende-Knoten,
+  Verzweigung, Gabelung; Zustände mit entry/do/exit, zusammengesetzte Zustände mit
+  **orthogonalen Regionen**, Historie, Auswahl; **Kollaboration** (gestrichelte Ellipse);
+  **Assoziationsklasse**.
+* **Verbindungen** mit richtiger Notation: Vererbung (Dreieck), Realisierung (gestrichelt +
+  Dreieck), Aggregation (leere Raute), Komposition (gefüllte Raute), Abhängigkeit
+  (gestrichelt + offener Pfeil), «include»/«extend», synchrone/asynchrone Nachricht,
+  Antwort, Erzeugung, Kontroll-/Objektfluss mit [Guard], Transition `Ereignis [Guard] / Effekt`,
+  Multiplizitäten und Rollen an beiden Enden; Aggregation/Komposition auch zwischen Objekten;
+  «deploy» (Artefakt → Knoten) und «manifest» (Artefakt → Komponente).
+* Bearbeiten: Einfügen, Verschieben (Maus/Pfeiltasten), Größe ändern, Mehrfachauswahl
+  (Gummiband, Strg+Klick), Kopieren/Ausschneiden/Einfügen, Duplizieren, Löschen,
+  Ausrichten, Verteilen, gleiche Größe, Vorder-/Hintergrund, **Rückgängig/Wiederholen für
+  alle Änderungen**.
+* Container: Elemente in Pakete, Komponenten, Knoten, Systemgrenzen, Swimlanes,
+  Fragmente, zusammengesetzte Zustände usw. ziehen – sie bewegen sich mit. Ports rasten am
+  Rand ein, Pins am Rand von Aktionen, Aktivierungsbalken auf der Lebenslinie.
+* Ansicht: Zoom, Einpassen, Verschieben mit mittlerer Maustaste, Raster, Am Raster ausrichten.
+* **Export als PNG, SVG und PDF.**
+* **Modell prüfen** (z. B. zyklische Vererbung, fehlende Guards, Kanten vom Endknoten).
+* **Hintergrundbild zum Nachzeichnen** (z. B. Foto/Scan aus dem Unterricht), halbtransparent;
+  PDF-Seiten nur mit Zusatzpaket (siehe unten).
+* Sicherheit: Atomares Speichern, Nachfrage bei ungespeicherten Änderungen,
+  automatische Sicherung jede Minute und Wiederherstellung nach Absturz.
+
+Was **nicht** enthalten ist, steht ehrlich in [docs/FUNKTIONSUMFANG.md](docs/FUNKTIONSUMFANG.md).
+
+## 2. Installation unter Windows (Ordner `C:\Users\rashi\PycharmProjects\UMLStudio`)
+
+### 2a. Mit dem portablen Python im Unterordner `python` (empfohlen, kein venv)
+
+Liegt im Projektordner ein eingebettetes („embeddable“) Python, z. B. 3.13.9, unter
+`C:\Users\rashi\PycharmProjects\UMLStudio\python\python.exe`, wird **kein** venv benötigt.
+
+1. Die Datei `python\python313._pth` muss genau diese Zeilen enthalten:
+   ```text
+   python313.zip
+   .
+   ..
+   import site
+   ```
+   `..` macht den Projektordner (mit dem Paket `umlstudio` und `tests`) importierbar,
+   `import site` aktiviert `python\Lib\site-packages` für pip-Pakete.
+   Wichtig: Mit einer `._pth`-Datei ignoriert Python die Umgebungsvariable `PYTHONPATH`.
+2. pip einmalig nachrüsten (das eingebettete Python bringt kein pip mit), in der
+   Eingabeaufforderung:
+   ```bat
+   cd C:\Users\rashi\PycharmProjects\UMLStudio
+   curl -o get-pip.py https://bootstrap.pypa.io/get-pip.py
+   python\python.exe get-pip.py
+   ```
+3. Abhängigkeiten installieren – doppelt auf **`Setup_Windows.bat`** klicken (erkennt
+   `python\python.exe` automatisch) oder:
+   ```bat
+   python\python.exe -m pip install -r requirements-dev.txt
+   ```
+4. Starten: **`Start_UMLStudio.bat`** (nimmt `python\python.exe` automatisch) oder
+   `python\python.exe run.py`.
+5. Tests: `python\python.exe -m pytest`
+
+Das eingebettete Python hat kein `venv`-Modul und kein tkinter; beides braucht UMLStudio nicht.
+Der Ordner `python` gehört nicht zum Quellpaket und wird nicht mitgeliefert.
+
+### 2b. Mit installiertem Python und `.venv`
+
+1. **Python installieren** (empfohlen 3.12 oder 3.13) von https://www.python.org/downloads/
+   – beim Installieren den Haken **„Add python.exe to PATH“** setzen.
+2. Im Ordner `UMLStudio` doppelt auf **`Setup_Windows.bat`** klicken.
+   Das erstellt `.venv` und installiert PySide6 (Internet nötig, ca. 100 MB).
+3. Zum Starten doppelt auf **`Start_UMLStudio.bat`** klicken.
+
+Alternativ in der Eingabeaufforderung:
+
+```bat
+cd C:\Users\rashi\PycharmProjects\UMLStudio
+py -3 -m venv .venv
+.venv\Scripts\python.exe -m pip install -r requirements-dev.txt
+.venv\Scripts\python.exe run.py
+```
+
+`Start_UMLStudio.bat` sucht der Reihe nach: `dist\UMLStudio\UMLStudio.exe` (falls gebaut),
+ein portables `python\python.exe`, `.venv`, dann `py -3` oder `python`. Fehlt etwas, erscheint
+eine verständliche Fehlermeldung.
+
+**Python 3.11:** funktioniert, aber nur mit PySide6 **6.11.3**. Die Datei `requirements.txt`
+wählt diese Version automatisch. (PySide6 6.12.0 stürzt unter Python 3.11 nach kurzer Zeit ab –
+im Test nachgewiesen; `run.py` verhindert diese Kombination mit einer Meldung.)
+
+**PDF als Hintergrundbild (optional):** `.venv\Scripts\python.exe -m pip install -r requirements-pdf.txt`
+(installiert PySide6-Addons mit QtPdf, ca. 200 MB zusätzlich).
+
+## 3. Arbeiten mit PyCharm
+
+1. PyCharm → **File → Open** → Ordner `C:\Users\rashi\PycharmProjects\UMLStudio`.
+2. Interpreter festlegen – **ohne venv**, mit dem portablen Python:
+   **Settings → Project: UMLStudio → Python Interpreter → Add Interpreter →
+   Add Local Interpreter… → System Interpreter** →
+   `C:\Users\rashi\PycharmProjects\UMLStudio\python\python.exe` → OK.
+   (Nicht „Virtualenv Environment“ wählen – dafür fehlt dem eingebetteten Python das
+   `venv`-Modul.) Vorher Abschnitt 2a, Schritte 1–3, erledigen, damit PySide6 und pytest
+   installiert sind.
+3. Den Ordner `python` per Rechtsklick → **Mark Directory as → Excluded** ausschließen,
+   damit PyCharm ihn nicht indiziert.
+4. `run.py` öffnen → grüner Pfeil **Run**. Arbeitsverzeichnis = Projektordner.
+5. Tests: **Settings → Tools → Python Integrated Tools → Default test runner: pytest**,
+   dann Rechtsklick auf Ordner `tests` → **Run 'pytest in tests'**.
+6. Falls PyCharm mit dem eingebetteten Python Probleme meldet (z. B. Debugger oder
+   Test-Runner finden ihre Hilfsmodule nicht, weil die `._pth`-Datei `PYTHONPATH`
+   abschaltet): Tests im PyCharm-Terminal mit `python\python.exe -m pytest` ausführen.
+   Diese PyCharm-Kombination wurde **nicht** auf Windows getestet.
+
+Alternativ (mit installiertem Python): **Add Interpreter → Existing** →
+`.venv\Scripts\python.exe` nach Abschnitt 2b.
+
+Das Projekt hängt nicht von PyCharm ab; es läuft auch in jeder anderen Umgebung.
+
+## 4. Bedienung kurz
+
+| Aktion | So geht es |
+|---|---|
+| Neues Diagramm | Menü **Diagramm → Neues Diagramm** (Strg+Umschalt+N), Typ wählen |
+| Element einfügen | In der Palette links anklicken, dann auf die Zeichenfläche klicken (Umschalt = mehrfach) |
+| Verbindung | Verbindungsart wählen, auf dem Quellelement drücken, zum Ziel ziehen, loslassen |
+| Text ändern | Doppelklick (Dialog) oder rechts im Bereich **Eigenschaften** |
+| Größe ändern | Element auswählen, am Quadrat unten rechts ziehen |
+| Container auswählen | am Rahmen oder an der Kopfzeile anklicken (das Innere bleibt frei für Gummiband-Auswahl) |
+| Nachricht (Sequenz) verschieben | Nachricht anklicken und senkrecht ziehen |
+| Rückgängig / Wiederholen | Strg+Z / Strg+Y |
+| Zoom | Strg+Mausrad, Strg+Plus/Minus, Strg+0, Strg+Umschalt+F (einpassen) |
+| Ansicht verschieben | mittlere Maustaste ziehen oder Mausrad / Umschalt+Mausrad |
+| Export | **Datei → Exportieren** (PNG, SVG, PDF) |
+
+Klassen-Attribute und -Methoden: **eine Zeile je Eintrag**, z. B. `- name : String`,
+`+ getName() : String`, `{static} - anzahl : int`, `{abstract} + flaeche() : double`.
+
+Richtung bei Verbindungen: Vererbung **von Unterklasse zur Oberklasse**, Aggregation/Komposition
+**vom Teil zum Ganzen** (Raute am Ganzen), «include» vom Basisfall zum einbezogenen Fall,
+«extend» vom erweiternden zum Basisfall. Falsch herum? Eigenschaften → **Richtung umkehren**.
+
+**Kommunikationsdiagramm:** zwei „Objekt / Rolle“ setzen, „Kommunikationslink“ ziehen, Link
+auswählen und rechts unter „Nachrichten an diesem Link“ auf **„Nachricht hinzufügen“** klicken.
+Felder: „Richtung“ (A → B / B → A), „Aufrufart“ (synchron/asynchron), „Sequenznummer“,
+„Iteration (*)“, „Bedingung / Iteration [ ]“, „Rückgabe (variable :=)“, „Operation“,
+„Argumente“ oder „Freier Text (ersetzt die Beschriftung)“. Reihenfolge mit „Nach oben“/„Nach
+unten“. Ein Klick auf einen Nachrichtenpfeil wählt die Nachricht aus. Die Sequenznummer wird
+vorgeschlagen, aber **nicht automatisch neu nummeriert**.
+
+**Timingdiagramm:** erst „Timing-Rahmen (Zeitachse)“ setzen und rechts „Zeitachse von/bis“,
+„Achsenmarke alle“ und „Zeiteinheit“ eintragen. Dann „Zustands-Lebenslinie“ bzw.
+„Wertverlauf-Lebenslinie“ **in den Rahmen** klicken – sie stapeln sich automatisch in voller
+Breite. Zustände: eine Zeile je Zustand unter „Mögliche Zustände“. Wechsel in der Tabelle
+„Verlauf (Wechsel)“ mit „Wechsel hinzufügen“/„Wechsel entfernen“ oder direkt in den Zellen
+ändern (ungültige Zeit oder unbekannter Zustand → rote Meldung, nichts wird geändert).
+„Zeitnachricht“ von einer Lebenslinie zur anderen ziehen: die x-Position beim Drücken ist die
+Sendezeit, beim Loslassen die Empfangszeit. „Dauerschranke“ und „Zeitpunktschranke“ werden
+auf **einer** Lebenslinie gezogen (von Beginn bis Ende). „Modell prüfen“ meldet verletzte
+Mindest-/Höchstdauern, negative Latenz, doppelte Zeitpunkte und unbekannte Zustände.
+
+**Interaktionsübersichtsdiagramm:** „Interaktionsrahmen (sd)“ setzen (Name = Gesamtablauf),
+dann „Startknoten“, „Interaktionsreferenz (ref)“, „Inline-Interaktion“, „Verzweigung /
+Zusammenführung“, „Gabelung / Vereinigung“, „Endknoten“ hineinsetzen und mit „Kontrollfluss“
+verbinden (Bedingung im Feld „Bedingung [Guard]“). Für Rücksprünge „Linienführung“ =
+rechtwinklig wählen – die Linie läuft rechts außen herum. Knoten auswählen und rechts im
+Kasten **„Interaktion“** unter **„Ziel-Diagramm“** ein Sequenz-, Kommunikations- oder
+Timingdiagramm des Projekts wählen (oder „– kein Diagramm (freier Name) –“ und den Namen im
+Feld „Freier Name …“ eintragen, z. B. für eine Interaktion außerhalb des Projekts; der Name
+wird nur angezeigt, nie geöffnet). **„Ziel-Diagramm öffnen“** oder **Doppelklick** auf den
+Knoten wechselt zum Ziel – ungespeicherte Änderungen bleiben erhalten, zurück über die
+Diagrammliste. Den Inhalt einer Inline-Interaktion bearbeitet man im Ziel-Diagramm; die
+Vorschau folgt sofort (auch im Export).
+
+Hilfe im Programm: **F1**.
+
+## 5. Beispiele
+
+Im Ordner `examples/` liegt je Diagrammtyp ein Beispiel (`01_class.umls` …
+`13_interaction_overview.umls`) und `00_alle_diagrammtypen.umls` mit allen dreizehn Typen in
+einem Projekt.
+`11_communication.umls`: Anmeldung/Bestellung mit `: Benutzeroberflaeche`, `strg : Steuerung`,
+`: Datenbank` und Multiobjekt `: Protokolleintrag` (Hierarchie 1.1.1, Wächter, Iteration,
+parallele 1a/1b). `12_timing.umls`: Ampelphase GRUEN/GELB/ROT mit Dauerschranken,
+Mikrowellen-Sicherheit (Tür öffnen → Magnetron aus in < 50 ms, Nachricht mit Latenz,
+Zeitmarke t1) und Datenbus (Wertverlauf mit Hex-Werten). `13_interaction_overview.umls`:
+Bestellabwicklung mit `ref Login`, `ref Zahlung` (je eigenes Sequenzdiagramm), Wiederholung bei
+fehlgeschlagener Anmeldung und abgelehnter Zahlung, Abbruch nach dem 3. Versuch, parallel
+`ref Bestellung erfassen` (Kommunikationsdiagramm) und `ref Lager reservieren`, danach die
+Inline-Interaktion „Beleg senden“ mit echten Lebenslinien und Nachrichten. Vorschaubilder:
+`docs/beispiele/*.png`. Neu erzeugen: `python tools/make_examples.py --png`.
+
+## 6. Tests
+
+```bat
+python\python.exe -m pytest        (portables Python)
+.venv\Scripts\python.exe -m pytest  (venv)
+```
+
+Getestete Ergebnisse siehe [docs/TESTBERICHT.md](docs/TESTBERICHT.md).
+
+## 7. Eigene EXE bauen (optional, nicht getestet)
+
+`Build_EXE.bat` baut mit PyInstaller `dist\UMLStudio\UMLStudio.exe` (Ordner-Modus, wegen LGPL).
+Es nutzt `python\python.exe`, sonst `.venv`. Danach startet `Start_UMLStudio.bat` automatisch
+die EXE. Die Versionen in `requirements-build.txt` (PyInstaller 6.22.3,
+pyinstaller-hooks-contrib 2026.10) haben nur auf **Linux** einen Probe-Build erzeugt, der
+startet und sich beendet. Unter Windows wurde **keine** EXE gebaut oder getestet.
+
+## 8. Projektaufbau
+
+```
+UMLStudio/
+  run.py                    Startpunkt
+  Start_UMLStudio.bat       Start unter Windows
+  Setup_Windows.bat         Einrichtung (portables python\ oder .venv + PySide6)
+  Build_EXE.bat             optional: EXE bauen
+  requirements*.txt         Abhängigkeiten (exakte Versionen)
+  pyproject.toml            Paketbeschreibung
+  CHANGELOG.md              Änderungen je Version
+  umlstudio/
+    model/                  Datenmodell, Katalog der Diagrammtypen, Prüfregeln (ohne Qt)
+    persistence/            Speichern/Laden (JSON, atomar), automatische Sicherung
+    scene/                  Zeichnen der UML-Elemente, Zeichenfläche, Ansicht
+    commands.py             Undo/Redo-Befehle
+    controller.py           alle Bearbeitungsaktionen
+    export.py               PNG/SVG/PDF
+    ui/                     Hauptfenster, Palette, Eigenschaften, Dialoge
+  tests/                    automatische Tests (pytest)
+  examples/                 Beispielprojekte
+  docs/                     Technik, Funktionsumfang, Testbericht, Bilder
+```
+
+Technische Details und Dateiformat: [docs/TECHNIK.md](docs/TECHNIK.md).
+Lizenzen: [THIRD_PARTY_NOTICES.md](THIRD_PARTY_NOTICES.md).

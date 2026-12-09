@@ -1,0 +1,161 @@
+{
+  "format": "UMLStudio-Projekt",
+  "version": 1,
+  "app_version": "1.3.0",
+  "saved_at": "2026-11-10T08:43:41",
+  "project": {
+    "name": "Sequenzdiagramm – Beispiel",
+    "props": {},
+    "diagrams": [
+      {
+        "id": "d_0e7633e75bf8",
+        "type": "sequence",
+        "name": "Sequenzdiagramm 1",
+        "nodes": [
+          {
+            "id": "n_ac6ce44079e9",
+            "kind": "actor_lifeline",
+            "x": 40.0,
+            "y": 30.0,
+            "w": 90.0,
+            "h": 440.0,
+            "name": "Kunde",
+            "props": {},
+            "parent": null,
+            "z": 1.0
+          },
+          {
+            "id": "n_13f49c1916cc",
+            "kind": "lifeline",
+            "x": 220.0,
+            "y": 30.0,
+            "w": 130.0,
+            "h": 440.0,
+            "name": "shop",
+            "props": {
+              "type": "Webshop"
+            },
+            "parent": null,
+            "z": 2.0
+          },
+          {
+            "id": "n_f9e8d7520bd3",
+            "kind": "lifeline",
+            "x": 460.0,
+            "y": 130.0,
+            "w": 130.0,
+            "h": 340.0,
+            "name": "b",
+            "props": {
+              "type": "Bestellung"
+            },
+            "parent": null,
+            "z": 3.0
+          },
+          {
+            "id": "n_edd30a9e390b",
+            "kind": "activation",
+            "x": 278.0,
+            "y": 120.0,
+            "w": 14.0,
+            "h": 230.0,
+            "name": "",
+            "props": {},
+            "parent": "n_13f49c1916cc",
+            "z": 4.0
+          },
+          {
+            "id": "n_b050681609a5",
+            "kind": "activation",
+            "x": 518.0,
+            "y": 180.0,
+            "w": 14.0,
+            "h": 60.0,
+            "name": "",
+            "props": {},
+            "parent": "n_f9e8d7520bd3",
+            "z": 5.0
+          },
+          {
+            "id": "n_ee920a924498",
+            "kind": "fragment",
+            "x": 20.0,
+            "y": 270.0,
+            "w": 560.0,
+            "h": 130.0,
+            "name": "",
+            "props": {
+              "operator": "alt",
+              "operands": "[bezahlt]\n[else]"
+            },
+            "parent": null,
+            "z": 6.0
+          }
+        ],
+        "edges": [
+          {
+            "id": "c_b5e54fc1eb09",
+            "kind": "sync_msg",
+            "source": "n_ac6ce44079e9",
+            "target": "n_edd30a9e390b",
+            "name": "1: bestellen(artikel)",
+            "props": {
+              "y": 125
+            }
+          },
+          {
+            "id": "c_e32bf6888b5c",
+            "kind": "create_msg",
+            "source": "n_edd30a9e390b",
+            "target": "n_f9e8d7520bd3",
+            "name": "2: new()",
+            "props": {
+              "y": 150
+            }
+          },
+          {
+            "id": "c_64ae27df4997",
+            "kind": "sync_msg",
+            "source": "n_edd30a9e390b",
+            "target": "n_b050681609a5",
+            "name": "3: hinzufuegen(artikel)",
+            "props": {
+              "y": 185
+            }
+          },
+          {
+            "id": "c_c6ccebfd7328",
+            "kind": "reply_msg",
+            "source": "n_b050681609a5",
+            "target": "n_edd30a9e390b",
+            "name": "summe",
+            "props": {
+              "y": 235
+            }
+          },
+          {
+            "id": "c_6d65b13b5e8b",
+            "kind": "reply_msg",
+            "source": "n_edd30a9e390b",
+            "target": "n_ac6ce44079e9",
+            "name": "Bestätigung",
+            "props": {
+              "y": 300
+            }
+          },
+          {
+            "id": "c_c395faabfcb1",
+            "kind": "async_msg",
+            "source": "n_edd30a9e390b",
+            "target": "n_ac6ce44079e9",
+            "name": "Fehlermeldung",
+            "props": {
+              "y": 365
+            }
+          }
+        ],
+        "props": {}
+      }
+    ]
+  }
+}

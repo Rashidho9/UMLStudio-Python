@@ -1,0 +1,85 @@
+Ignoring PySide6-Essentials: markers 'python_version < "3.12"' don't match your environment
+Requirement already satisfied: PySide6-Essentials==6.12.0 in .\python\Lib\site-packages (from -r C:\Users\rashi\PycharmProjects\UMLStudio\requirements.txt (line 4)) (6.12.0)
+Requirement already satisfied: pyinstaller==6.22.3 in .\python\Lib\site-packages (from -r requirements-build.txt (line 5)) (6.22.3)
+Requirement already satisfied: pyinstaller-hooks-contrib==2026.10 in .\python\Lib\site-packages (from -r requirements-build.txt (line 6)) (2026.10)
+Requirement already satisfied: shiboken6==6.12.0 in .\python\Lib\site-packages (from PySide6-Essentials==6.12.0->-r C:\Users\rashi\PycharmProjects\UMLStudio\requirements.txt (line 4)) (6.12.0)
+Requirement already satisfied: altgraph in .\python\Lib\site-packages (from pyinstaller==6.22.3->-r requirements-build.txt (line 5)) (0.17.5)
+Requirement already satisfied: packaging>=22.0 in .\python\Lib\site-packages (from pyinstaller==6.22.3->-r requirements-build.txt (line 5)) (26.3)
+Requirement already satisfied: pefile>=2022.5.30 in .\python\Lib\site-packages (from pyinstaller==6.22.3->-r requirements-build.txt (line 5)) (2024.8.26)
+Requirement already satisfied: pywin32-ctypes>=0.2.1 in .\python\Lib\site-packages (from pyinstaller==6.22.3->-r requirements-build.txt (line 5)) (0.2.3)
+Requirement already satisfied: setuptools>=42.0.0 in .\python\Lib\site-packages (from pyinstaller==6.22.3->-r requirements-build.txt (line 5)) (84.2.1)
+420 INFO: PyInstaller: 6.22.3, contrib hooks: 2026.10
+420 INFO: Python: 3.13.9
+460 INFO: Platform: Windows-10-10.0.19045-SP0
+461 INFO: Python environment: C:\Users\rashi\PycharmProjects\UMLStudio\python
+462 INFO: wrote build-1.4\UMLStudio.spec
+467 INFO: Removing temporary files and cleaning cache in C:\Users\rashi\AppData\Local\pyinstaller
+483 INFO: Module search paths (PYTHONPATH):
+['C:\\Users\\rashi\\PycharmProjects\\UMLStudio\\python\\python313.zip',
+ 'C:\\Users\\rashi\\PycharmProjects\\UMLStudio\\python',
+ 'C:\\Users\\rashi\\PycharmProjects\\UMLStudio',
+ 'C:\\Users\\rashi\\PycharmProjects\\UMLStudio\\python\\Lib\\site-packages',
+ 'C:\\Users\\rashi\\PycharmProjects\\UMLStudio']
+1058 INFO: Appending 'datas' from .spec
+1060 INFO: checking Analysis
+1060 INFO: Building Analysis because Analysis-00.toc is non existent
+1060 INFO: Looking for Python shared library...
+1060 INFO: Using Python shared library: C:\Users\rashi\PycharmProjects\UMLStudio\python\python313.dll
+1060 INFO: Running Analysis Analysis-00.toc
+1060 INFO: Target bytecode optimization level: 0
+1060 INFO: Initializing module dependency graph...
+1061 INFO: Initializing module graph hook caches...
+1138 INFO: Analyzing modules for base_library.zip ...
+3141 INFO: Processing standard module hook 'hook-encodings.py' from 'C:\\Users\\rashi\\PycharmProjects\\UMLStudio\\python\\Lib\\site-packages\\PyInstaller\\hooks'
+4262 INFO: Processing standard module hook 'hook-math.py' from 'C:\\Users\\rashi\\PycharmProjects\\UMLStudio\\python\\Lib\\site-packages\\PyInstaller\\hooks'
+5802 INFO: Processing standard module hook 'hook-pickle.py' from 'C:\\Users\\rashi\\PycharmProjects\\UMLStudio\\python\\Lib\\site-packages\\PyInstaller\\hooks'
+7106 INFO: Processing standard module hook 'hook-heapq.py' from 'C:\\Users\\rashi\\PycharmProjects\\UMLStudio\\python\\Lib\\site-packages\\PyInstaller\\hooks'
+7869 INFO: Caching module dependency graph...
+7915 INFO: Analyzing C:\Users\rashi\PycharmProjects\UMLStudio\run.py
+7928 INFO: Processing standard module hook 'hook-PySide6.py' from 'C:\\Users\\rashi\\PycharmProjects\\UMLStudio\\python\\Lib\\site-packages\\PyInstaller\\hooks'
+8312 INFO: Processing standard module hook 'hook-shiboken6.py' from 'C:\\Users\\rashi\\PycharmProjects\\UMLStudio\\python\\Lib\\site-packages\\PyInstaller\\hooks'
+8700 INFO: Processing standard module hook 'hook-PySide6.QtNetwork.py' from 'C:\\Users\\rashi\\PycharmProjects\\UMLStudio\\python\\Lib\\site-packages\\PyInstaller\\hooks'
+13552 INFO: Processing standard module hook 'hook-PySide6.QtCore.py' from 'C:\\Users\\rashi\\PycharmProjects\\UMLStudio\\python\\Lib\\site-packages\\PyInstaller\\hooks'
+20744 INFO: Processing standard module hook 'hook-PySide6.QtWidgets.py' from 'C:\\Users\\rashi\\PycharmProjects\\UMLStudio\\python\\Lib\\site-packages\\PyInstaller\\hooks'
+28197 INFO: Processing standard module hook 'hook-PySide6.QtGui.py' from 'C:\\Users\\rashi\\PycharmProjects\\UMLStudio\\python\\Lib\\site-packages\\PyInstaller\\hooks'
+85204 INFO: Processing standard module hook 'hook-platform.py' from 'C:\\Users\\rashi\\PycharmProjects\\UMLStudio\\python\\Lib\\site-packages\\PyInstaller\\hooks'
+85250 INFO: Processing standard module hook 'hook-_ctypes.py' from 'C:\\Users\\rashi\\PycharmProjects\\UMLStudio\\python\\Lib\\site-packages\\PyInstaller\\hooks'
+86028 INFO: Processing standard module hook 'hook-PySide6.QtSvg.py' from 'C:\\Users\\rashi\\PycharmProjects\\UMLStudio\\python\\Lib\\site-packages\\PyInstaller\\hooks'
+87038 INFO: Processing module hooks (post-graph stage)...
+87048 INFO: Performing binary vs. data reclassification (139 entries)
+87198 INFO: Looking for ctypes DLLs
+87221 INFO: Analyzing run-time hooks ...
+87222 INFO: Including run-time hook 'pyi_rth_inspect.py' from 'C:\\Users\\rashi\\PycharmProjects\\UMLStudio\\python\\Lib\\site-packages\\PyInstaller\\hooks\\rthooks'
+87228 INFO: Including run-time hook 'pyi_rth_pyside6.py' from 'C:\\Users\\rashi\\PycharmProjects\\UMLStudio\\python\\Lib\\site-packages\\PyInstaller\\hooks\\rthooks'
+87232 INFO: Processing pre-find-module-path hook 'hook-_pyi_rth_utils.py' from 'C:\\Users\\rashi\\PycharmProjects\\UMLStudio\\python\\Lib\\site-packages\\PyInstaller\\hooks\\pre_find_module_path'
+87237 INFO: Processing standard module hook 'hook-_pyi_rth_utils.py' from 'C:\\Users\\rashi\\PycharmProjects\\UMLStudio\\python\\Lib\\site-packages\\PyInstaller\\hooks'
+87256 INFO: Creating base_library.zip...
+87296 INFO: Looking for dynamic libraries
+87629 INFO: Extra DLL search directories (AddDllDirectory): ['C:\\Users\\rashi\\PycharmProjects\\UMLStudio\\python\\Lib\\site-packages\\shiboken6']
+87630 INFO: Extra DLL search directories (PATH): ['C:\\Users\\rashi\\PycharmProjects\\UMLStudio\\python\\Lib\\site-packages\\PySide6']
+89402 INFO: Warnings written to C:\Users\rashi\PycharmProjects\UMLStudio\build-1.4\UMLStudio\warn-UMLStudio.txt
+89430 INFO: Graph cross-reference written to C:\Users\rashi\PycharmProjects\UMLStudio\build-1.4\UMLStudio\xref-UMLStudio.html
+89481 INFO: checking PYZ
+89482 INFO: Building PYZ because PYZ-00.toc is non existent
+89482 INFO: Building PYZ (ZlibArchive) C:\Users\rashi\PycharmProjects\UMLStudio\build-1.4\UMLStudio\PYZ-00.pyz
+89716 INFO: Building PYZ (ZlibArchive) C:\Users\rashi\PycharmProjects\UMLStudio\build-1.4\UMLStudio\PYZ-00.pyz completed successfully.
+89753 INFO: checking PKG
+89753 INFO: Building PKG because PKG-00.toc is non existent
+89753 INFO: Building PKG (CArchive) UMLStudio.pkg
+89809 INFO: Building PKG (CArchive) UMLStudio.pkg completed successfully.
+89811 INFO: Bootloader C:\Users\rashi\PycharmProjects\UMLStudio\python\Lib\site-packages\PyInstaller\bootloader\Windows-64bit-intel\runw.exe
+89811 INFO: checking EXE
+89812 INFO: Building EXE because EXE-00.toc is non existent
+89812 INFO: Building EXE from EXE-00.toc
+89812 INFO: Copying bootloader EXE to C:\Users\rashi\PycharmProjects\UMLStudio\build-1.4\UMLStudio\UMLStudio.exe
+90521 INFO: Copying icon to EXE
+90630 INFO: Copying 0 resources to EXE
+90630 INFO: Embedding manifest in EXE
+90726 INFO: Appending PKG archive to EXE
+90969 INFO: Fixing EXE headers
+91799 INFO: Building EXE from EXE-00.toc completed successfully.
+91809 INFO: checking COLLECT
+91809 INFO: Building COLLECT because COLLECT-00.toc is non existent
+91810 INFO: Building COLLECT COLLECT-00.toc
+92829 INFO: Building COLLECT COLLECT-00.toc completed successfully.
+92843 INFO: Build complete! The results are available in: C:\Users\rashi\PycharmProjects\UMLStudio\dist\1.4.0

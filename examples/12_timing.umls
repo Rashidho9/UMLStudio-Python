@@ -1,0 +1,343 @@
+{
+  "format": "UMLStudio-Projekt",
+  "version": 1,
+  "app_version": "1.3.0",
+  "saved_at": "2026-11-10T08:43:41",
+  "project": {
+    "name": "Timingdiagramm – Beispiel",
+    "props": {},
+    "diagrams": [
+      {
+        "id": "d_ccd8021cb37e",
+        "type": "timing",
+        "name": "Timing: Ampelphase",
+        "nodes": [
+          {
+            "id": "n_193002f9e029",
+            "kind": "timing_frame",
+            "x": 20.0,
+            "y": 20.0,
+            "w": 900.0,
+            "h": 176.0,
+            "name": "Ampelphase",
+            "props": {
+              "t_start": 0,
+              "t_end": 16,
+              "tick": 1,
+              "unit": "s"
+            },
+            "parent": null,
+            "z": 1.0
+          },
+          {
+            "id": "n_6b6db32e6f54",
+            "kind": "timing_state_lane",
+            "x": 20.0,
+            "y": 46.0,
+            "w": 900.0,
+            "h": 110.0,
+            "name": "ampelSteuerung",
+            "props": {
+              "classifier": "Ampel",
+              "states": "GRUEN\nGELB\nROT",
+              "slope": 0.15,
+              "changes": [
+                {
+                  "id": "w_61b4481a2b17",
+                  "t": 0.0,
+                  "value": "GRUEN"
+                },
+                {
+                  "id": "w_9af73366005a",
+                  "t": 6.0,
+                  "value": "GELB",
+                  "event": "timerAbgelaufen"
+                },
+                {
+                  "id": "w_646402103ac9",
+                  "t": 8.0,
+                  "value": "ROT"
+                },
+                {
+                  "id": "w_2bcc310742d9",
+                  "t": 13.0,
+                  "value": "GRUEN",
+                  "event": "freigabe"
+                }
+              ]
+            },
+            "parent": "n_193002f9e029",
+            "z": 2.0
+          }
+        ],
+        "edges": [
+          {
+            "id": "c_3f5d5b46ce53",
+            "kind": "timing_duration",
+            "source": "n_6b6db32e6f54",
+            "target": "n_6b6db32e6f54",
+            "name": "",
+            "props": {
+              "t1": 6,
+              "t2": 8,
+              "max": 2
+            }
+          },
+          {
+            "id": "c_f76d15fc7fec",
+            "kind": "timing_duration",
+            "source": "n_6b6db32e6f54",
+            "target": "n_6b6db32e6f54",
+            "name": "",
+            "props": {
+              "t1": 8,
+              "t2": 13,
+              "min": 5,
+              "max": 5
+            }
+          }
+        ],
+        "props": {}
+      },
+      {
+        "id": "d_8f21e0792e1a",
+        "type": "timing",
+        "name": "Timing: Mikrowellen-Sicherheit",
+        "nodes": [
+          {
+            "id": "n_b32bca8faa6b",
+            "kind": "timing_frame",
+            "x": 20.0,
+            "y": 20.0,
+            "w": 900.0,
+            "h": 238.0,
+            "name": "Tuer oeffnen",
+            "props": {
+              "t_start": 0,
+              "t_end": 300,
+              "tick": 25,
+              "unit": "ms",
+              "markers": "t1 = 100"
+            },
+            "parent": null,
+            "z": 1.0
+          },
+          {
+            "id": "n_fbf45ca3c9e0",
+            "kind": "timing_state_lane",
+            "x": 20.0,
+            "y": 46.0,
+            "w": 900.0,
+            "h": 86.0,
+            "name": "tuer",
+            "props": {
+              "classifier": "Mikrowellentuer",
+              "states": "OFFEN\nGESCHLOSSEN",
+              "changes": [
+                {
+                  "id": "w_8925b4d7780e",
+                  "t": 0.0,
+                  "value": "GESCHLOSSEN"
+                },
+                {
+                  "id": "w_d128e64d3ace",
+                  "t": 100.0,
+                  "value": "OFFEN",
+                  "event": "tuerOeffnen"
+                }
+              ]
+            },
+            "parent": "n_b32bca8faa6b",
+            "z": 2.0
+          },
+          {
+            "id": "n_9e7b6e2ccdc5",
+            "kind": "timing_state_lane",
+            "x": 20.0,
+            "y": 132.0,
+            "w": 900.0,
+            "h": 86.0,
+            "name": "magnetron",
+            "props": {
+              "classifier": "Strahlungsquelle",
+              "states": "AN\nAUS",
+              "changes": [
+                {
+                  "id": "w_ed893ad4176b",
+                  "t": 0.0,
+                  "value": "AN"
+                },
+                {
+                  "id": "w_e3def2588cb6",
+                  "t": 135.0,
+                  "value": "AUS",
+                  "event": "abgeschaltet"
+                }
+              ]
+            },
+            "parent": "n_b32bca8faa6b",
+            "z": 3.0
+          }
+        ],
+        "edges": [
+          {
+            "id": "c_7d1280eaa3b7",
+            "kind": "timing_msg",
+            "source": "n_fbf45ca3c9e0",
+            "target": "n_9e7b6e2ccdc5",
+            "name": "unterbrechen()",
+            "props": {
+              "send": 100,
+              "receive": 115
+            }
+          },
+          {
+            "id": "c_e8c80e03bd5f",
+            "kind": "timing_duration",
+            "source": "n_9e7b6e2ccdc5",
+            "target": "n_9e7b6e2ccdc5",
+            "name": "",
+            "props": {
+              "t1": 100,
+              "t2": 135,
+              "max": 50,
+              "text": "{d < 50 ms}"
+            }
+          },
+          {
+            "id": "c_011dc7f0069b",
+            "kind": "timing_time",
+            "source": "n_fbf45ca3c9e0",
+            "target": "n_fbf45ca3c9e0",
+            "name": "",
+            "props": {
+              "t": 100,
+              "text": "{t = t1}"
+            }
+          }
+        ],
+        "props": {}
+      },
+      {
+        "id": "d_640791dc574e",
+        "type": "timing",
+        "name": "Timing: Datenbus",
+        "nodes": [
+          {
+            "id": "n_b1c58c0e0074",
+            "kind": "timing_frame",
+            "x": 20.0,
+            "y": 20.0,
+            "w": 900.0,
+            "h": 238.0,
+            "name": "Bus-Transfer",
+            "props": {
+              "t_start": 0,
+              "t_end": 200,
+              "tick": 20,
+              "unit": "ns"
+            },
+            "parent": null,
+            "z": 1.0
+          },
+          {
+            "id": "n_89ff26c07dbf",
+            "kind": "timing_state_lane",
+            "x": 20.0,
+            "y": 46.0,
+            "w": 900.0,
+            "h": 86.0,
+            "name": "strobe",
+            "props": {
+              "classifier": "Signal",
+              "states": "HIGH\nLOW",
+              "changes": [
+                {
+                  "id": "w_ee73b9b65f01",
+                  "t": 0.0,
+                  "value": "LOW"
+                },
+                {
+                  "id": "w_b1583b3bdf84",
+                  "t": 40.0,
+                  "value": "HIGH"
+                },
+                {
+                  "id": "w_72833ed0b076",
+                  "t": 60.0,
+                  "value": "LOW"
+                },
+                {
+                  "id": "w_372afa33e43c",
+                  "t": 120.0,
+                  "value": "HIGH"
+                },
+                {
+                  "id": "w_7390d99eaf42",
+                  "t": 140.0,
+                  "value": "LOW"
+                }
+              ]
+            },
+            "parent": "n_b1c58c0e0074",
+            "z": 2.0
+          },
+          {
+            "id": "n_f1df64e19ed7",
+            "kind": "timing_value_lane",
+            "x": 20.0,
+            "y": 132.0,
+            "w": 900.0,
+            "h": 86.0,
+            "name": "daten",
+            "props": {
+              "classifier": "Datenbus",
+              "slope": 4,
+              "changes": [
+                {
+                  "id": "w_b84849a57195",
+                  "t": 0.0,
+                  "value": "0x00"
+                },
+                {
+                  "id": "w_dee7b7c36a87",
+                  "t": 30.0,
+                  "value": "0x3F",
+                  "event": "schreiben"
+                },
+                {
+                  "id": "w_d90bfd225398",
+                  "t": 110.0,
+                  "value": "0xA2"
+                },
+                {
+                  "id": "w_4cf7f63e24c1",
+                  "t": 170.0,
+                  "value": "0xFF"
+                }
+              ]
+            },
+            "parent": "n_b1c58c0e0074",
+            "z": 3.0
+          }
+        ],
+        "edges": [
+          {
+            "id": "c_d64b158ee6bd",
+            "kind": "timing_duration",
+            "source": "n_f1df64e19ed7",
+            "target": "n_f1df64e19ed7",
+            "name": "",
+            "props": {
+              "t1": 30,
+              "t2": 40,
+              "min": 5,
+              "text": "{Setup ≥ 5 ns}"
+            }
+          }
+        ],
+        "props": {}
+      }
+    ]
+  }
+}

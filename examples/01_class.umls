@@ -1,0 +1,247 @@
+{
+  "format": "UMLStudio-Projekt",
+  "version": 1,
+  "app_version": "1.3.0",
+  "saved_at": "2026-11-10T08:43:41",
+  "project": {
+    "name": "Klassendiagramm – Beispiel",
+    "props": {},
+    "diagrams": [
+      {
+        "id": "d_a9dd06a6cffb",
+        "type": "class",
+        "name": "Klassendiagramm Onlineshop",
+        "nodes": [
+          {
+            "id": "n_ca19d407cfeb",
+            "kind": "class",
+            "x": 40.0,
+            "y": 40.0,
+            "w": 210.11,
+            "h": 129.97,
+            "name": "Kunde",
+            "props": {
+              "attributes": "- kundenNr : int\n- name : String\n{static} - anzahl : int",
+              "operations": "+ bestellen(a : Artikel) : Bestellung\n+ getName() : String"
+            },
+            "parent": null,
+            "z": 1.0
+          },
+          {
+            "id": "n_86773447b019",
+            "kind": "class",
+            "x": 440.0,
+            "y": 40.0,
+            "w": 160.0,
+            "h": 95.31,
+            "name": "Bestellung",
+            "props": {
+              "attributes": "- datum : Date\n- status : Status",
+              "operations": "+ summe() : double"
+            },
+            "parent": null,
+            "z": 2.0
+          },
+          {
+            "id": "n_1ccab56e0302",
+            "kind": "class",
+            "x": 420.0,
+            "y": 300.0,
+            "w": 160.0,
+            "h": 80.0,
+            "name": "Position",
+            "props": {
+              "attributes": "- menge : int"
+            },
+            "parent": null,
+            "z": 3.0
+          },
+          {
+            "id": "n_3163c6db54a7",
+            "kind": "class",
+            "x": 760.0,
+            "y": 300.0,
+            "w": 160.0,
+            "h": 80.0,
+            "name": "Artikel",
+            "props": {
+              "abstract": true,
+              "attributes": "# preis : double",
+              "operations": "{abstract} + beschreibung() : String"
+            },
+            "parent": null,
+            "z": 4.0
+          },
+          {
+            "id": "n_5a171ee8c900",
+            "kind": "class",
+            "x": 640.0,
+            "y": 520.0,
+            "w": 160.0,
+            "h": 80.0,
+            "name": "Buch",
+            "props": {
+              "attributes": "- isbn : String"
+            },
+            "parent": null,
+            "z": 5.0
+          },
+          {
+            "id": "n_aad64b918753",
+            "kind": "class",
+            "x": 880.0,
+            "y": 520.0,
+            "w": 160.0,
+            "h": 80.0,
+            "name": "DVD",
+            "props": {
+              "attributes": "- laufzeit : int"
+            },
+            "parent": null,
+            "z": 6.0
+          },
+          {
+            "id": "n_5c7cf6498806",
+            "kind": "interface",
+            "x": 140.0,
+            "y": 410.0,
+            "w": 190.0,
+            "h": 95.31,
+            "name": "Bezahlbar",
+            "props": {
+              "operations": "+ bezahlen() : bool"
+            },
+            "parent": null,
+            "z": 7.0
+          },
+          {
+            "id": "n_b45e521c9abf",
+            "kind": "enum",
+            "x": 760.0,
+            "y": 40.0,
+            "w": 170.0,
+            "h": 129.97,
+            "name": "Status",
+            "props": {
+              "attributes": "OFFEN\nBEZAHLT\nVERSENDET"
+            },
+            "parent": null,
+            "z": 8.0
+          },
+          {
+            "id": "n_3adc3ba25b93",
+            "kind": "class",
+            "x": 250.0,
+            "y": 190.0,
+            "w": 140.0,
+            "h": 60.0,
+            "name": "Kundenkonto",
+            "props": {
+              "attributes": "- seit : Date"
+            },
+            "parent": null,
+            "z": 9.0
+          },
+          {
+            "id": "n_bdd24ca32fb0",
+            "kind": "note",
+            "x": 40.0,
+            "y": 520.0,
+            "w": 195.48,
+            "h": 80.0,
+            "name": "Komposition: Positionen\nexistieren nur mit Bestellung.",
+            "props": {},
+            "parent": null,
+            "z": 10.0
+          }
+        ],
+        "edges": [
+          {
+            "id": "c_8b62792d0c67",
+            "kind": "association",
+            "source": "n_ca19d407cfeb",
+            "target": "n_86773447b019",
+            "name": "gibt auf",
+            "props": {
+              "source_mult": "1",
+              "target_mult": "0..*",
+              "target_role": "bestellungen",
+              "routing": "orthogonal"
+            }
+          },
+          {
+            "id": "c_1d73392dc74d",
+            "kind": "composition",
+            "source": "n_1ccab56e0302",
+            "target": "n_86773447b019",
+            "name": "",
+            "props": {
+              "source_mult": "1..*",
+              "target_mult": "1"
+            }
+          },
+          {
+            "id": "c_aaec97f0c856",
+            "kind": "directed_association",
+            "source": "n_1ccab56e0302",
+            "target": "n_3163c6db54a7",
+            "name": "",
+            "props": {
+              "source_mult": "*",
+              "target_mult": "1"
+            }
+          },
+          {
+            "id": "c_55ef37803ee7",
+            "kind": "generalization",
+            "source": "n_5a171ee8c900",
+            "target": "n_3163c6db54a7",
+            "name": "",
+            "props": {}
+          },
+          {
+            "id": "c_eee9836d5706",
+            "kind": "generalization",
+            "source": "n_aad64b918753",
+            "target": "n_3163c6db54a7",
+            "name": "",
+            "props": {}
+          },
+          {
+            "id": "c_35e8dfbbcebf",
+            "kind": "realization",
+            "source": "n_86773447b019",
+            "target": "n_5c7cf6498806",
+            "name": "",
+            "props": {}
+          },
+          {
+            "id": "c_d0dd445bff72",
+            "kind": "dependency",
+            "source": "n_86773447b019",
+            "target": "n_b45e521c9abf",
+            "name": "",
+            "props": {}
+          },
+          {
+            "id": "c_2891fa1b9b34",
+            "kind": "assoc_class_link",
+            "source": "n_3adc3ba25b93",
+            "target": "c_8b62792d0c67",
+            "name": "",
+            "props": {}
+          },
+          {
+            "id": "c_584244a2f87b",
+            "kind": "note_link",
+            "source": "n_bdd24ca32fb0",
+            "target": "n_1ccab56e0302",
+            "name": "",
+            "props": {}
+          }
+        ],
+        "props": {}
+      }
+    ]
+  }
+}
