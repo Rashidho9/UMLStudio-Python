@@ -25,6 +25,8 @@ from umlstudio.netzplan.uebung import (FALSCH, FELDER, FILE_EXTENSION, LEER, LOE
                                        Pruefung, Uebung, lade_uebung, soll_pfeile,
                                        speichere_uebung, zufallsaufgabe)
 from umlstudio.netzplan.window import NetzplanView
+from umlstudio.netzplan.navigation import (NAV_HILFE, NavigationsLeiste,
+                                                wenn_nicht_tippt)
 from umlstudio.ui import dialogs
 
 FILTER = f"Netzplan-Übung (*{FILE_EXTENSION});;Alle Dateien (*)"
@@ -66,7 +68,7 @@ Rechenregeln:
    SEZ = kleinster SAZ aller Nachfolger (Ende: Projektende)    SAZ = SEZ − Dauer
    GP = SAZ − FAZ          FP = kleinster FAZ der Nachfolger − FEZ
    Kritisch: alle Vorgänge mit GP = 0
-"""
+""" + NAV_HILFE.format(tabelle="Aufgabenliste") + """"""
 
 
 def _knoten_von(item) -> Optional["UeKnotenItem"]:
@@ -467,17 +469,23 @@ class UebungFenster(QMainWindow):
 
         self.scene = UeScene(self)
         self.view = NetzplanView(self.scene)
-        self.view.setDragMode(NetzplanView.NoDrag)
-        split = QSplitter(Qt.Horizontal)
+        self.split = split = QSplitter(Qt.Horizontal)
+        self.links = links
         split.addWidget(links)
         split.addWidget(self.view)
         split.setSizes([440, 960])
         self.setCentralWidget(split)
+        self.nav = NavigationsLeiste(self, self.view, links, split, "Aufgabenliste")
+        self.addToolBar(self.nav)
 
-    def _act(self, text, slot, shortcut=None):
+    def _act(self, text, slot, shortcut=None, checkable=False):
         a = QAction(text, self)
         if shortcut:
-            a.setShortcut(QKeySequence(shortcut))
+            if isinstance(shortcut, (list, tuple)):
+                a.setShortcuts([QKeySequence(s) for s in shortcut])
+            else:
+                a.setShortcut(QKeySequence(shortcut))
+        a.setCheckable(checkable)
         a.triggered.connect(slot)
         return a
 
@@ -507,10 +515,26 @@ class UebungFenster(QMainWindow):
         m.addAction(self._act("Lösung anzeigen …", lambda: self.loesung_anzeigen(frage=True)))
         m.addAction(self._act("Eingaben löschen …", lambda: self.eingaben_loeschen(frage=True)))
         m = mb.addMenu("&Ansicht")
-        m.addAction(self._act("Vergrößern", lambda: self.view.scale(1.25, 1.25), "Ctrl++"))
-        m.addAction(self._act("Verkleinern", lambda: self.view.scale(0.8, 0.8), "Ctrl+-"))
-        m.addAction(self._act("Originalgröße (100 %)", self.view.resetTransform, "Ctrl+0"))
-        m.addAction(self._act("Einpassen", self.view.einpassen, "Ctrl+Shift+F"))
+        m.addAction(self._act("Vergrößern", self.view.vergroessern, ["Ctrl++", "Ctrl+="]))
+        m.addAction(self._act("Verkleinern", self.view.verkleinern, "Ctrl+-"))
+        m.addAction(self._act("Originalgröße (100 %)", self.view.originalgroesse, "Ctrl+0"))
+        m.addSeparator()
+        self.a_alles = self._act("Alles anzeigen", wenn_nicht_tippt(self.view.einpassen),
+                                 ["F", "Ctrl+Shift+F"])
+        self.a_anfang = self._act("Zum Anfang der Zeichnung",
+                                  wenn_nicht_tippt(self.view.zum_anfang), "Home")
+        self.a_ende = self._act("Zum Ende der Zeichnung", wenn_nicht_tippt(self.view.zum_ende),
+                                "End")
+        for a in (self.a_alles, self.a_anfang, self.a_ende):
+            m.addAction(a)
+        m.addSeparator()
+        self.a_minimap = self._act("Übersichtskarte anzeigen", self.nav.a_minimap.toggle,
+                                   checkable=True)
+        self.a_minimap.setChecked(True)
+        self.nav.a_minimap.toggled.connect(self.a_minimap.setChecked)
+        self.a_tabelle_zeigen = self._act("Aufgabenliste ein-/ausblenden", self.nav.tabelle_umschalten, "F9")
+        m.addAction(self.a_minimap)
+        m.addAction(self.a_tabelle_zeigen)
         m = mb.addMenu("&Hilfe")
         m.addAction(self._act("Anleitung Übungsmodus", lambda: dialogs.TextDialog(
             "Netzplan üben", ANLEITUNG, self).exec(), "F1"))

@@ -18,6 +18,8 @@ from umlstudio.export import ExportError, export_pdf, export_png, export_svg
 from umlstudio.netzplan.model import (FILE_EXTENSION, Netzplan, NetzplanFehler, Vorgang,
                                       beispiel, fmt, lade, speichere, vorgaenger_liste, zahl)
 from umlstudio.netzplan.scene import NetzplanScene
+from umlstudio.netzplan.navigation import (NAV_HILFE, NavigationsLeiste, NavigationsView,
+                                                wenn_nicht_tippt)
 from umlstudio.ui import dialogs
 
 FILTER = f"Netzplan (*{FILE_EXTENSION});;Alle Dateien (*)"
@@ -43,27 +45,11 @@ Rechnung:
    SEZ = kleinster SAZ der Nachfolger (Ende: Projektdauer), SAZ = SEZ − Dauer
    GP = SAZ − FAZ, FP = kleinster FAZ der Nachfolger − FEZ
    Kritischer Pfad (rot): alle Vorgänge mit GP = 0
-"""
+""" + NAV_HILFE.format(tabelle="Tabelle")
 
 
-class NetzplanView(QGraphicsView):
-    def __init__(self, scene):
-        super().__init__(scene)
-        self.setRenderHints(QPainter.Antialiasing | QPainter.TextAntialiasing)
-        self.setDragMode(QGraphicsView.RubberBandDrag)
-        self.setTransformationAnchor(QGraphicsView.AnchorUnderMouse)
-
-    def wheelEvent(self, ev):
-        if ev.modifiers() & Qt.ControlModifier:  # Strg + Mausrad = Zoom
-            self.scale(1.15 if ev.angleDelta().y() > 0 else 1 / 1.15,
-                       1.15 if ev.angleDelta().y() > 0 else 1 / 1.15)
-            return
-        super().wheelEvent(ev)
-
-    def einpassen(self):
-        r = self.scene().itemsBoundingRect()
-        if not r.isEmpty():
-            self.fitInView(r.adjusted(-20, -20, 20, 20), Qt.KeepAspectRatio)
+class NetzplanView(NavigationsView):
+    """Zeichenfläche des Tabellen-Modus (Navigation siehe navigation.py)."""
 
 
 class NetzplanFenster(QMainWindow):
@@ -123,16 +109,23 @@ class NetzplanFenster(QMainWindow):
         self.scene = NetzplanScene(self)
         self.scene.position_geaendert = self._position_geaendert
         self.view = NetzplanView(self.scene)
-        split = QSplitter(Qt.Horizontal)
+        self.split = split = QSplitter(Qt.Horizontal)
+        self.links = links
         split.addWidget(links)
         split.addWidget(self.view)
         split.setSizes([430, 870])
         self.setCentralWidget(split)
+        self.nav = NavigationsLeiste(self, self.view, links, split, "Tabelle")
+        self.addToolBar(self.nav)
 
-    def _act(self, text, slot, shortcut=None):
+    def _act(self, text, slot, shortcut=None, checkable=False):
         a = QAction(text, self)
         if shortcut:
-            a.setShortcut(QKeySequence(shortcut))
+            if isinstance(shortcut, (list, tuple)):
+                a.setShortcuts([QKeySequence(s) for s in shortcut])
+            else:
+                a.setShortcut(QKeySequence(shortcut))
+        a.setCheckable(checkable)
         a.triggered.connect(slot)
         return a
 
@@ -161,10 +154,26 @@ class NetzplanFenster(QMainWindow):
         m.addSeparator()
         m.addAction(self._act("Automatisch anordnen", self.automatisch_anordnen, "Ctrl+L"))
         m = mb.addMenu("&Ansicht")
-        m.addAction(self._act("Vergrößern", lambda: self.view.scale(1.25, 1.25), "Ctrl++"))
-        m.addAction(self._act("Verkleinern", lambda: self.view.scale(0.8, 0.8), "Ctrl+-"))
-        m.addAction(self._act("Originalgröße (100 %)", self.view.resetTransform, "Ctrl+0"))
-        m.addAction(self._act("Einpassen", self.view.einpassen, "Ctrl+Shift+F"))
+        m.addAction(self._act("Vergrößern", self.view.vergroessern, ["Ctrl++", "Ctrl+="]))
+        m.addAction(self._act("Verkleinern", self.view.verkleinern, "Ctrl+-"))
+        m.addAction(self._act("Originalgröße (100 %)", self.view.originalgroesse, "Ctrl+0"))
+        m.addSeparator()
+        self.a_alles = self._act("Alles anzeigen", wenn_nicht_tippt(self.view.einpassen),
+                                 ["F", "Ctrl+Shift+F"])
+        self.a_anfang = self._act("Zum Anfang der Zeichnung",
+                                  wenn_nicht_tippt(self.view.zum_anfang), "Home")
+        self.a_ende = self._act("Zum Ende der Zeichnung", wenn_nicht_tippt(self.view.zum_ende),
+                                "End")
+        for a in (self.a_alles, self.a_anfang, self.a_ende):
+            m.addAction(a)
+        m.addSeparator()
+        self.a_minimap = self._act("Übersichtskarte anzeigen", self.nav.a_minimap.toggle,
+                                   checkable=True)
+        self.a_minimap.setChecked(True)
+        self.nav.a_minimap.toggled.connect(self.a_minimap.setChecked)
+        self.a_tabelle_zeigen = self._act("Tabelle ein-/ausblenden", self.nav.tabelle_umschalten, "F9")
+        m.addAction(self.a_minimap)
+        m.addAction(self.a_tabelle_zeigen)
         m = mb.addMenu("&Hilfe")
         m.addAction(self._act("Netzplan – Erklärung", lambda: dialogs.TextDialog(
             "Netzplan", HILFE, self).exec(), "F1"))

@@ -246,7 +246,7 @@ python\python.exe -m pytest        (portables Python)
 Getestete Ergebnisse siehe [docs/TESTBERICHT.md](docs/TESTBERICHT.md).
 
 Stand 15.12.2026, Branch `netzplan`, unter Windows (portables Python 3.13.9):
-**262 Tests bestanden, 1 übersprungen** (davon 30 für den Netzplan und 57 für den Übungsmodus).
+**290 Tests bestanden, 1 übersprungen** (davon 30 für den Netzplan, 57 für den Übungsmodus und 28 für die Navigation).
 
 ## 7. Eigene EXE bauen (optional, nicht getestet)
 
@@ -276,6 +276,7 @@ UMLStudio/
     export.py               PNG/SVG/PDF
     ui/                     Hauptfenster, Palette, Eigenschaften, Dialoge
     netzplan/               Netzplan (Projektmanagement)
+    netzplan/navigation.py  Navigation für beide Netzplan-Fenster
   tests/                    automatische Tests (pytest)
   examples/                 Beispielprojekte
   docs/                     Technik, Funktionsumfang, Testbericht, Bilder
@@ -393,3 +394,34 @@ automatisch (offscreen) getestet, Mausbedienung (Ziehen von Pfeilen, Doppelklick
 wurde noch nicht von Hand ausprobiert.
 
 Hinweis: Der Übungsmodus (Code, Tests und dieser Abschnitt) wurde von einem KI-Assistenten geschrieben.
+
+## 11. Netzplan: Ansicht und Navigation
+
+Beide Netzplan-Fenster (Tabelle und Übungsmodus) haben dieselbe Navigation. Oben gibt es eine
+Leiste mit den Knöpfen, alles steht auch im Menü **Ansicht**.
+
+| Was | Wie |
+|---|---|
+| Alles anzeigen | Taste **F**, Knopf „Alles anzeigen“ oder Strg+Umschalt+F |
+| Vergrößern / verkleinern | Knöpfe **+** / **−**, Strg+Plus / Strg+Minus, **Strg+Mausrad** (zoomt an der Mausposition); Grenzen 10 % bis 400 % |
+| Zoom-Anzeige | neben den Knöpfen, z. B. „100 %“ |
+| Originalgröße | Knopf „100 %“ oder Strg+0 |
+| Verschieben | **Leertaste gedrückt halten + ziehen**, **mittlere Maustaste** ziehen oder mit der **linken Maustaste auf einer freien Stelle** ziehen |
+| Scrollen | Mausrad = hoch/runter, Umschalt+Mausrad = links/rechts |
+| Anfang / Ende der Zeichnung | **Pos1** / **Ende** oder Knöpfe „Anfang“ / „Ende“ |
+| Übersichtskarte | kleine Karte unten rechts mit rotem Rahmen für den sichtbaren Bereich; Klick oder Ziehen springt dorthin; Knopf „Übersicht“ blendet sie ein/aus |
+| Tabelle bzw. Aufgabenliste aus-/einblenden | Taste **F9**, Knopf „Tabelle ausblenden“ / „Aufgabenliste ausblenden“ oder Menü Ansicht; die Zeichnung bekommt dann die ganze Breite |
+
+Knoten ziehen, Pfeile zeichnen (blauer Punkt im Übungsmodus) und Tippen in die Felder funktionieren
+weiter wie vorher. Die Tasten F, Pos1 und Ende wirken nicht, während man in ein Feld oder eine
+Tabellenzelle tippt. Ob die Tabelle ausgeblendet ist, merkt sich das Fenster nur, solange es offen ist.
+
+Code: `umlstudio/netzplan/navigation.py` (gemeinsame Ansicht, Übersichtskarte, Leiste).
+Tests: `tests/test_netzplan_navigation.py` (28 Tests, Stand 15.12.2026 alle bestanden).
+
+**Bekannte Grenzen:** Die Übersichtskarte liegt über der Zeichenfläche und kann einen Knoten
+verdecken (dann ausblenden). Die Gummiband-Auswahl auf freier Fläche im Tabellen-Modus gibt es
+nicht mehr, weil Ziehen dort jetzt verschiebt. Die Bedienung wurde nur automatisch (offscreen)
+getestet, noch nicht von Hand mit der Maus.
+
+Hinweis: Die Navigation (Code, Tests und dieser Abschnitt) wurde von einem KI-Assistenten geschrieben.
