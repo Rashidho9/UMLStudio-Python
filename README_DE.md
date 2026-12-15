@@ -272,3 +272,25 @@ UMLStudio/
 
 Technische Details und Dateiformat: [docs/TECHNIK.md](docs/TECHNIK.md).
 Lizenzen: [THIRD_PARTY_NOTICES.md](THIRD_PARTY_NOTICES.md).
+
+## 9. Netzplan (Projektmanagement)
+
+Menü **Diagramm → Netzplan (Projektmanagement) …** (Strg+Umschalt+P) öffnet ein eigenes Fenster
+für einen **Vorgangsknoten-Netzplan** (wie im Modul Projektmanagement):
+
+* Links in der Tabelle Vorgänge eintragen und korrigieren: **Nr, Name, Dauer, Vorgänger**
+  (mit Komma getrennt). Jede Änderung wird sofort neu berechnet.
+* Berechnet werden FAZ, FEZ, SAZ, SEZ, Gesamtpuffer (GP), freier Puffer (FP), die
+  **Projektdauer** und der **kritische Pfad** (rot). Fehler wie unbekannter Vorgänger, Kreis
+  (Zyklus) oder negative Dauer werden rot und auf Deutsch angezeigt.
+* Knoten: oben FAZ | FEZ, Kopfzeile Nr | Name, Mitte Dauer | GP | FP, unten SAZ | SEZ.
+  Automatisch nach Spalten angeordnet, mit der Maus verschiebbar („Automatisch anordnen“ setzt
+  zurück).
+* Speichern als eigene Datei **.netz.json**, Export als **PNG, SVG, PDF**.
+* Beispiel: **Datei → Beispiel laden** oder examples/netzplan_beispiel.netz.json
+  (Projektdauer 33, kritischer Pfad A → B → C → D → G → H → I).
+* Code: umlstudio/netzplan/ (model.py ohne Qt, scene.py, window.py), Tests: tests/test_netzplan.py.
+
+Hinweis: Die Netzplan-Funktion (Code, Tests und dieser Abschnitt) wurde von einem
+KI-Assistenten geschrieben. Ein Netzplan ist kein UML-Diagramm und wird darum nicht in der
+.umls-Projektdatei gespeichert; Rückgängig/Wiederholen gibt es im Netzplan-Fenster noch nicht.

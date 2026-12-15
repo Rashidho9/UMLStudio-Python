@@ -205,6 +205,8 @@ class MainWindow(QMainWindow):
         self.a_up_d = self._act("Nach oben", lambda: self._move_diagram(-1))
         self.a_down_d = self._act("Nach unten", lambda: self._move_diagram(1))
         self.a_check = self._act("Modell prüfen", self.check_model, "F7")
+        self.a_netzplan = self._act("Netzplan (Projektmanagement) …", self.open_netzplan,
+                                    "Ctrl+Shift+P")
         self.a_bg = self._act("Hintergrundbild laden (zum Nachzeichnen) …", self.load_background)
         self.a_bg_op = self._act("Hintergrund-Deckkraft …", self.background_opacity)
         self.a_bg_scale = self._act("Hintergrund-Größe …", self.background_scale)
@@ -213,7 +215,7 @@ class MainWindow(QMainWindow):
         self.a_bg_del = self._act("Hintergrundbild entfernen", self.remove_background)
         self.a_proj = self._act("Projektname …", self.rename_project)
         for a in (self.a_new_d, self.a_ren_d, self.a_dup_d, self.a_del_d, self.a_up_d,
-                  self.a_down_d, None, self.a_check, None, self.a_bg, self.a_bg_op, self.a_bg_scale,
+                  self.a_down_d, None, self.a_check, self.a_netzplan, None, self.a_bg, self.a_bg_op, self.a_bg_scale,
                   self.a_bg_vis, self.a_bg_del, None, self.a_proj):
             m.addSeparator() if a is None else m.addAction(a)
         # Hilfe
@@ -534,6 +536,16 @@ class MainWindow(QMainWindow):
             dialogs.error(self, "Export fehlgeschlagen", str(exc))
             return
         self._status(f"Exportiert: {path}")
+
+    def open_netzplan(self):
+        """Öffnet das Netzplan-Fenster (Projektmanagement, eigenes Fenster)."""
+        from umlstudio.netzplan.window import NetzplanFenster
+        fenster = NetzplanFenster()
+        offen = self.__dict__.setdefault("_netzplan_fenster", set())  # Referenz halten
+        offen.add(fenster)
+        fenster.destroyed.connect(lambda _=None, f=fenster: offen.discard(f))
+        fenster.show()
+        return fenster
 
     def closeEvent(self, ev):
         if not self.maybe_save():

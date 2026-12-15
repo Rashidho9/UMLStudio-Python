@@ -1,0 +1,91 @@
+{
+  "format": "UMLStudio-Netzplan",
+  "version": 1,
+  "app_version": "1.4.0",
+  "saved_at": "2026-12-15T06:45:16",
+  "netzplan": {
+    "name": "Beispiel-Netzplan",
+    "vorgaenge": [
+      {
+        "nr": "A",
+        "name": "Start",
+        "dauer": 0,
+        "vorgaenger": []
+      },
+      {
+        "nr": "B",
+        "name": "Vorgang B",
+        "dauer": 3,
+        "vorgaenger": [
+          "A"
+        ]
+      },
+      {
+        "nr": "C",
+        "name": "Vorgang C",
+        "dauer": 4,
+        "vorgaenger": [
+          "B"
+        ]
+      },
+      {
+        "nr": "D",
+        "name": "Vorgang D",
+        "dauer": 21,
+        "vorgaenger": [
+          "C"
+        ]
+      },
+      {
+        "nr": "E",
+        "name": "Vorgang E",
+        "dauer": 15,
+        "vorgaenger": [
+          "A"
+        ]
+      },
+      {
+        "nr": "F",
+        "name": "Vorgang F",
+        "dauer": 7,
+        "vorgaenger": [
+          "C"
+        ]
+      },
+      {
+        "nr": "6a",
+        "name": "Nachbereitung F",
+        "dauer": 3,
+        "vorgaenger": [
+          "F"
+        ]
+      },
+      {
+        "nr": "G",
+        "name": "Vorgang G",
+        "dauer": 1,
+        "vorgaenger": [
+          "D"
+        ]
+      },
+      {
+        "nr": "H",
+        "name": "Vorgang H",
+        "dauer": 4,
+        "vorgaenger": [
+          "G"
+        ]
+      },
+      {
+        "nr": "I",
+        "name": "Ende",
+        "dauer": 0,
+        "vorgaenger": [
+          "E",
+          "H",
+          "6a"
+        ]
+      }
+    ]
+  }
+}
