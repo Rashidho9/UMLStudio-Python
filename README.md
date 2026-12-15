@@ -28,6 +28,7 @@ Es läuft vollständig **offline** und hat eine deutsche Oberfläche.
 - **Hintergrundbild zum Nachzeichnen** (PDF-Seiten nur mit dem optionalen Zusatzpaket)
 - **Automatische Sicherung** und Wiederherstellung nach einem Absturz
 - **Netzplan** (Projektmanagement) in einem eigenen Fenster – siehe Abschnitt „Netzplan“ unten
+- **Netzplan üben** (Übungsmodus): selbst zeichnen, selbst rechnen, prüfen lassen – siehe unten
 
 Ausführlich: [README_DE.md](README_DE.md) (ausführliche Anleitung) und
 [docs/FUNKTIONSUMFANG.md](docs/FUNKTIONSUMFANG.md) (Funktionsumfang und Grenzen).
@@ -77,7 +78,7 @@ Hilfe im Programm: **F1**.
 .venv\Scripts\python.exe -m pytest
 ```
 Stand 09.12.2026 unter Windows (Python 3.13.9): **175 Tests bestanden, 1 übersprungen**.
-Stand 15.12.2026, Branch `netzplan`, unter Windows (portables Python 3.13.9): **205 Tests bestanden, 1 übersprungen** (davon 30 für den Netzplan).
+Stand 15.12.2026, Branch `netzplan`, unter Windows (portables Python 3.13.9): **262 Tests bestanden, 1 übersprungen** (davon 30 für den Netzplan und 57 für den Übungsmodus).
 Weitere Prüfberichte: [docs/TESTBERICHT.md](docs/TESTBERICHT.md).
 
 ## Beispiele
@@ -176,6 +177,53 @@ Code: `umlstudio/netzplan/` (`model.py` ohne Qt, `scene.py`, `window.py`).
 Hinweis: Die Netzplan-Funktion (Code, Tests und dieser Abschnitt) wurde von einem
 KI-Assistenten geschrieben.
 
+## Netzplan üben (Übungsmodus)
+
+Im Übungsmodus rechnet das Programm **nichts vor**. Man zeichnet und rechnet alles selbst und lässt
+es danach prüfen – zum Lernen für die Klausur. Der Tabellen-Modus (Abschnitt „Netzplan“) bleibt
+unverändert.
+
+**Öffnen:** Hauptfenster → Menü **Diagramm → Netzplan üben (Übungsmodus) …** (Strg+Umschalt+U),
+oder im Netzplan-Fenster **Datei → Übungsmodus: selbst zeichnen und rechnen …** (Strg+Umschalt+U,
+übernimmt die Aufgabe aus der Tabelle). Start aus dem Quellcode (`.\python\python.exe run.py`), die
+alte EXE enthält den Übungsmodus nicht.
+
+**So geht es:**
+
+1. **Aufgabe:** Links steht nur die Aufgabenliste (Nr, Name, Dauer, Vorgänger) wie in der Klausur.
+   Datei → **Beispiel-Aufgabe (Unterricht, 33 Tage)**, **Zufallsaufgabe** (Strg+R: 6–10 Vorgänge,
+   ein Start, ein Ende, mindestens eine Verzweigung, Dauer 1–10, garantiert ohne Kreis) oder
+   **Neue leere Aufgabe** und selbst eintippen („Zeile hinzufügen“).
+2. **Selbst zeichnen:** Die Zeichenfläche ist leer. Knoten setzen mit „Knoten setzen“ (markierter
+   oder nächster Vorgang), **Doppelklick** auf eine freie Stelle oder **Rechtsklick → „Knoten hier
+   setzen“**. Knoten mit der Maus verschieben. **Pfeile** am blauen Punkt rechts am Knoten ziehen
+   und auf dem Nachfolger loslassen (oder Rechtsklick → „Pfeil zu …“). Löschen: anklicken und
+   **Entf** oder Rechtsklick.
+3. **Selbst rechnen:** Jeder Knoten zeigt Nr, Name und Dauer und hat leere Felder: FAZ, FEZ (oben),
+   GP, FP (Mitte), SAZ, SEZ (unten). „krit.“ anhaken, wenn der Vorgang auf dem kritischen Pfad liegt.
+4. **Prüfen** (F5): grün = richtig, rot = falsch, grau = leer, gelb = Lösung angezeigt.
+   Beim **1. Fehlversuch** eines Feldes gibt es nur einen **Hinweis** zur Rechenregel (z. B.
+   „FEZ = FAZ + Dauer“, bei FAZ mit den Vorgängern, bei SEZ/FP mit den Nachfolgern). Beim
+   **2. Fehlversuch** (ein anderer falscher Wert) wird die **richtige Lösung** eingetragen.
+   Mehrmals „Prüfen“ mit demselben Fehler zählt nur einmal. Fehlende, zu viele (rot gestrichelt)
+   und richtige (grün) Pfeile werden gemeldet, ebenso falsche „krit.“-Markierungen (erst, wenn
+   im Knoten GP eingetragen oder „krit.“ angehakt ist). Oben steht eine Zusammenfassung, z. B.
+   „Felder: 40 von 60 richtig · Pfeile: 9 von 11 richtig · …“.
+5. **Lösung anzeigen …** (mit Rückfrage) zeichnet alles und trägt alle Werte ein;
+   **Eingaben löschen …** setzt die Werte zurück, die Zeichnung bleibt.
+6. **Speichern/Öffnen** als eigene Datei `.netzuebung.json` (mit Eingaben, Fehlversuchen,
+   Prüfergebnissen und Positionen), **Export** als PNG, SVG und PDF.
+
+**Tests:** `tests/test_netzplan_uebung.py` (57 Tests, Stand 15.12.2026 alle bestanden).
+Code: `umlstudio/netzplan/uebung.py` (Prüflogik ohne Qt, nutzt die Berechnung aus `model.py`) und
+`umlstudio/netzplan/uebung_window.py` (Fenster).
+
+**Bekannte Grenzen:** kein Rückgängig/Wiederholen; Pfeile sind gerade Linien; das Fenster wurde nur
+automatisch (offscreen) getestet, Mausbedienung (Ziehen von Pfeilen, Doppelklick, Rechtsklick-Menüs)
+wurde noch nicht von Hand ausprobiert.
+
+Hinweis: Der Übungsmodus (Code, Tests und dieser Abschnitt) wurde von einem KI-Assistenten geschrieben.
+
 ## Lizenz
 
 Drittanbieter (PySide6/Qt): siehe [THIRD_PARTY_NOTICES.md](THIRD_PARTY_NOTICES.md) und `licenses/`.
@@ -186,3 +234,4 @@ Für den Projektcode selbst liegt keine eigene Lizenzdatei bei.
 Rashid Hosseini hat das Projekt begonnen. Ein Teil des Codes ist mit KI-Unterstützung entstanden.
 Die README für GitHub wurde mit KI-Unterstützung erstellt.
 Die Netzplan-Funktion (umlstudio/netzplan/) wurde von einem KI-Assistenten geschrieben.
+Der Netzplan-Übungsmodus (uebung.py, uebung_window.py) wurde ebenfalls von einem KI-Assistenten geschrieben.

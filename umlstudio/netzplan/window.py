@@ -142,6 +142,8 @@ class NetzplanFenster(QMainWindow):
         m.addAction(self._act("&Neuer Netzplan", self.neu, "Ctrl+N"))
         m.addAction(self._act("Ö&ffnen …", self.oeffnen_dialog, "Ctrl+O"))
         m.addAction(self._act("Beispiel laden (Unterricht, 33 Tage)", self.beispiel_laden))
+        m.addAction(self._act("Übungsmodus: selbst zeichnen und rechnen …", self.uebung_oeffnen,
+                              "Ctrl+Shift+U"))
         m.addSeparator()
         m.addAction(self._act("&Speichern", self.speichern, "Ctrl+S"))
         m.addAction(self._act("Speichern &unter …", self.speichern_unter, "Ctrl+Shift+S"))
@@ -388,6 +390,20 @@ class NetzplanFenster(QMainWindow):
             return False
         self.statusBar().showMessage(f"Exportiert: {pfad}", 5000)
         return True
+
+    def uebung_oeffnen(self):
+        """Öffnet den Übungsmodus mit dieser Aufgabe (ohne Positionen und ohne Ergebnisse)."""
+        from umlstudio.netzplan.model import Netzplan
+        from umlstudio.netzplan.uebung_window import UebungFenster
+        aufgabe = Netzplan.from_dict(self.netz.to_dict())
+        for v in aufgabe.vorgaenge:
+            v.x = v.y = None
+        fenster = UebungFenster(aufgabe if aufgabe.vorgaenge else None)
+        offen = self.__dict__.setdefault("_uebungen", set())  # Referenz halten
+        offen.add(fenster)
+        fenster.destroyed.connect(lambda _=None, f=fenster: offen.discard(f))
+        fenster.show()
+        return fenster
 
     def closeEvent(self, ev):
         if not self._darf_verwerfen():
