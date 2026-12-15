@@ -27,6 +27,7 @@ Es läuft vollständig **offline** und hat eine deutsche Oberfläche.
 - **Modell prüfen** (z. B. zyklische Vererbung, fehlende Guards)
 - **Hintergrundbild zum Nachzeichnen** (PDF-Seiten nur mit dem optionalen Zusatzpaket)
 - **Automatische Sicherung** und Wiederherstellung nach einem Absturz
+- **Netzplan** (Projektmanagement) in einem eigenen Fenster – siehe Abschnitt „Netzplan“ unten
 
 Ausführlich: [README_DE.md](README_DE.md) (ausführliche Anleitung) und
 [docs/FUNKTIONSUMFANG.md](docs/FUNKTIONSUMFANG.md) (Funktionsumfang und Grenzen).
@@ -60,6 +61,11 @@ Dieser Ordner (ca. 270 MB) und die gebauten EXE-Dateien in `dist\` sind **nicht*
 .venv\Scripts\python.exe run.py
 ```
 oder doppelt auf **`Start_UMLStudio.bat`** klicken.
+
+Mit dem portablen Python im Projektordner (siehe [README_DE.md](README_DE.md)): `.\python\python.exe run.py`.
+
+> Die vorhandene EXE in `dist\` und damit `Start_UMLStudio.bat` (startet die EXE zuerst)
+> enthalten den neuen **Netzplan noch nicht**. Für den Netzplan aus dem Quellcode starten.
 Ein Projekt direkt öffnen: `run.py examples\01_class.umls`.
 
 Hilfe im Programm: **F1**.
@@ -71,12 +77,14 @@ Hilfe im Programm: **F1**.
 .venv\Scripts\python.exe -m pytest
 ```
 Stand 09.12.2026 unter Windows (Python 3.13.9): **175 Tests bestanden, 1 übersprungen**.
+Stand 15.12.2026, Branch `netzplan`, unter Windows (portables Python 3.13.9): **205 Tests bestanden, 1 übersprungen** (davon 30 für den Netzplan).
 Weitere Prüfberichte: [docs/TESTBERICHT.md](docs/TESTBERICHT.md).
 
 ## Beispiele
 
 Im Ordner `examples/` liegt je Diagrammtyp ein Beispiel (`01_class.umls` … `13_interaction_overview.umls`)
-und `00_alle_diagrammtypen.umls`. Vorschaubilder: `docs/beispiele/*.png`.
+und `00_alle_diagrammtypen.umls`, dazu `netzplan_beispiel.netz.json` (Netzplan-Beispiel).
+Vorschaubilder: `docs/beispiele/*.png`.
 
 ## Projektstruktur
 
@@ -98,6 +106,7 @@ UMLStudio-Python/
     controller.py           alle Bearbeitungsaktionen
     export.py               PNG/SVG/PDF
     ui/                     Hauptfenster, Palette, Eigenschaften, Dialoge
+    netzplan/               Netzplan (Projektmanagement)
   tests/                    automatische Tests (pytest)
   examples/                 Beispielprojekte
   docs/                     Technik, Funktionsumfang, Testbericht, Bilder
@@ -107,24 +116,65 @@ UMLStudio-Python/
 ## Netzplan (Projektmanagement)
 
 Menü **Diagramm → Netzplan (Projektmanagement) …** (Strg+Umschalt+P) öffnet ein eigenes Fenster
-für einen **Vorgangsknoten-Netzplan** (wie im Modul Projektmanagement):
+für einen **Vorgangsknoten-Netzplan** (englisch: *activity-on-node network diagram*, wie im
+Modul Projektmanagement).
 
-* Links in der Tabelle Vorgänge eintragen und korrigieren: **Nr, Name, Dauer, Vorgänger**
-  (mit Komma getrennt). Jede Änderung wird sofort neu berechnet.
-* Berechnet werden FAZ, FEZ, SAZ, SEZ, Gesamtpuffer (GP), freier Puffer (FP), die
-  **Projektdauer** und der **kritische Pfad** (rot). Fehler wie unbekannter Vorgänger, Kreis
-  (Zyklus) oder negative Dauer werden rot und auf Deutsch angezeigt.
-* Knoten: oben FAZ | FEZ, Kopfzeile Nr | Name, Mitte Dauer | GP | FP, unten SAZ | SEZ.
-  Automatisch nach Spalten angeordnet, mit der Maus verschiebbar („Automatisch anordnen“ setzt
-  zurück).
-* Speichern als eigene Datei **.netz.json**, Export als **PNG, SVG, PDF**.
-* Beispiel: **Datei → Beispiel laden** oder examples/netzplan_beispiel.netz.json
-  (Projektdauer 33, kritischer Pfad A → B → C → D → G → H → I).
-* Code: umlstudio/netzplan/ (model.py ohne Qt, scene.py, window.py), Tests: tests/test_netzplan.py.
+**Start mit dem Netzplan:** Den Netzplan gibt es bisher nur im Quellcode, im Branch `netzplan`.
+Die vorhandene EXE unter `dist\` wurde vorher gebaut, und `Start_UMLStudio.bat` startet zuerst
+`dist\1.4.0\UMLStudio\UMLStudio.exe`. Diese EXE enthält den Netzplan **noch nicht**. Darum aus dem
+Quellcode starten, z. B. in der Eingabeaufforderung im Projektordner:
+
+```bat
+.\python\python.exe run.py
+```
+
+(oder in PyCharm `run.py` starten).
+
+**Bedienung:**
+
+* Links in der Tabelle die Vorgänge eintragen und korrigieren: **Nr, Name, Dauer, Vorgänger**
+  (Vorgänger mit Komma getrennt, z. B. „E, H, 6a“). Jede Änderung wird sofort neu berechnet
+  und gezeichnet. Mit „Vorgang hinzufügen“ und „Vorgang löschen“ ergänzt oder entfernt man
+  Vorgänge. Wird eine Nr umbenannt, werden die Verweise darauf angepasst; beim Löschen werden
+  Verweise auf den gelöschten Vorgang entfernt.
+* Fehler (unbekannter Vorgänger, Kreis/Zyklus, negative Dauer, doppelte Nr, Vorgang als eigener
+  Vorgänger, keine Zahl) erscheinen rot und auf Deutsch unter der Tabelle.
+* **Speichern/Öffnen** als eigene Datei `.netz.json` (Datei → Speichern / Speichern unter … / Öffnen …).
+* **Export** als PNG, SVG und PDF (Datei → Exportieren).
+
+**Berechnung:**
+
+* Vorwärtsrechnung: FAZ (frühester Anfang) = größter FEZ aller Vorgänger (ohne Vorgänger: 0),
+  FEZ (frühestes Ende) = FAZ + Dauer
+* Rückwärtsrechnung: SEZ (spätestes Ende) = kleinster SAZ aller Nachfolger (ohne Nachfolger:
+  Projektende), SAZ (spätester Anfang) = SEZ − Dauer
+* Gesamtpuffer GP = SAZ − FAZ
+* Freier Puffer FP = kleinster FAZ aller Nachfolger − FEZ (ohne Nachfolger: Projektende − FEZ)
+* **Kritischer Pfad** = alle Vorgänge mit GP = 0; er wird rot gezeichnet, alles andere dunkelblau.
+  Unter der Zeichnung steht eine Legende mit kritischem Pfad und **Projektdauer**.
+
+**Darstellung:** Jeder Knoten hat die 7 Felder wie im Schulbuch: oben links FAZ, oben rechts FEZ;
+Kopfzeile Nr | Vorgangsname; Mitte Dauer | GP | FP; unten links SAZ, unten rechts SEZ.
+Pfeile führen vom Vorgänger zum Nachfolger. Die Knoten werden automatisch in Spalten angeordnet
+(nach der Länge des längsten Weges vom Start) und lassen sich mit der Maus verschieben;
+„Automatisch anordnen“ setzt die Positionen zurück. Strg+Mausrad zoomt, F1 zeigt eine kurze Erklärung.
+
+**Beispiel:** Datei → „Beispiel laden (Unterricht, 33 Tage)“ oder
+`examples/netzplan_beispiel.netz.json` (Projektdauer 33, kritischer Pfad A → B → C → D → G → H → I).
+
+**Tests:** `tests/test_netzplan.py` (30 Tests, Stand 15.12.2026 alle bestanden).
+Code: `umlstudio/netzplan/` (`model.py` ohne Qt, `scene.py`, `window.py`).
+
+**Bekannte Grenzen:**
+
+* Kein Rückgängig/Wiederholen (Undo/Redo) im Netzplan-Fenster.
+* Ein Netzplan wird als eigene `.netz.json`-Datei gespeichert, nicht in der `.umls`-Projektdatei.
+* Die Pfeile sind gerade Linien; sie können Zahlen neben den Knoten berühren.
+* Das Fenster wurde nur automatisch (ohne sichtbares Fenster, „offscreen“) getestet,
+  noch nicht von Hand mit der Maus durchgeklickt.
 
 Hinweis: Die Netzplan-Funktion (Code, Tests und dieser Abschnitt) wurde von einem
-KI-Assistenten geschrieben. Ein Netzplan ist kein UML-Diagramm und wird darum nicht in der
-.umls-Projektdatei gespeichert; Rückgängig/Wiederholen gibt es im Netzplan-Fenster noch nicht.
+KI-Assistenten geschrieben.
 
 ## Lizenz
 
