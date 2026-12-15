@@ -5,7 +5,7 @@ Es läuft vollständig **offline** und hat eine deutsche Oberfläche.
 
 - Sprache: **Python** (3.11 oder neuer, empfohlen 3.12/3.13)
 - Oberfläche: **PySide6** (Qt for Python)
-- Version im Projekt: **1.4.0**
+- Version im Projekt: **1.5.0**
 
 ![Hauptfenster](docs/screenshot_hauptfenster.png)
 
@@ -65,8 +65,8 @@ oder doppelt auf **`Start_UMLStudio.bat`** klicken.
 
 Mit dem portablen Python im Projektordner (siehe [README_DE.md](README_DE.md)): `.\python\python.exe run.py`.
 
-> Die vorhandene EXE in `dist\` und damit `Start_UMLStudio.bat` (startet die EXE zuerst)
-> enthalten den neuen **Netzplan noch nicht**. Für den Netzplan aus dem Quellcode starten.
+> Die EXE **1.5.0** in `dist\1.5.0\UMLStudio\UMLStudio.exe` enthält den **Netzplan**, den Übungsmodus
+> und die Navigation. `Start_UMLStudio.bat` startet diese EXE zuerst (portable ZIP: `dist\UMLStudio-1.5.0-portable.zip`).
 Ein Projekt direkt öffnen: `run.py examples\01_class.umls`.
 
 Hilfe im Programm: **F1**.
@@ -121,10 +121,10 @@ Menü **Diagramm → Netzplan (Projektmanagement) …** (Strg+Umschalt+P) öffne
 für einen **Vorgangsknoten-Netzplan** (englisch: *activity-on-node network diagram*, wie im
 Modul Projektmanagement).
 
-**Start mit dem Netzplan:** Den Netzplan gibt es bisher nur im Quellcode, im Branch `netzplan`.
-Die vorhandene EXE unter `dist\` wurde vorher gebaut, und `Start_UMLStudio.bat` startet zuerst
-`dist\1.4.0\UMLStudio\UMLStudio.exe`. Diese EXE enthält den Netzplan **noch nicht**. Darum aus dem
-Quellcode starten, z. B. in der Eingabeaufforderung im Projektordner:
+**Start mit dem Netzplan:** Die EXE **1.5.0** enthält den Netzplan, den Übungsmodus und die Navigation:
+`dist\1.5.0\UMLStudio\UMLStudio.exe`. `Start_UMLStudio.bat` startet diese EXE zuerst; die alte
+`dist\1.4.0\UMLStudio\UMLStudio.exe` (ohne Netzplan) wird nur noch gestartet, wenn 1.5.0 fehlt.
+Aus dem Quellcode starten, z. B. in der Eingabeaufforderung im Projektordner:
 
 ```bat
 .\python\python.exe run.py

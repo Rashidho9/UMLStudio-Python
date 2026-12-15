@@ -2,13 +2,19 @@
 rem ================================================================
 rem  UMLStudio starten (Windows)
 rem  Reihenfolge:
-rem   1. fertig gebaute EXE   dist\1.4.0\UMLStudio\UMLStudio.exe  (Build_EXE.bat)
+rem   1. fertig gebaute EXE   dist\1.5.0\UMLStudio\UMLStudio.exe  (Build_EXE.bat)
 rem   2. portables Python     python\python.exe              (neben dieser Datei)
 rem   3. virtuelle Umgebung   .venv\Scripts\python.exe        (Setup_Windows.bat)
 rem   4. installiertes Python "py -3" oder "python"
 rem ================================================================
 setlocal EnableExtensions
 cd /d "%~dp0"
+
+rem 1.5.0 (mit Netzplan, Uebungsmodus und Navigation) zuerst, sonst die alte 1.4.0
+if exist "%~dp0dist\1.5.0\UMLStudio\UMLStudio.exe" (
+    start "" "%~dp0dist\1.5.0\UMLStudio\UMLStudio.exe" %*
+    exit /b 0
+)
 
 if exist "%~dp0dist\1.4.0\UMLStudio\UMLStudio.exe" (
     start "" "%~dp0dist\1.4.0\UMLStudio\UMLStudio.exe" %*

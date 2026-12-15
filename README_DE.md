@@ -101,9 +101,8 @@ Liegt im Projektordner ein eingebettetes („embeddable“) Python, z. B. 3.13.9
    ```
 4. Starten: **`Start_UMLStudio.bat`** (nimmt `python\python.exe` automatisch) oder
    `python\python.exe run.py`.
-   Für den neuen **Netzplan** `python\python.exe run.py` verwenden: die vorhandene EXE in
-   `dist\` enthält ihn noch nicht, und `Start_UMLStudio.bat` startet zuerst
-   `dist\1.4.0\UMLStudio\UMLStudio.exe`.
+   Für den **Netzplan** auch `Start_UMLStudio.bat` verwenden: es startet zuerst die EXE 1.5.0
+   `dist\1.5.0\UMLStudio\UMLStudio.exe`, die den Netzplan, den Übungsmodus und die Navigation enthält.
 5. Tests: `python\python.exe -m pytest`
 
 Das eingebettete Python hat kein `venv`-Modul und kein tkinter; beides braucht UMLStudio nicht.
@@ -291,10 +290,10 @@ Menü **Diagramm → Netzplan (Projektmanagement) …** (Strg+Umschalt+P) öffne
 für einen **Vorgangsknoten-Netzplan** (englisch: *activity-on-node network diagram*, wie im
 Modul Projektmanagement).
 
-**Start mit dem Netzplan:** Den Netzplan gibt es bisher nur im Quellcode, im Branch `netzplan`.
-Die vorhandene EXE unter `dist\` wurde vorher gebaut, und `Start_UMLStudio.bat` startet zuerst
-`dist\1.4.0\UMLStudio\UMLStudio.exe`. Diese EXE enthält den Netzplan **noch nicht**. Darum aus dem
-Quellcode starten, z. B. in der Eingabeaufforderung im Projektordner:
+**Start mit dem Netzplan:** Die EXE **1.5.0** enthält den Netzplan, den Übungsmodus und die Navigation:
+`dist\1.5.0\UMLStudio\UMLStudio.exe`. `Start_UMLStudio.bat` startet diese EXE zuerst; die alte
+`dist\1.4.0\UMLStudio\UMLStudio.exe` (ohne Netzplan) wird nur noch gestartet, wenn 1.5.0 fehlt.
+Aus dem Quellcode starten, z. B. in der Eingabeaufforderung im Projektordner:
 
 ```bat
 .\python\python.exe run.py
