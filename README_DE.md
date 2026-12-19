@@ -65,7 +65,7 @@ Kommunikations- und Timingdiagramm (Fenster offscreen unter Linux aufgenommen):
 * Sicherheit: Atomares Speichern, Nachfrage bei ungespeicherten Änderungen,
   automatische Sicherung jede Minute und Wiederherstellung nach Absturz.
 
-* **Netzplan** (Projektmanagement) in einem eigenen Fenster – siehe Abschnitt 9.
+* **Netzplan** (Projektmanagement) als Registerkarte (Tab) im Hauptfenster – siehe Abschnitt 9.
 * **Netzplan üben** (Übungsmodus): selbst zeichnen, selbst rechnen, prüfen lassen – siehe Abschnitt 10.
 
 Was **nicht** enthalten ist, steht ehrlich in [docs/FUNKTIONSUMFANG.md](docs/FUNKTIONSUMFANG.md).
@@ -285,6 +285,8 @@ Technische Details und Dateiformat: [docs/TECHNIK.md](docs/TECHNIK.md).
 Lizenzen: [THIRD_PARTY_NOTICES.md](THIRD_PARTY_NOTICES.md).
 
 ## 9. Netzplan (Projektmanagement)
+
+**Registerkarten (Tabs, Stand 19**.12.2026): Netzplan (**Diagramm → Netzplan**, Strg+Umschalt+P) und Übungsmodus (**Diagramm → Netzplan üben**, Strg+Umschalt+U) öffnen sich nicht mehr in separaten Fenstern, sondern als schließbare **Tabs im selben Hauptfenster** neben dem festen Tab **„UML“**. Ist ein Tab schon offen, wird nur dorthin gewechselt. Auf einem Netzplan- oder Übungs-Tab werden die UML-Seitenleisten automatisch ausgeblendet und beim Wechsel zurück zu „UML“ wieder gezeigt. Tastenkürzel (z. B. Strg+S, Strg+O, Strg+W) wirken nur im gerade aktiven Tab. Speicherschutz: Ungespeicherte Änderungen zeigen ein * im Tab-Titel; beim Schließen des Tabs oder des Hauptfensters kommt eine Nachfrage. Tests: tests/test_netzplan_tabs.py (6 Tests). Hinweis: Die EXE 1.5.0 enthält die Tabs noch nicht – zum Testen run.py starten. (Mit KI-Assistent erstellt.)
 
 Menü **Diagramm → Netzplan (Projektmanagement) …** (Strg+Umschalt+P) öffnet ein eigenes Fenster
 für einen **Vorgangsknoten-Netzplan** (englisch: *activity-on-node network diagram*, wie im

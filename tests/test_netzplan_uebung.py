@@ -289,7 +289,10 @@ def test_einstieg_aus_netzplanfenster_und_hauptfenster(qapp, tmp_path, monkeypat
     settings = QSettings(str(tmp_path / "s.ini"), QSettings.IniFormat)
     w = MainWindow(autosave=AutosaveManager(str(tmp_path / "auto")), settings=settings)
     assert "üben" in w.a_netzuebung.text()
+    w.show()
     f = w.open_netzplan_uebung()
-    assert f.isVisible()
+    assert not f.isWindow()
+    assert f.isVisible() and w.tabs.currentWidget() is f
     f.close()
+    assert w.tabs.count() == 1 and w.tabs.currentWidget() is w.stack
     w.close()

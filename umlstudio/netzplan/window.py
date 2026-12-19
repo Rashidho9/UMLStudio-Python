@@ -53,13 +53,21 @@ class NetzplanView(NavigationsView):
 
 
 class NetzplanFenster(QMainWindow):
-    def __init__(self, netz: Optional[Netzplan] = None, parent=None):
+    def __init__(self, netz: Optional[Netzplan] = None, parent=None, als_tab: bool = False):
         super().__init__(parent)
-        self.setAttribute(Qt.WA_DeleteOnClose)
+        self.als_tab = als_tab
+        self._titel_callback = None
+        self._schliessen_callback = None
+        self._uebung_callback = None
+        self._aktionen = []
+        if als_tab:
+            self.setWindowFlags(Qt.Widget)
+        else:
+            self.setAttribute(Qt.WA_DeleteOnClose)
+            self.resize(1300, 760)
         self.netz = netz or Netzplan("Neuer Netzplan")
         self.pfad: Optional[str] = None
         self.berechnung = None
-        self.resize(1300, 760)
         self._baue_oberflaeche()
         self._baue_menue()
         self.fuelle_tabelle()
@@ -125,9 +133,16 @@ class NetzplanFenster(QMainWindow):
                 a.setShortcuts([QKeySequence(s) for s in shortcut])
             else:
                 a.setShortcut(QKeySequence(shortcut))
+            a.setShortcutContext(Qt.WidgetWithChildrenShortcut)
+            self.addAction(a)
         a.setCheckable(checkable)
         a.triggered.connect(slot)
+        self._aktionen.append(a)
         return a
+
+    def setze_aktionen_aktiv(self, aktiv: bool):
+        for a in self._aktionen:
+            a.setEnabled(aktiv)
 
     def _baue_menue(self):
         mb = self.menuBar()
@@ -136,7 +151,7 @@ class NetzplanFenster(QMainWindow):
         m.addAction(self._act("Ö&ffnen …", self.oeffnen_dialog, "Ctrl+O"))
         m.addAction(self._act("Beispiel laden (Unterricht, 33 Tage)", self.beispiel_laden))
         m.addAction(self._act("Übungsmodus: selbst zeichnen und rechnen …", self.uebung_oeffnen,
-                              "Ctrl+Shift+U"))
+                              None if self.als_tab else "Ctrl+Shift+U"))
         m.addSeparator()
         m.addAction(self._act("&Speichern", self.speichern, "Ctrl+S"))
         m.addAction(self._act("Speichern &unter …", self.speichern_unter, "Ctrl+Shift+S"))
@@ -146,7 +161,8 @@ class NetzplanFenster(QMainWindow):
         exp.addAction(self._act("Als &SVG exportieren …", lambda: self.exportieren("svg")))
         exp.addAction(self._act("Als P&DF exportieren …", lambda: self.exportieren("pdf")))
         m.addSeparator()
-        m.addAction(self._act("Fenster schließen", self.close, "Ctrl+W"))
+        m.addAction(self._act("Tab schließen" if self.als_tab else "Fenster schließen",
+                              self.close, "Ctrl+W"))
         m = mb.addMenu("&Bearbeiten")
         m.addAction(self._act("Vorgang hinzufügen", self.vorgang_hinzufuegen, "Ctrl+Ins"))
         m.addAction(self._act("Vorgang löschen", self.vorgang_loeschen, "Ctrl+Del"))
@@ -178,9 +194,23 @@ class NetzplanFenster(QMainWindow):
         m.addAction(self._act("Netzplan – Erklärung", lambda: dialogs.TextDialog(
             "Netzplan", HILFE, self).exec(), "F1"))
 
+    def tab_titel(self) -> str:
+        name = os.path.basename(self.pfad) if self.pfad else self.netz.name
+        stern = " *" if self.isWindowModified() else ""
+        return f"Netzplan – {name}{stern}"
+
+    def _melde_titel(self):
+        if self._titel_callback is not None:
+            self._titel_callback(self)
+
+    def setWindowModified(self, modified: bool):
+        super().setWindowModified(modified)
+        self._melde_titel()
+
     def _titel(self):
         name = os.path.basename(self.pfad) if self.pfad else self.netz.name
         self.setWindowTitle(f"Netzplan – {name}[*] – UMLStudio")
+        self._melde_titel()
 
     def _geaendert(self):
         self.setWindowModified(True)
@@ -407,7 +437,10 @@ class NetzplanFenster(QMainWindow):
         aufgabe = Netzplan.from_dict(self.netz.to_dict())
         for v in aufgabe.vorgaenge:
             v.x = v.y = None
-        fenster = UebungFenster(aufgabe if aufgabe.vorgaenge else None)
+        ziel = aufgabe if aufgabe.vorgaenge else None
+        if self._uebung_callback is not None:
+            return self._uebung_callback(ziel)
+        fenster = UebungFenster(ziel)
         offen = self.__dict__.setdefault("_uebungen", set())  # Referenz halten
         offen.add(fenster)
         fenster.destroyed.connect(lambda _=None, f=fenster: offen.discard(f))
@@ -419,3 +452,5 @@ class NetzplanFenster(QMainWindow):
             ev.ignore()
             return
         ev.accept()
+        if self._schliessen_callback is not None:
+            self._schliessen_callback(self)

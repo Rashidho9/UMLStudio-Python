@@ -231,8 +231,12 @@ def test_hauptfenster_hat_menuepunkt(qapp, tmp_path):
     settings = QSettings(str(tmp_path / "s.ini"), QSettings.IniFormat)
     w = MainWindow(autosave=AutosaveManager(str(tmp_path / "auto")), settings=settings)
     assert "Netzplan" in w.a_netzplan.text()
+    w.show()
     f = w.open_netzplan()
+    assert not f.isWindow()
     assert f.isVisible() and f in w._netzplan_fenster
+    assert w.tabs.currentWidget() is f
     f.close()
+    assert w.tabs.count() == 1 and w.tabs.currentWidget() is w.stack
     w.c.dirty = False
     w.close()

@@ -9,7 +9,7 @@ from PySide6.QtCore import QBuffer, QIODevice, QSettings, Qt, QTimer
 from PySide6.QtGui import QAction, QImage, QKeySequence
 from PySide6.QtWidgets import (QDockWidget, QFileDialog, QHBoxLayout, QInputDialog, QLabel,
                                QListWidget, QListWidgetItem, QMainWindow, QMenu, QPushButton,
-                               QStackedWidget, QToolBar, QVBoxLayout, QWidget)
+                               QStackedWidget, QTabBar, QTabWidget, QToolBar, QVBoxLayout, QWidget)
 
 from umlstudio import APP_NAME
 from umlstudio.controller import DocumentController
@@ -67,7 +67,16 @@ class MainWindow(QMainWindow):
         el.addStretch(1)
         self.stack.addWidget(empty)
         self.stack.addWidget(self.view)
-        self.setCentralWidget(self.stack)
+        self.tabs = QTabWidget()
+        self.tabs.setDocumentMode(True)
+        self.tabs.setTabsClosable(True)
+        self.tabs.addTab(self.stack, "UML")
+        tab_bar = self.tabs.tabBar()
+        tab_bar.setTabButton(0, QTabBar.RightSide, None)
+        tab_bar.setTabButton(0, QTabBar.LeftSide, None)
+        self.setCentralWidget(self.tabs)
+        self._uml_dock_visibility = None
+        self._netzplan_fenster = set()
 
         self.diagram_list = QListWidget()
         self.diagram_list.setContextMenuPolicy(Qt.CustomContextMenu)
@@ -222,13 +231,16 @@ class MainWindow(QMainWindow):
             m.addSeparator() if a is None else m.addAction(a)
         # Hilfe
         m = mb.addMenu("&Hilfe")
-        m.addAction(self._act("Bedienung und Tastenkürzel", lambda: dialogs.TextDialog(
-            "Bedienung", dialogs.SHORTCUTS, self).exec(), "F1"))
-        m.addAction(self._act("Über UMLStudio", lambda: dialogs.TextDialog(
-            "Über UMLStudio", dialogs.ABOUT, self).exec()))
+        self.a_help = self._act("Bedienung und Tastenkürzel", lambda: dialogs.TextDialog(
+            "Bedienung", dialogs.SHORTCUTS, self).exec(), "F1")
+        self.a_about = self._act("Über UMLStudio", lambda: dialogs.TextDialog(
+            "Über UMLStudio", dialogs.ABOUT, self).exec())
+        m.addAction(self.a_help)
+        m.addAction(self.a_about)
         # Werkzeugleiste
         tb = QToolBar("Werkzeugleiste")
         tb.setObjectName("toolbar_main")
+        self.main_toolbar = tb
         self.addToolBar(tb)
         for a in (self.a_new, self.a_open, self.a_save, None, self.a_undo, self.a_redo, None,
                   self.a_new_d, None, self.a_zin, self.a_zout, self.a_fit, None, self.a_png,
@@ -251,6 +263,8 @@ class MainWindow(QMainWindow):
         self.palette.toolSelected.connect(self._on_tool)
         self.view.zoomChanged.connect(lambda z: self.zoom_label.setText(f"{round(z * 100)} %"))
         self.issues.itemDoubleClicked.connect(self._on_issue)
+        self.tabs.currentChanged.connect(self._on_tab_changed)
+        self.tabs.tabCloseRequested.connect(self._close_tab)
 
     # ------------------------------------------------------ Signale
     def _on_project_reset(self):
@@ -374,6 +388,23 @@ class MainWindow(QMainWindow):
         self.setWindowModified(self.c.is_dirty())
 
     def _update_actions(self):
+        uml_aktiv = self.tabs.currentWidget() is self.stack
+        uml_immer = (self.a_new, self.a_open, self.a_save, self.a_save_as, self.a_new_d,
+                     self.a_proj, self.a_grid, self.a_snap, self.a_help)
+        if not uml_aktiv:
+            for a in (*uml_immer, self.a_undo, self.a_redo, self.a_png, self.a_svg, self.a_pdf,
+                      self.a_all, self.a_zin, self.a_zout, self.a_z100, self.a_fit, self.a_ren_d,
+                      self.a_dup_d, self.a_del_d, self.a_check, self.a_bg, self.a_up_d,
+                      self.a_down_d, self.a_cut, self.a_copy, self.a_dup, self.a_del, self.a_edit,
+                      self.a_paste, *self.align_actions, self.a_same, self.a_dist_h, self.a_dist_v,
+                      self.a_fitc, self.a_front, self.a_back, self.a_bg_op, self.a_bg_scale,
+                      self.a_bg_vis, self.a_bg_del):
+                a.setEnabled(False)
+            return
+        for a in uml_immer:
+            a.setEnabled(True)
+        self.a_undo.setEnabled(self.c.undo_stack.canUndo())
+        self.a_redo.setEnabled(self.c.undo_stack.canRedo())
         has_d = self._scene is not None
         sel = self._scene.selected_ids() if has_d else []
         nodes = self._scene.selected_node_ids() if has_d else []
@@ -539,30 +570,100 @@ class MainWindow(QMainWindow):
             return
         self._status(f"Exportiert: {path}")
 
-    def open_netzplan(self):
-        """Öffnet das Netzplan-Fenster (Projektmanagement, eigenes Fenster)."""
-        from umlstudio.netzplan.window import NetzplanFenster
-        fenster = NetzplanFenster()
-        offen = self.__dict__.setdefault("_netzplan_fenster", set())  # Referenz halten
-        offen.add(fenster)
-        fenster.destroyed.connect(lambda _=None, f=fenster: offen.discard(f))
-        fenster.show()
+    def _on_tab_changed(self, index: int):
+        w = self.tabs.widget(index)
+        uml_aktiv = w is self.stack
+        if not uml_aktiv:
+            if self._uml_dock_visibility is None:
+                widgets = (*self.docks, self.issues_dock, self.main_toolbar)
+                self._uml_dock_visibility = {d: not d.isHidden() for d in widgets}
+                for d in widgets:
+                    d.hide()
+            self.zoom_label.hide()
+        else:
+            if self._uml_dock_visibility is not None:
+                for d, vis in self._uml_dock_visibility.items():
+                    d.setVisible(vis)
+                self._uml_dock_visibility = None
+            self.zoom_label.show()
+        for i in range(1, self.tabs.count()):
+            tab = self.tabs.widget(i)
+            if hasattr(tab, "setze_aktionen_aktiv"):
+                tab.setze_aktionen_aktiv(tab is w)
+        self._update_actions()
+        if not uml_aktiv and w is not None and hasattr(w, "view"):
+            w.view.setFocus()
+
+    def _aktualisiere_tab_titel(self, widget):
+        idx = self.tabs.indexOf(widget)
+        if idx >= 0 and hasattr(widget, "tab_titel"):
+            self.tabs.setTabText(idx, widget.tab_titel())
+
+    def _entferne_tab(self, widget):
+        idx = self.tabs.indexOf(widget)
+        if idx > 0:
+            self.tabs.removeTab(idx)
+        self._netzplan_fenster.discard(widget)
+        widget.deleteLater()
+
+    def _close_tab(self, index: int):
+        if index <= 0:
+            return
+        w = self.tabs.widget(index)
+        if w is not None:
+            w.close()
+
+    def _als_tab_oeffnen(self, fenster):
+        fenster._titel_callback = self._aktualisiere_tab_titel
+        fenster._schliessen_callback = self._entferne_tab
+        self._netzplan_fenster.add(fenster)
+        fenster.destroyed.connect(lambda _=None, f=fenster: self._netzplan_fenster.discard(f))
+        idx = self.tabs.addTab(fenster, fenster.tab_titel())
+        self.tabs.setCurrentIndex(idx)
         return fenster
 
-    def open_netzplan_uebung(self):
-        """Öffnet den Netzplan-Übungsmodus (selbst zeichnen und rechnen)."""
+    def open_netzplan(self, netz=None):
+        """Öffnet den Netzplan (Projektmanagement) als Registerkarte im Hauptfenster."""
+        from umlstudio.netzplan.window import NetzplanFenster
+        if netz is None:
+            for i in range(1, self.tabs.count()):
+                w = self.tabs.widget(i)
+                if isinstance(w, NetzplanFenster):
+                    self.tabs.setCurrentIndex(i)
+                    return w
+        fenster = NetzplanFenster(netz, parent=self.tabs, als_tab=True)
+        fenster._uebung_callback = lambda aufgabe=None: self.open_netzplan_uebung(aufgabe)
+        return self._als_tab_oeffnen(fenster)
+
+    def open_netzplan_uebung(self, aufgabe=None):
+        """Öffnet den Netzplan-Übungsmodus als Registerkarte im Hauptfenster."""
         from umlstudio.netzplan.uebung_window import UebungFenster
-        fenster = UebungFenster()
-        offen = self.__dict__.setdefault("_netzplan_fenster", set())  # Referenz halten
-        offen.add(fenster)
-        fenster.destroyed.connect(lambda _=None, f=fenster: offen.discard(f))
-        fenster.show()
-        return fenster
+        if aufgabe is None:
+            for i in range(1, self.tabs.count()):
+                w = self.tabs.widget(i)
+                if isinstance(w, UebungFenster):
+                    self.tabs.setCurrentIndex(i)
+                    return w
+        fenster = UebungFenster(aufgabe, parent=self.tabs, als_tab=True)
+        return self._als_tab_oeffnen(fenster)
 
     def closeEvent(self, ev):
+        for i in range(1, self.tabs.count()):
+            tab = self.tabs.widget(i)
+            if hasattr(tab, "_darf_verwerfen") and tab.isWindowModified():
+                self.tabs.setCurrentIndex(i)
+                if not tab._darf_verwerfen():
+                    ev.ignore()
+                    return
+        if self.c.is_dirty() and self.tabs.currentIndex() != 0:
+            self.tabs.setCurrentIndex(0)
         if not self.maybe_save():
             ev.ignore()
             return
+        if self._uml_dock_visibility is not None:
+            for d, vis in self._uml_dock_visibility.items():
+                d.setVisible(vis)
+            self._uml_dock_visibility = None
         self.settings.setValue("window/geometry", self.saveGeometry())
         self.settings.setValue("window/state", self.saveState())
         if self.autosave is not None:

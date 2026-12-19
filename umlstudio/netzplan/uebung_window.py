@@ -398,14 +398,21 @@ class UeScene(QGraphicsScene):
 
 
 class UebungFenster(QMainWindow):
-    def __init__(self, aufgabe: Optional[Netzplan] = None, parent=None):
+    def __init__(self, aufgabe: Optional[Netzplan] = None, parent=None, als_tab: bool = False):
         super().__init__(parent)
-        self.setAttribute(Qt.WA_DeleteOnClose)
+        self.als_tab = als_tab
+        self._titel_callback = None
+        self._schliessen_callback = None
+        self._aktionen = []
+        if als_tab:
+            self.setWindowFlags(Qt.Widget)
+        else:
+            self.setAttribute(Qt.WA_DeleteOnClose)
+            self.resize(1400, 820)
         self.uebung = Uebung(aufgabe or beispiel())
         self.pfad: Optional[str] = None
         self.pfeil_status: Dict[Tuple[str, str], str] = {}
         self.letzte_pruefung: Optional[Pruefung] = None
-        self.resize(1400, 820)
         self._baue_oberflaeche()
         self._baue_menue()
         self._alles_neu()
@@ -485,9 +492,16 @@ class UebungFenster(QMainWindow):
                 a.setShortcuts([QKeySequence(s) for s in shortcut])
             else:
                 a.setShortcut(QKeySequence(shortcut))
+            a.setShortcutContext(Qt.WidgetWithChildrenShortcut)
+            self.addAction(a)
         a.setCheckable(checkable)
         a.triggered.connect(slot)
+        self._aktionen.append(a)
         return a
+
+    def setze_aktionen_aktiv(self, aktiv: bool):
+        for a in self._aktionen:
+            a.setEnabled(aktiv)
 
     def _baue_menue(self):
         mb = self.menuBar()
@@ -508,7 +522,8 @@ class UebungFenster(QMainWindow):
         exp.addAction(self._act("Als &SVG exportieren …", lambda: self.exportieren("svg")))
         exp.addAction(self._act("Als P&DF exportieren …", lambda: self.exportieren("pdf")))
         m.addSeparator()
-        m.addAction(self._act("Fenster schließen", self.close, "Ctrl+W"))
+        m.addAction(self._act("Tab schließen" if self.als_tab else "Fenster schließen",
+                              self.close, "Ctrl+W"))
         m = mb.addMenu("&Übung")
         m.addAction(self._act("Knoten setzen", lambda: self.knoten_setzen(), "Ctrl+K"))
         m.addAction(self._act("Prüfen", self.pruefen, "F5"))
@@ -539,9 +554,23 @@ class UebungFenster(QMainWindow):
         m.addAction(self._act("Anleitung Übungsmodus", lambda: dialogs.TextDialog(
             "Netzplan üben", ANLEITUNG, self).exec(), "F1"))
 
+    def tab_titel(self) -> str:
+        name = os.path.basename(self.pfad) if self.pfad else self.uebung.aufgabe.name
+        stern = " *" if self.isWindowModified() else ""
+        return f"Übung – {name}{stern}"
+
+    def _melde_titel(self):
+        if self._titel_callback is not None:
+            self._titel_callback(self)
+
+    def setWindowModified(self, modified: bool):
+        super().setWindowModified(modified)
+        self._melde_titel()
+
     def _titel(self):
         name = os.path.basename(self.pfad) if self.pfad else self.uebung.aufgabe.name
         self.setWindowTitle(f"Netzplan üben – {name}[*] – UMLStudio")
+        self._melde_titel()
 
     def _geaendert(self):
         self.setWindowModified(True)
@@ -875,3 +904,5 @@ class UebungFenster(QMainWindow):
             ev.ignore()
             return
         ev.accept()
+        if self._schliessen_callback is not None:
+            self._schliessen_callback(self)
